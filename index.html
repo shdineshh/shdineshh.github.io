@@ -169,19 +169,366 @@
 
             <!-- CELESTIAL HERO ILLUSTRATION -->
 
-            <div class="hero-visual celestial-hero">
+           <!-- CELESTIAL HERO ILLUSTRATION -->
 
-                <figure class="celestial-artwork">
+<div class="hero-visual celestial-hero">
 
-                    <img src="assets/personal/celestial-hero.svg"
-                         alt="Four-point star surrounded by animated orbital paths and engineering construction lines"
-                         class="celestial-hero-image">
+    <figure class="celestial-artwork">
 
-                </figure>
+        <svg class="celestial-hero-image"
+             xmlns="http://www.w3.org/2000/svg"
+             width="720"
+             height="820"
+             viewBox="0 0 720 820"
+             role="img"
+             aria-labelledby="hero-art-title hero-art-desc">
 
-            </div>
+            <title id="hero-art-title">
+                Celestial engineering illustration
+            </title>
 
-        </section>
+            <desc id="hero-art-desc">
+                Four-point star surrounded by animated
+                orbital paths and engineering construction lines.
+            </desc>
+
+
+            <!-- THEME COLORS -->
+
+            <style>
+
+                .celestial-hero-image {
+
+                    --art-paper-center: #F3F4EC;
+                    --art-paper-edge: #E0E8DD;
+
+                    --art-grid: #A1B2A4;
+                    --art-major-grid: #98AA9A;
+
+                    --art-border: #98AB9B;
+
+                    --art-line: #829989;
+                    --art-orbit: #708B79;
+
+                    --art-star: #744653;
+                    --art-star-outline: #996B77;
+
+                    --art-corner: #805361;
+                    --art-point-outline: #F1F3EB;
+
+                }
+
+
+                html[data-theme="dark"] .celestial-hero-image {
+
+                    --art-paper-center: #243F56;
+                    --art-paper-edge: #152D42;
+
+                    --art-grid: #6A8794;
+                    --art-major-grid: #8DAAA5;
+
+                    --art-border: #6A8794;
+
+                    --art-line: #A8C8B7;
+                    --art-orbit: #A8C8B7;
+
+                    --art-star: #F0E8DD;
+                    --art-star-outline: #DCE5EC;
+
+                    --art-corner: #A8C8B7;
+                    --art-point-outline: #152D42;
+
+                }
+
+
+                .celestial-hero-image .static-point {
+
+                    display: none;
+
+                }
+
+
+                @media (prefers-reduced-motion: reduce) {
+
+                    .celestial-hero-image .orbit-point {
+                        display: none;
+                    }
+
+                    .celestial-hero-image .static-point {
+                        display: inline;
+                    }
+
+                }
+
+            </style>
+
+
+            <!-- TECHNICAL GRID -->
+
+            <defs>
+
+                <pattern id="hero-art-grid"
+                         width="24"
+                         height="24"
+                         patternUnits="userSpaceOnUse">
+
+                    <path d="M24 0H0V24"
+                          stroke="var(--art-grid)"
+                          stroke-width=".7"
+                          fill="none"
+                          opacity=".35"/>
+
+                </pattern>
+
+
+                <pattern id="hero-art-major"
+                         width="120"
+                         height="120"
+                         patternUnits="userSpaceOnUse">
+
+                    <rect width="120"
+                          height="120"
+                          fill="url(#hero-art-grid)"/>
+
+                    <path d="M120 0H0V120"
+                          stroke="var(--art-major-grid)"
+                          stroke-width=".9"
+                          fill="none"
+                          opacity=".45"/>
+
+                </pattern>
+
+
+                <radialGradient id="hero-art-paper">
+
+                    <stop stop-color="var(--art-paper-center)"/>
+
+                    <stop offset="1"
+                          stop-color="var(--art-paper-edge)"/>
+
+                </radialGradient>
+
+
+                <path id="hero-art-star"
+                      d="M0 -64
+                         Q0 0 64 0
+                         Q0 0 0 64
+                         Q0 0 -64 0
+                         Q0 0 0 -64Z"/>
+
+            </defs>
+
+
+            <!-- BACKGROUND -->
+
+            <rect x="25"
+                  y="25"
+                  width="670"
+                  height="770"
+                  rx="6"
+                  fill="url(#hero-art-paper)"
+                  stroke="var(--art-border)"
+                  stroke-width="1"/>
+
+            <rect x="36"
+                  y="36"
+                  width="648"
+                  height="748"
+                  fill="url(#hero-art-major)"/>
+
+
+            <!-- CONSTRUCTION LINES AND ORBITS -->
+
+            <g fill="none"
+               stroke="var(--art-line)"
+               stroke-width="1.2">
+
+                <path d="M45 82V45H82
+                         M638 45H675V82
+                         M45 738V775H82
+                         M638 775H675V738"
+                      stroke="var(--art-corner)"
+                      stroke-width="1.7"/>
+
+
+                <path d="M360 77V743
+                         M54 410H666"
+                      stroke-dasharray="3 7"
+                      opacity=".65"/>
+
+
+                <circle cx="360"
+                        cy="410"
+                        r="240"
+                        stroke-dasharray="3 8"
+                        opacity=".55"/>
+
+
+                <circle cx="360"
+                        cy="410"
+                        r="173"
+                        opacity=".4"/>
+
+
+                <circle cx="360"
+                        cy="410"
+                        r="118"
+                        stroke-dasharray="2 6"
+                        opacity=".6"/>
+
+
+                <path d="M174 410h14
+                         M532 410h14
+                         M360 224v14
+                         M360 582v14"
+                      stroke="var(--art-orbit)"
+                      stroke-width="1.6"/>
+
+
+                <ellipse cx="360"
+                         cy="410"
+                         rx="271"
+                         ry="98"
+                         transform="rotate(36 360 410)"
+                         opacity=".6"/>
+
+
+                <ellipse cx="360"
+                         cy="410"
+                         rx="279"
+                         ry="103"
+                         transform="rotate(-36 360 410)"
+                         stroke="var(--art-orbit)"
+                         stroke-width="1.8"/>
+
+
+                <ellipse cx="360"
+                         cy="410"
+                         rx="224"
+                         ry="85"
+                         transform="rotate(-36 360 410)"
+                         opacity=".33"
+                         stroke-dasharray="5 7"/>
+
+            </g>
+
+
+            <!-- CONSTRUCTION POINTS -->
+
+            <g fill="var(--art-line)">
+
+                <circle cx="360" cy="170" r="4"/>
+                <circle cx="360" cy="650" r="4"/>
+
+                <circle cx="120" cy="410" r="3"/>
+                <circle cx="600" cy="410" r="3"/>
+
+            </g>
+
+
+            <!-- CENTRAL STAR -->
+
+            <g transform="translate(360 410)">
+
+                <use href="#hero-art-star"
+                     transform="scale(1.85)"
+                     fill="var(--art-star)"
+                     stroke="var(--art-star)"
+                     stroke-width=".6"/>
+
+                <use href="#hero-art-star"
+                     transform="scale(2.1)"
+                     fill="none"
+                     stroke="var(--art-star-outline)"
+                     stroke-width=".6"
+                     opacity=".55"/>
+
+            </g>
+
+
+            <!-- ANIMATED ORBITING POINT -->
+
+            <g transform="rotate(-36 360 410)"
+               fill="var(--art-star)">
+
+                <circle class="orbit-point"
+                        r="7"
+                        stroke="var(--art-point-outline)"
+                        stroke-width="2">
+
+                    <animateMotion
+                        dur="20s"
+                        repeatCount="indefinite"
+                        path="M639 410
+                              A279 103 0 1 1 81 410
+                              A279 103 0 1 1 639 410"/>
+
+                </circle>
+
+                <circle class="static-point"
+                        cx="639"
+                        cy="410"
+                        r="7"
+                        stroke="var(--art-point-outline)"
+                        stroke-width="2"/>
+
+            </g>
+
+
+            <!-- SMALL STARS -->
+
+            <g fill="var(--art-star)">
+
+                <use href="#hero-art-star"
+                     transform="translate(157 212) scale(.32)"/>
+
+                <use href="#hero-art-star"
+                     transform="translate(557 606) scale(.22)"/>
+
+                <use href="#hero-art-star"
+                     transform="translate(584 265) scale(.12)"
+                     opacity=".65"/>
+
+                <use href="#hero-art-star"
+                     transform="translate(124 568) scale(.13)"
+                     opacity=".6"/>
+
+            </g>
+
+
+            <!-- CONSTELLATION POINTS -->
+
+            <g fill="var(--art-line)" opacity=".8">
+
+                <circle cx="205" cy="126" r="2.5"/>
+                <circle cx="250" cy="146" r="2"/>
+                <circle cx="278" cy="110" r="2.5"/>
+
+                <circle cx="479" cy="708" r="2"/>
+                <circle cx="521" cy="680" r="2.5"/>
+                <circle cx="580" cy="702" r="2.5"/>
+
+            </g>
+
+
+            <!-- CONSTELLATION LINES -->
+
+            <g stroke="var(--art-line)"
+               stroke-width="1"
+               fill="none"
+               opacity=".5"
+               stroke-dasharray="3 5">
+
+                <path d="M205 126L250 146L278 110
+                         M479 708L521 680L580 702"/>
+
+            </g>
+
+        </svg>
+
+    </figure>
+
+</div>
 
 
 
