@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- INSTANT THEME INITIALIZATION -->
+    <script>
+        (function () {
+            let theme = "light";
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+            } catch (error) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        html { background-color: #DDE5DA; color-scheme: light; }
+        html[data-theme="dark"] { background-color: #244562; color-scheme: dark; }
+    </style>
+
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Stoke Space | Shifali Dinesh</title>
+    <meta name="description"
+      content="A water-free flexline convolute cleaning prototype developed with Stoke Space, achieving 86% average debris removal through iterative design and testing.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="case-study.css">
+    <link rel="stylesheet" href="flexline-media.css">
+
+    <script src="script.js" defer></script>
+    <script src="case-study.js" defer></script>
+
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="page-loader.css">
+    <script src="page-loader.js"></script>
+
+</head>
+
+<body class="case-page flexline-page" id="page-top">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="wordmark">
+            Shifali Dinesh
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="about.html" class="nav-link">About Me</a>
+
+            <a href="projects.html" class="nav-link active" aria-current="location">Projects</a>
+
+            <a href="research.html" class="nav-link">Research</a>
+
+            <a href="resume.html" class="nav-link">Resume</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+
+            <button class="theme-toggle"
+                    id="theme-toggle"
+                    type="button">
+
+                <svg class="moon-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1
+                             A7 7 0 0 0 20.9 13.35Z"/>
+
+                </svg>
+
+                <svg class="sun-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true"
+                     hidden>
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2V5 M12 19V22
+                             M2 12H5 M19 12H22
+                             M5 5L7 7 M17 17L19 19
+                             M5 19L7 17 M17 7L19 5"/>
+
+                </svg>
+
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- STAR SCROLL INDICATOR -->
+
+    <div class="cs-scroll-track" aria-hidden="true">
+
+        <div class="cs-scroll-fill"></div>
+
+        <svg class="cs-scroll-star" viewBox="0 0 32 32">
+
+            <path d="M16 2
+                     Q17 15 30 16
+                     Q17 17 16 30
+                     Q15 17 2 16
+                     Q15 15 16 2Z"/>
+
+        </svg>
+
+    </div>
+
+
+    <main class="main-content cs-main">
+
+
+        <!-- HERO -->
+
+        <header class="cs-hero" id="overview">
+
+            <div class="cs-container">
+
+                <a href="projects.html" class="cs-back-link">
+                    ← All projects
+                </a>
+
+                <div class="cs-hero-grid">
+
+                    <div class="cs-hero-text">
+
+                        <p class="cs-eyebrow">
+                            STOKE SPACE × HARVEY MUDD E4
+                        </p>
+
+                        <h1 class="cs-title">
+                            Rethinking flexline cleaning.
+                        </h1>
+
+                        <p class="cs-hero-description">
+                            A modular, water-free cleaning system
+                            designed to remove foreign object debris
+                            from corrugated flexlines used in rocket
+                            test infrastructure.
+                        </p>
+
+                        <div class="cs-tags">
+
+                            <span>Mechanical Design</span>
+                            <span>Manufacturing</span>
+                            <span>Prototyping</span>
+                            <span>Experimental Testing</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FULL WIDTH ASSEMBLY ANIMATION -->
+
+                    <figure class="cs-hero-figure">
+
+                        <div class="cs-media cs-hero-media cs-gif-media">
+
+                            <span class="cs-corner cs-tl"></span>
+                            <span class="cs-corner cs-tr"></span>
+                            <span class="cs-corner cs-bl"></span>
+                            <span class="cs-corner cs-br"></span>
+
+                            <img
+                                class="cs-gif"
+                                src="assets/flexline/final-assembly.gif"
+                                alt="Animated CAD assembly of the final flexline cleaning prototype"
+                                fetchpriority="high">
+
+                            <span class="cs-gif-fallback">
+                                Assembly animation hidden
+                            </span>
+
+                        </div>
+
+                    </figure>
+
+                </div>
+
+
+                <!-- PROJECT DETAILS -->
+
+                <div class="cs-project-details">
+
+                    <div>
+
+                        <p class="cs-label">CLIENT</p>
+
+                        <h3>Stoke Space</h3>
+
+                        <p>Rocket test infrastructure</p>
+
+                    </div>
+
+                    <div>
+
+                        <p class="cs-label">TEAM</p>
+
+                        <h3>Lucky Ducts</h3>
+
+                        <p>
+                            Beverly Xu, Lamarr Olive,
+                            Shifali Dinesh, Tyler Holman
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <p class="cs-label">TIMELINE</p>
+
+                        <h3>Fall 2026</h3>
+
+                        <p>E4 Design &amp; Manufacturing</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- STICKY CONTENT NAVIGATION -->
+
+        <nav class="cs-section-nav"
+             aria-label="Case study navigation">
+
+            <div class="cs-container cs-nav-inner">
+
+                <a href="#overview"
+                   class="is-active"
+                   aria-current="location">
+                    Overview
+                </a>
+
+                <a href="#client">The Client</a>
+
+                <a href="#reframe">The Reframe</a>
+
+                <a href="#design">Design Process</a>
+
+                <a href="#final-design">Final Design</a>
+
+                <a href="#results">Results</a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- 01 THE CLIENT -->
+
+        <section class="cs-section cs-surface" id="client">
+
+            <div class="cs-container">
+
+                <p class="cs-section-label">
+                    <span>01</span> THE CLIENT
+                </p>
+
+                <h2 class="cs-heading">
+                    Engineering for reusable spaceflight.
+                </h2>
+
+                <div class="cs-split">
+
+                    <div class="cs-prose">
+
+                        <p>
+                            Stoke Space is developing reusable
+                            launch vehicles. Its rocket test
+                            infrastructure relies on flexible,
+                            corrugated stainless steel lines
+                            to transport fluids.
+                        </p>
+
+                        <p>
+                            During manufacturing, welding and
+                            storage, foreign object debris (FOD)
+                            can accumulate within the internal
+                            convolutes of these lines.
+                        </p>
+
+                        <p>
+                            The existing pressure-washing process
+                            can move debris between convolutes
+                            rather than remove it completely.
+                            It also introduces moisture that
+                            requires additional drying time.
+                        </p>
+
+                    </div>
+
+                    <figure class="cs-figure">
+
+                        <div class="cs-media cs-landscape">
+
+                            <img
+                                class="cs-convolutes-image"
+                                src="assets/flexline/convolutes.jpg"
+                                alt="Debris trapped between stainless steel flexline convolutes"
+                                loading="lazy">
+
+                        </div>
+
+                        <figcaption>
+                            Internal convolutes of a stainless
+                            steel flexline.
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+
+                <div class="cs-workflow">
+
+                    <div class="cs-workflow-header">
+
+                        <p class="cs-label">
+                            EXISTING CLEANING WORKFLOW
+                        </p>
+
+                        <h3>Approximately 3 days</h3>
+
+                    </div>
+
+                    <div class="cs-workflow-steps">
+
+                        <div class="cs-workflow-step">
+                            Pressure wash
+                        </div>
+
+                        <span aria-hidden="true">→</span>
+
+                        <div class="cs-workflow-step">
+                            Rinse
+                        </div>
+
+                        <span aria-hidden="true">→</span>
+
+                        <div class="cs-workflow-step">
+                            Dry
+                        </div>
+
+                    </div>
+
+                    <p class="cs-small-text">
+                        Residual moisture contributes substantially
+                        to the total processing time.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 02 REDEFINING THE PROBLEM -->
+
+        <section class="cs-section cs-feature" id="reframe">
+
+            <div class="cs-container">
+
+                <p class="cs-section-label">
+
+                    <span>02</span> REDEFINING THE PROBLEM
+
+                </p>
+
+                <p class="cs-feature-intro">
+                    Our initial challenge was to develop a more
+                    efficient method of drying flexible pipes.
+                    Through client interviews, we identified an
+                    opportunity to rethink the cleaning process itself.
+                </p>
+
+                <h2 class="cs-statement">
+
+                    Instead of improving the drying process,
+
+                    <span>
+                        we designed a way to avoid introducing
+                        water in the first place.
+                    </span>
+
+                </h2>
+
+                <div class="cs-problem-statement">
+
+                    <p class="cs-label">
+                        THE DESIGN QUESTION
+                    </p>
+
+                    <p>
+                        How can we effectively extract foreign
+                        object debris from corrugated flexlines
+                        while minimizing cleaning time, moisture
+                        introduction, labor and manufacturing cost?
+                    </p>
+
+                </div>
+
+                <h3 class="cs-small-heading">
+                    Design constraints
+                </h3>
+
+                <div class="cs-constraints">
+
+                    <details class="cs-constraint">
+
+                        <summary>Cleaning time</summary>
+
+                        <p>
+                            Target a clean, dry flexline
+                            within 12 hours.
+                        </p>
+
+                    </details>
+
+                    <details class="cs-constraint">
+
+                        <summary>Geometry</summary>
+
+                        <p>
+                            Accommodate 6-foot S-series flexlines
+                            with diameters ranging from 2 to 6 inches.
+                        </p>
+
+                    </details>
+
+                    <details class="cs-constraint">
+
+                        <summary>Moisture</summary>
+
+                        <p>
+                            No visible moisture remaining
+                            after 24 hours.
+                        </p>
+
+                    </details>
+
+                    <details class="cs-constraint">
+
+                        <summary>Material compatibility</summary>
+
+                        <p>
+                            Consider liquid oxygen compatibility
+                            as a client design requirement.
+                        </p>
+
+                    </details>
+
+                    <details class="cs-constraint">
+
+                        <summary>Cost</summary>
+
+                        <p>
+                            Target an annual cost of less
+                            than $1,000 per unit.
+                        </p>
+
+                    </details>
+
+                    <details class="cs-constraint">
+
+                        <summary>Temperature</summary>
+
+                        <p>
+                            Remain within the client's specified
+                            maximum flexline temperature.
+                        </p>
+
+                    </details>
+
+                    <details class="cs-constraint">
+
+                        <summary>Usability</summary>
+
+                        <p>
+                            Enable operation by one person unless
+                            additional operators significantly
+                            reduce labor.
+                        </p>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 03 DESIGN AND ITERATION -->
+
+        <section class="cs-section cs-surface" id="design">
+
+            <div class="cs-container">
+
+                <p class="cs-section-label">
+                    <span>03</span> DESIGN &amp; ITERATION
+                </p>
+
+                <h2 class="cs-heading">
+                    Refining the design through experimentation.
+                </h2>
+
+                <p class="cs-section-intro">
+                    Our team explored different approaches to
+                    debris removal, nozzle positioning and traversal.
+                    Through iterative prototyping and testing, we
+                    developed a modular vacuum-based solution.
+                </p>
+
+
+                <!-- NOZZLE DEVELOPMENT -->
+
+                <h3 class="cs-group-heading">
+                    Nozzle development
+                </h3>
+
+                <div class="cs-prototype-grid">
+
+
+                    <!-- ELBOW -->
+
+                    <details class="cs-prototype-card">
+
+                        <summary>
+
+                            <div class="cs-media cs-prototype-image cad-elbow">
+
+                                <img
+                                    src="assets/flexline/elbow.jpg"
+                                    alt="CAD model of the elbow nozzle"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="cs-card-content">
+
+                                <p class="cs-iteration">
+                                    ITERATION 01
+                                </p>
+
+                                <h3>Elbow nozzle</h3>
+
+                                <p>
+                                    Evaluating localized debris extraction.
+                                </p>
+
+                                <span class="cs-expand-label">
+                                    Explore design
+                                </span>
+
+                            </div>
+
+                        </summary>
+
+                        <div class="cs-expanded-content">
+
+                            <h4>Design rationale</h4>
+
+                            <p>
+                                Explore localized suction for
+                                extracting debris from individual
+                                convolutes.
+                            </p>
+
+                            <h4>Key consideration</h4>
+
+                            <p>
+                                Maintaining consistent alignment
+                                between the nozzle and the internal
+                                flexline surface.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- CYLINDER -->
+
+                    <details class="cs-prototype-card">
+
+                        <summary>
+
+                            <div class="cs-media cs-prototype-image cad-cylinder">
+
+                                <img
+                                    src="assets/flexline/cylinder.jpg"
+                                    alt="CAD model of the cylindrical nozzle"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="cs-card-content">
+
+                                <p class="cs-iteration">
+                                    ITERATION 02
+                                </p>
+
+                                <h3>Full-diameter cylinder</h3>
+
+                                <p>
+                                    Exploring nozzle centering
+                                    and clearance.
+                                </p>
+
+                                <span class="cs-expand-label">
+                                    Explore design
+                                </span>
+
+                            </div>
+
+                        </summary>
+
+                        <div class="cs-expanded-content">
+
+                            <h4>Design rationale</h4>
+
+                            <p>
+                                Use cylindrical geometry to
+                                maintain alignment during rotation.
+                            </p>
+
+                            <h4>Key consideration</h4>
+
+                            <p>
+                                Balance centering with sufficient
+                                clearance to accommodate debris
+                                and internal geometry.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- BALL TRANSFER -->
+
+                    <details class="cs-prototype-card">
+
+                        <summary>
+
+                            <div class="cs-media cs-prototype-image cad-ball">
+
+                                <img
+                                    src="assets/flexline/ball-transfer.jpg"
+                                    alt="Section view of the ball-transfer mechanism"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="cs-card-content">
+
+                                <p class="cs-iteration">
+                                    ITERATION 03
+                                </p>
+
+                                <h3>Ball-transfer mechanism</h3>
+
+                                <p>
+                                    Exploring centering and
+                                    tactile feedback.
+                                </p>
+
+                                <span class="cs-expand-label">
+                                    Explore design
+                                </span>
+
+                            </div>
+
+                        </summary>
+
+                        <div class="cs-expanded-content">
+
+                            <h4>Design rationale</h4>
+
+                            <p>
+                                Investigate rolling contact
+                                mechanisms that help maintain
+                                alignment within the flexline.
+                            </p>
+
+                            <h4>Key consideration</h4>
+
+                            <p>
+                                Explore how tactile feedback
+                                can help an operator track movement
+                                through the convolutes.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- BEARING STRUTS -->
+
+                    <details class="cs-prototype-card">
+
+                        <summary>
+
+                            <div class="cs-media cs-prototype-image cad-struts">
+
+                                <img
+                                    src="assets/flexline/struts.jpg"
+                                    alt="Annotated CAD design of the interchangeable bearing-wheel struts"
+                                    loading="lazy">
+
+                            </div>
+
+                            <div class="cs-card-content">
+
+                                <p class="cs-iteration">
+                                    ITERATION 04
+                                </p>
+
+                                <h3>Bearing-wheel struts</h3>
+
+                                <p>
+                                    Developing a modular
+                                    support mechanism.
+                                </p>
+
+                                <span class="cs-expand-label">
+                                    Explore design
+                                </span>
+
+                            </div>
+
+                        </summary>
+
+                        <div class="cs-expanded-content">
+
+                            <h4>Design rationale</h4>
+
+                            <p>
+                                Explore interchangeable supports
+                                that maintain the nozzle's position
+                                while permitting rotation.
+                            </p>
+
+                            <h4>Key consideration</h4>
+
+                            <p>
+                                Balance modularity, structural
+                                durability and freedom of movement.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+
+                <!-- TRAVERSAL DEVELOPMENT -->
+
+                <h3 class="cs-group-heading">
+                    Traversal development
+                </h3>
+
+                <div class="cs-traversal-grid">
+
+
+                    <!-- PUSH AND ROTATE -->
+
+                    <details class="cs-prototype-card">
+
+                        <summary>
+
+                            <div class="cs-media cs-traversal-image cs-gif-media">
+
+                                <img
+                                    class="cs-gif"
+                                    src="assets/flexline/proto-push-rotate.gif"
+                                    alt="Animation of the independent push-and-rotate mechanism"
+                                    loading="lazy">
+
+                                <span class="cs-gif-fallback">
+                                    Traversal animation hidden
+                                </span>
+
+                            </div>
+
+                            <div class="cs-card-content">
+
+                                <p class="cs-iteration">
+                                    CONCEPT 01
+                                </p>
+
+                                <h3>
+                                    Independent translation and rotation
+                                </h3>
+
+                                <p>
+                                    Separating axial movement
+                                    from rotational movement.
+                                </p>
+
+                                <span class="cs-expand-label">
+                                    Explore design
+                                </span>
+
+                            </div>
+
+                        </summary>
+
+                        <div class="cs-expanded-content">
+
+                            <h4>Design consideration</h4>
+
+                            <p>
+                                Independent movement provides
+                                direct operator control, but
+                                requires a reliable indication
+                                of position to ensure consistent
+                                cleaning coverage.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- LEAD SCREW -->
+
+                    <details class="cs-prototype-card">
+
+                        <summary>
+
+                            <div class="cs-media cs-traversal-image cs-gif-media">
+
+                                <img
+                                    class="cs-gif"
+                                    src="assets/flexline/proto-lead-screw.gif"
+                                    alt="Animation of the integrated lead screw traversal mechanism"
+                                    loading="lazy">
+
+                                <span class="cs-gif-fallback">
+                                    Lead screw animation hidden
+                                </span>
+
+                            </div>
+
+                            <div class="cs-card-content">
+
+                                <p class="cs-iteration">
+                                    CONCEPT 02
+                                </p>
+
+                                <h3>Integrated lead screw</h3>
+
+                                <p>
+                                    Exploring coupled axial
+                                    and rotational movement.
+                                </p>
+
+                                <span class="cs-expand-label">
+                                    Explore design
+                                </span>
+
+                            </div>
+
+                        </summary>
+
+                        <div class="cs-expanded-content">
+
+                            <h4>Design consideration</h4>
+
+                            <p>
+                                Coupling translation with rotation
+                                provides a more constrained movement
+                                path, while introducing additional
+                                mechanical complexity.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 04 FINAL DESIGN -->
+
+        <section class="cs-section" id="final-design">
+
+            <div class="cs-container">
+
+                <p class="cs-section-label">
+                    <span>04</span> FINAL DESIGN
+                </p>
+
+                <h2 class="cs-heading">
+                    A modular system. A simpler process.
+                </h2>
+
+                <p class="cs-section-intro">
+                    The final prototype integrates a manual
+                    traversal mechanism, a vacuum transport
+                    system and a modular cleaning head into
+                    a single operator-controlled tool.
+                </p>
+
+
+                <!-- INTERACTIVE EXPLODED ASSEMBLY -->
+
+                <div class="cs-assembly">
+
+                    <div class="cs-assembly-header">
+
+                        <p class="cs-label">
+                            EXPLODED ASSEMBLY
+                        </p>
+
+                        <span>
+                            Select a subsystem below
+                        </span>
+
+                    </div>
+
+                    <div class="cs-media cs-assembly-media cs-exploded-media"
+                         id="cs-assembly-media">
+
+                        <div class="cs-svg-wrapper">
+
+                            <svg class="cs-exploded-svg"
+                                 viewBox="0 0 1000 400"
+                                 role="img"
+                                 aria-labelledby="exploded-title exploded-description">
+
+                                <title id="exploded-title">
+                                    Exploded flexline cleaning assembly
+                                </title>
+
+                                <desc id="exploded-description">
+                                    Simplified exploded illustration of
+                                    the PVC pole, snap traversal collar,
+                                    flexible vacuum hose, and nozzle hub.
+                                </desc>
+
+                                <defs>
+
+                                    <pattern id="assembly-grid"
+                                             width="30"
+                                             height="30"
+                                             patternUnits="userSpaceOnUse">
+
+                                        <path d="M30 0H0V30"
+                                              class="diagram-grid-line"
+                                              fill="none"/>
+
+                                    </pattern>
+
+                                    <linearGradient id="assembly-metal"
+                                                    x1="0" y1="0"
+                                                    x2="0" y2="1">
+
+                                        <stop offset="0%"
+                                              class="metal-light"/>
+
+                                        <stop offset="50%"
+                                              class="metal-middle"/>
+
+                                        <stop offset="100%"
+                                              class="metal-dark"/>
+
+                                    </linearGradient>
+
+                                </defs>
+
+
+                                <!-- BLUEPRINT BACKGROUND -->
+
+                                <rect width="1000"
+                                      height="400"
+                                      fill="url(#assembly-grid)"/>
+
+                                <path class="diagram-corners"
+                                      d="M15 45V15H45
+                                         M955 15H985V45
+                                         M15 355V385H45
+                                         M955 385H985V355"/>
+
+
+                                <!-- ASSEMBLY CENTERLINE -->
+
+                                <path class="diagram-axis"
+                                      d="M30 200H970"/>
+
+                                <path class="diagram-direction"
+                                      d="M315 194L325 200L315 206
+                                         M530 194L540 200L530 206
+                                         M735 194L745 200L735 206"/>
+
+
+                                <!-- PVC POLE -->
+
+                                <g class="diagram-component diagram-pole">
+
+                                    <path class="diagram-metal"
+                                          d="M65 160H280
+                                             A13 40 0 0 1 280 240
+                                             H65Z"/>
+
+                                    <ellipse class="diagram-secondary"
+                                             cx="65" cy="200"
+                                             rx="13" ry="40"/>
+
+                                    <ellipse class="diagram-metal"
+                                             cx="280" cy="200"
+                                             rx="13" ry="40"/>
+
+                                    <ellipse class="diagram-hole"
+                                             cx="280" cy="200"
+                                             rx="8" ry="29"/>
+
+                                    <!-- Position indicator holes -->
+
+                                    <g class="diagram-hole">
+
+                                        <ellipse cx="90" cy="165"
+                                                 rx="7" ry="3"/>
+
+                                        <ellipse cx="125" cy="165"
+                                                 rx="7" ry="3"/>
+
+                                        <ellipse cx="160" cy="165"
+                                                 rx="7" ry="3"/>
+
+                                        <ellipse cx="195" cy="165"
+                                                 rx="7" ry="3"/>
+
+                                        <ellipse cx="230" cy="165"
+                                                 rx="7" ry="3"/>
+
+                                        <ellipse cx="265" cy="165"
+                                                 rx="7" ry="3"/>
+
+                                    </g>
+
+                                    <path class="diagram-leader"
+                                          d="M155 156V87H85"/>
+
+                                    <text class="diagram-label"
+                                          x="85" y="65">
+                                        PVC POLE
+                                    </text>
+
+                                    <text class="diagram-note"
+                                          x="85" y="82">
+                                        Indexed axial movement
+                                    </text>
+
+                                </g>
+
+
+                                <!-- SNAP TRAVERSAL COLLAR -->
+
+                                <g class="diagram-component diagram-traversal">
+
+                                    <!-- Collar support -->
+
+                                    <path class="diagram-secondary"
+                                          d="M370 214H455V294H370Z"/>
+
+                                    <rect class="diagram-cutout"
+                                          x="382" y="229"
+                                          width="60" height="52"/>
+
+                                    <path class="diagram-secondary"
+                                          d="M370 294H455L470 283H385Z"/>
+
+                                    <!-- Main collar -->
+
+                                    <path class="diagram-accent"
+                                          d="M402 135H430
+                                             A25 65 0 0 1 430 265
+                                             H402Z"/>
+
+                                    <ellipse class="diagram-accent"
+                                             cx="402" cy="200"
+                                             rx="30" ry="65"/>
+
+                                    <ellipse class="diagram-cutout"
+                                             cx="402" cy="200"
+                                             rx="19" ry="42"/>
+
+                                    <ellipse class="diagram-inner-ring"
+                                             cx="408" cy="200"
+                                             rx="16" ry="39"/>
+
+                                    <!-- Detent feature -->
+
+                                    <rect class="diagram-secondary"
+                                          x="391" y="121"
+                                          width="23" height="17"
+                                          rx="2"/>
+
+                                    <path class="diagram-leader"
+                                          d="M402 119V80H360"/>
+
+                                    <text class="diagram-label"
+                                          x="360" y="58">
+                                        SNAP COLLAR
+                                    </text>
+
+                                    <text class="diagram-note"
+                                          x="360" y="75">
+                                        Traversal mechanism
+                                    </text>
+
+                                </g>
+
+
+                                <!-- FLEXIBLE VACUUM HOSE -->
+
+                                <g class="diagram-component diagram-pole">
+
+                                    <path class="diagram-hose"
+                                          d="M560 176H705V224H560Z"/>
+
+                                    <ellipse class="diagram-secondary"
+                                             cx="560" cy="200"
+                                             rx="9" ry="24"/>
+
+                                    <ellipse class="diagram-hole"
+                                             cx="560" cy="200"
+                                             rx="5" ry="17"/>
+
+                                    <ellipse class="diagram-secondary"
+                                             cx="705" cy="200"
+                                             rx="9" ry="24"/>
+
+                                    <path class="diagram-hose-ridges"
+                                          d="M575 177Q586 200 575 223
+                                             M588 177Q599 200 588 223
+                                             M601 177Q612 200 601 223
+                                             M614 177Q625 200 614 223
+                                             M627 177Q638 200 627 223
+                                             M640 177Q651 200 640 223
+                                             M653 177Q664 200 653 223
+                                             M666 177Q677 200 666 223
+                                             M679 177Q690 200 679 223
+                                             M692 177Q703 200 692 223"/>
+
+                                    <path class="diagram-leader"
+                                          d="M630 227V315H575"/>
+
+                                    <text class="diagram-label"
+                                          x="575" y="336">
+                                        VACUUM HOSE
+                                    </text>
+
+                                    <text class="diagram-note"
+                                          x="575" y="353">
+                                        Debris transport
+                                    </text>
+
+                                </g>
+
+
+                                <!-- MODULAR NOZZLE HUB -->
+
+                                <g class="diagram-component diagram-nozzle">
+
+                                    <!-- Main cylindrical hub -->
+
+                                    <path class="diagram-metal"
+                                          d="M780 153H889
+                                             A19 47 0 0 1 889 247
+                                             H780Z"/>
+
+                                    <ellipse class="diagram-secondary"
+                                             cx="780" cy="200"
+                                             rx="18" ry="47"/>
+
+                                    <ellipse class="diagram-hole"
+                                             cx="780" cy="200"
+                                             rx="10" ry="33"/>
+
+                                    <ellipse class="diagram-metal"
+                                             cx="889" cy="200"
+                                             rx="19" ry="47"/>
+
+                                    <!-- Interchangeable support arms -->
+
+                                    <path class="diagram-accent"
+                                          d="M850 153L863 117
+                                             H915V153Z"/>
+
+                                    <path class="diagram-accent"
+                                          d="M850 247L863 283
+                                             H915V247Z"/>
+
+                                    <!-- Bearings -->
+
+                                    <circle class="diagram-secondary"
+                                            cx="916" cy="118"
+                                            r="20"/>
+
+                                    <circle class="diagram-cutout"
+                                            cx="916" cy="118"
+                                            r="8"/>
+
+                                    <circle class="diagram-secondary"
+                                            cx="916" cy="282"
+                                            r="20"/>
+
+                                    <circle class="diagram-cutout"
+                                            cx="916" cy="282"
+                                            r="8"/>
+
+                                    <!-- Modular suction nozzle -->
+
+                                    <path class="diagram-nozzle-face"
+                                          d="M805 220L847 207
+                                             L875 229V268
+                                             L832 282L805 259Z"/>
+
+                                    <path class="diagram-nozzle-side"
+                                          d="M832 240L875 229
+                                             V268L832 282Z"/>
+
+                                    <path class="diagram-hole"
+                                          d="M838 249L868 241
+                                             V259L838 269Z"/>
+
+                                    <path class="diagram-leader"
+                                          d="M840 150V77H795"/>
+
+                                    <text class="diagram-label"
+                                          x="795" y="55">
+                                        NOZZLE HUB
+                                    </text>
+
+                                    <text class="diagram-note"
+                                          x="795" y="72">
+                                        Modular cleaning head
+                                    </text>
+
+                                </g>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                    <p class="cs-diagram-caption">
+                        Simplified exploded assembly · Not to scale
+                    </p>
+
+
+                    <!-- SUBSYSTEM CONTROLS -->
+
+                    <div class="cs-component-buttons"
+                         aria-label="Explore subsystems">
+
+                        <button type="button"
+                                class="cs-component-button is-active"
+                                data-component="traversal"
+                                aria-pressed="true">
+
+                            <span>01</span>
+
+                            Traversal mechanism
+
+                        </button>
+
+                        <button type="button"
+                                class="cs-component-button"
+                                data-component="pole"
+                                aria-pressed="false">
+
+                            <span>02</span>
+
+                            Pole and hose
+
+                        </button>
+
+                        <button type="button"
+                                class="cs-component-button"
+                                data-component="nozzle"
+                                aria-pressed="false">
+
+                            <span>03</span>
+
+                            Nozzle hub
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- SUBSYSTEM DESCRIPTION -->
+
+                    <div class="cs-component-description"
+                         aria-live="polite">
+
+                        <p class="cs-label"
+                           id="cs-component-number">
+
+                            SUBSYSTEM / 01
+
+                        </p>
+
+                        <h3 id="cs-component-title">
+
+                            Traversal and rotational mechanism
+
+                        </h3>
+
+                        <p id="cs-component-text">
+
+                            A snap mechanism provides tactile
+                            and audible feedback during axial
+                            movement, helping the operator
+                            maintain awareness of position
+                            while traversing the flexline.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MANUFACTURING -->
+
+                <div class="cs-prose cs-manufacturing-copy">
+
+                    <h3>
+                        Designed with manufacturing in mind.
+                    </h3>
+
+                    <p>
+                        Custom 3D-printed components and
+                        commercially available hardware were
+                        combined to simplify fabrication and
+                        support iterative development.
+                    </p>
+
+                    <p>
+                        The modular nozzle assembly allows
+                        individual components to be modified
+                        without redesigning the entire system.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 05 RESULTS -->
+
+        <section class="cs-section cs-surface" id="results">
+
+            <div class="cs-container">
+
+                <p class="cs-section-label">
+                    <span>05</span> EXPERIMENTAL VALIDATION
+                </p>
+
+                <h2 class="cs-heading">
+                    Measuring the impact of water-free cleaning.
+                </h2>
+
+                <p class="cs-section-intro">
+                    The final prototype was evaluated over five
+                    experimental trials using debris larger than
+                    250 microns. Performance was assessed by
+                    measuring the percentage of debris removed
+                    and the time required to clean each test sample.
+                </p>
+
+
+                <!-- RESULTS METRICS -->
+
+                <div class="cs-metrics">
+
+                    <div class="cs-metric">
+
+                        <strong>86%</strong>
+
+                        <p>Average debris removal</p>
+
+                    </div>
+
+                    <div class="cs-metric">
+
+                        <strong>104 s</strong>
+
+                        <p>Average time per 22-inch sample</p>
+
+                    </div>
+
+                    <div class="cs-metric">
+
+                        <strong>~5.7 min</strong>
+
+                        <p>Estimated time for a 6-foot line</p>
+
+                    </div>
+
+                    <div class="cs-metric">
+
+                        <strong>0</strong>
+
+                        <p>Water introduced during cleaning</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CLEANING TIME COMPARISON -->
+
+                <div class="cs-time-comparison">
+
+                    <p class="cs-label">
+                        CLEANING WORKFLOW COMPARISON
+                    </p>
+
+                    <div class="cs-time-row">
+
+                        <span>
+                            Existing washing and drying process
+                        </span>
+
+                        <strong>~72 hours</strong>
+
+                    </div>
+
+                    <div class="cs-time-track">
+
+                        <div class="cs-time-bar cs-original-time">
+                        </div>
+
+                    </div>
+
+                    <div class="cs-time-row">
+
+                        <span>
+                            Proposed water-free method
+                        </span>
+
+                        <strong>~5.7 minutes*</strong>
+
+                    </div>
+
+                    <div class="cs-time-track">
+
+                        <div class="cs-time-bar cs-new-time">
+                        </div>
+
+                    </div>
+
+                    <p class="cs-small-text">
+                        *Estimated by scaling the measured cleaning
+                        time of 104.34 seconds from a 22-inch sample
+                        to a 6-foot flexline.
+                    </p>
+
+                </div>
+
+
+                <!-- EXPERIMENTAL RESULTS -->
+
+                <div class="cs-results-grid">
+
+                    <div class="cs-chart" id="cs-chart">
+
+                        <h3 class="cs-group-heading">
+                            Debris removed per trial
+                        </h3>
+
+                        <div class="cs-chart-row">
+
+                            <span>Trial 1</span>
+
+                            <div class="cs-bar-track">
+
+                                <div class="cs-bar"
+                                     style="--value:92.26%;">
+
+                                    <span>92.26%</span>
+
+                                </div>
+
+                            </div>
+
+                            <span>100.41 s</span>
+
+                        </div>
+
+                        <div class="cs-chart-row">
+
+                            <span>Trial 2</span>
+
+                            <div class="cs-bar-track">
+
+                                <div class="cs-bar"
+                                     style="--value:87.34%;">
+
+                                    <span>87.34%</span>
+
+                                </div>
+
+                            </div>
+
+                            <span>117.28 s</span>
+
+                        </div>
+
+                        <div class="cs-chart-row">
+
+                            <span>Trial 3</span>
+
+                            <div class="cs-bar-track">
+
+                                <div class="cs-bar"
+                                     style="--value:89.80%;">
+
+                                    <span>89.80%</span>
+
+                                </div>
+
+                            </div>
+
+                            <span>80.00 s</span>
+
+                        </div>
+
+                        <div class="cs-chart-row">
+
+                            <span>Trial 4</span>
+
+                            <div class="cs-bar-track">
+
+                                <div class="cs-bar"
+                                     style="--value:85.60%;">
+
+                                    <span>85.60%</span>
+
+                                </div>
+
+                            </div>
+
+                            <span>120.00 s</span>
+
+                        </div>
+
+                        <div class="cs-chart-row">
+
+                            <span>Trial 5</span>
+
+                            <div class="cs-bar-track">
+
+                                <div class="cs-bar cs-low-bar"
+                                     style="--value:75%;">
+
+                                    <span>75.00%</span>
+
+                                </div>
+
+                            </div>
+
+                            <span>104.00 s</span>
+
+                        </div>
+
+                        <p class="cs-chart-average">
+
+                            Mean removal: 86.00%
+
+                            <br>
+
+                            Mean cleaning time: 104.34 s
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- TESTING METHODOLOGY -->
+
+                    <div class="cs-methodology">
+
+                        <h3 class="cs-group-heading">
+                            Testing methodology
+                        </h3>
+
+                        <ol>
+
+                            <li>Prepare and sieve test debris.</li>
+
+                            <li>
+                                Introduce debris into the test flexline.
+                            </li>
+
+                            <li>
+                                Operate the prototype while
+                                recording cleaning time.
+                            </li>
+
+                            <li>
+                                Determine the mass of debris removed.
+                            </li>
+
+                            <li>
+                                Compare results across five
+                                experimental trials.
+                            </li>
+
+                        </ol>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROTOTYPE DEMONSTRATION -->
+
+                <div class="cs-demonstration">
+
+                    <h3 class="cs-group-heading">
+                        Prototype demonstration
+                    </h3>
+
+                    <figure class="cs-figure">
+
+                        <div class="cs-media cs-demonstration-media cs-gif-media">
+
+                            <img
+                                class="cs-gif"
+                                src="assets/flexline/fod-removal-10s.gif"
+                                alt="Physical demonstration of foreign object debris being extracted from the flexline"
+                                loading="lazy">
+
+                            <span class="cs-gif-fallback">
+                                Prototype animation hidden
+                            </span>
+
+                        </div>
+
+                        <figcaption>
+                            Foreign object debris extraction
+                            during prototype testing.
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+
+                <!-- REFLECTION -->
+
+                <div class="cs-insight">
+
+                    <span class="cs-insight-star"
+                          aria-hidden="true">
+                        ✦
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Opportunities for improvement.
+                        </h3>
+
+                        <p>
+                            Although the prototype achieved an
+                            average debris removal rate of 86%,
+                            the fifth trial achieved only 75%.
+                            Future development would focus on
+                            improving traversal consistency,
+                            reducing dependence on operator
+                            technique, and validating performance
+                            across additional flexline geometries
+                            and lengths.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TEAM ACKNOWLEDGEMENTS -->
+
+        <section class="cs-section cs-feature cs-team">
+
+            <div class="cs-container">
+
+                <p class="cs-label">
+                    LUCKY DUCTS / HARVEY MUDD E4 / FALL 2026
+                </p>
+
+                <h2>
+                    Beverly Xu · Lamarr Olive ·
+                    Shifali Dinesh · Tyler Holman
+                </h2>
+
+                <p>
+                    With thanks to our clients at Stoke Space
+                    for their feedback and guidance throughout
+                    the engineering design process.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BACK TO PROJECTS -->
+
+        <div class="cs-footer">
+
+            <a href="projects.html" class="cs-back-link">
+                ← Back to all projects
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

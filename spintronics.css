@@ -1,0 +1,1612 @@
+/* =========================================
+   GENERAL RESEARCH CASE STUDY
+========================================= */
+
+.spintronics-page .sp-container {
+
+    width: 100%;
+    max-width: 1300px;
+
+    margin: 0 auto;
+
+    padding: 20px 0 35px;
+
+    font-family: var(--research-body);
+
+    color: var(--research-text);
+
+}
+
+.sp-container *,
+.sp-container *::before,
+.sp-container *::after {
+
+    box-sizing: border-box;
+
+}
+
+.sp-container h1,
+.sp-container h2,
+.sp-container h3,
+.sp-container p,
+.sp-container figure {
+
+    margin: 0;
+
+}
+
+.sp-container a:focus-visible,
+.sp-container summary:focus-visible {
+
+    outline: 2px solid var(--research-accent);
+
+    outline-offset: 4px;
+
+}
+
+.sp-section {
+
+    padding: 55px 0;
+
+    border-bottom: 1px solid var(--research-border);
+
+}
+
+.sp-container .sp-label,
+.sp-container .sp-eyebrow,
+.sp-container .sp-section-label {
+
+    font-family: var(--research-mono);
+
+    font-size: 12px;
+
+    letter-spacing: 0.12em;
+
+    line-height: 1.6;
+
+    color: var(--research-muted);
+
+}
+
+.sp-container .sp-section-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+
+}
+
+.sp-section-label span {
+
+    font-size: 15px;
+
+    color: var(--research-accent);
+
+}
+
+.sp-container .sp-heading {
+
+    font-size: clamp(30px, 3.8vw, 52px);
+
+    font-weight: 500;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.035em;
+
+    color: var(--research-accent);
+
+    margin-bottom: 35px;
+
+}
+
+.sp-container .sp-section-intro {
+
+    max-width: 750px;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: var(--research-muted);
+
+    margin-bottom: 30px;
+
+}
+
+.sp-back-link {
+
+    font-family: var(--research-mono);
+
+    font-size: 13px;
+
+    color: var(--research-accent);
+
+    text-decoration: none;
+
+    transition: opacity 0.2s ease;
+
+}
+
+.sp-back-link:hover {
+
+    opacity: 0.65;
+
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.sp-hero {
+
+    padding-bottom: 35px;
+
+}
+
+.sp-hero-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1.1fr)
+
+        minmax(0, 0.9fr);
+
+    gap: clamp(30px, 5vw, 70px);
+
+    align-items: center;
+
+    padding: 55px 0;
+
+}
+
+.sp-container .sp-title {
+
+    font-size: clamp(40px, 5.2vw, 72px);
+
+    font-weight: 600;
+
+    line-height: 1.07;
+
+    letter-spacing: -0.045em;
+
+    color: var(--research-accent);
+
+    margin: 20px 0 25px;
+
+}
+
+.sp-container .sp-hero-description {
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    color: var(--research-muted);
+
+}
+
+.sp-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 7px 11px;
+
+    margin-top: 25px;
+
+    font-family: var(--research-mono);
+
+    font-size: 12px;
+
+    color: var(--research-muted);
+
+    border: 1px solid var(--research-border);
+
+    border-radius: 4px;
+
+}
+
+.sp-status-dot {
+
+    width: 7px;
+
+    height: 7px;
+
+    background: var(--research-secondary);
+
+    border-radius: 50%;
+
+}
+
+
+/* RESEARCH INFORMATION */
+
+.sp-research-details {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid var(--research-border);
+
+}
+
+.sp-research-details h3 {
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    margin: 8px 0;
+
+}
+
+.sp-research-details p:not(.sp-label) {
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    color: var(--research-muted);
+
+}
+
+
+/* =========================================
+   IMAGE PLACEHOLDERS
+========================================= */
+
+.sp-image-frame {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+}
+
+.sp-image-placeholder,
+.sp-gallery-image,
+.sp-timeline-image {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: var(--research-surface);
+
+    border: 1px solid var(--research-border);
+
+    border-radius: 5px;
+
+    color: var(--research-muted);
+
+    font-family: var(--research-mono);
+
+    font-size: 12px;
+
+    text-align: center;
+
+    line-height: 1.6;
+
+    padding: 20px;
+
+    transition:
+
+        background-color 0.4s ease,
+
+        border-color 0.25s ease;
+
+}
+
+.sp-image-frame:hover .sp-image-placeholder {
+
+    border-color: var(--research-accent);
+
+}
+
+
+/* IMAGE STYLING FOR LATER */
+
+.sp-image-frame img,
+.sp-gallery-image img,
+.sp-timeline-image img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 5px;
+
+}
+
+
+/* TECHNICAL FRAME CORNERS */
+
+.sp-image-frame .frame-corner {
+
+    position: absolute;
+
+    width: 20px;
+
+    height: 20px;
+
+    border-style: solid;
+
+    border-color: var(--research-accent);
+
+    border-width: 0;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    transition: transform 0.25s ease;
+
+}
+
+.sp-image-frame .top-left {
+
+    top: -6px;
+
+    left: -6px;
+
+    border-top-width: 1px;
+
+    border-left-width: 1px;
+
+}
+
+.sp-image-frame .top-right {
+
+    top: -6px;
+
+    right: -6px;
+
+    border-top-width: 1px;
+
+    border-right-width: 1px;
+
+}
+
+.sp-image-frame .bottom-left {
+
+    bottom: -6px;
+
+    left: -6px;
+
+    border-bottom-width: 1px;
+
+    border-left-width: 1px;
+
+}
+
+.sp-image-frame .bottom-right {
+
+    bottom: -6px;
+
+    right: -6px;
+
+    border-bottom-width: 1px;
+
+    border-right-width: 1px;
+
+}
+
+.sp-image-frame:hover .top-left {
+
+    transform: translate(-3px, -3px);
+
+}
+
+.sp-image-frame:hover .top-right {
+
+    transform: translate(3px, -3px);
+
+}
+
+.sp-image-frame:hover .bottom-left {
+
+    transform: translate(-3px, 3px);
+
+}
+
+.sp-image-frame:hover .bottom-right {
+
+    transform: translate(3px, 3px);
+
+}
+
+
+/* =========================================
+   SCIENTIFIC QUESTION
+========================================= */
+
+.sp-science-feature {
+
+    padding: clamp(25px, 4vw, 50px);
+
+    background: #293f49;
+
+    border-radius: 6px;
+
+}
+
+.sp-science-feature h2 {
+
+    max-width: 900px;
+
+    font-size: clamp(28px, 4vw, 48px);
+
+    font-weight: 500;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.03em;
+
+    color: #edf2e9;
+
+    margin-bottom: 25px;
+
+}
+
+.sp-science-feature p {
+
+    max-width: 760px;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: #bdcbc9;
+
+}
+
+html[data-theme="dark"] .sp-science-feature {
+
+    background: #1c2d37;
+
+}
+
+
+/* =========================================
+   EXPANDABLE SCIENTIFIC CONCEPTS
+========================================= */
+
+.sp-concepts {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    align-items: start;
+
+    margin-top: 25px;
+
+}
+
+.sp-concept {
+
+    background: var(--research-surface);
+
+    border: 1px solid var(--research-border);
+
+    border-radius: 5px;
+
+    transition: border-color 0.25s ease;
+
+}
+
+.sp-concept:hover,
+.sp-concept[open] {
+
+    border-color: var(--research-accent);
+
+}
+
+.sp-concept summary {
+
+    list-style: none;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 15px;
+
+    font-family: var(--research-mono);
+
+    font-size: 13px;
+
+    color: var(--research-text);
+
+    cursor: pointer;
+
+}
+
+.sp-concept summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.sp-concept summary::after {
+
+    content: "+";
+
+    color: var(--research-accent);
+
+    font-size: 19px;
+
+}
+
+.sp-concept[open] summary::after {
+
+    content: "−";
+
+}
+
+.sp-concept p {
+
+    padding: 0 15px 17px;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: var(--research-muted);
+
+}
+
+
+/* =========================================
+   INSIDE THE LABORATORY
+========================================= */
+
+.sp-lab-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1fr)
+
+        minmax(0, 1fr);
+
+    gap: clamp(25px, 4vw, 60px);
+
+    align-items: center;
+
+}
+
+.sp-lab-image {
+
+    aspect-ratio: 4 / 5;
+
+}
+
+.sp-lab-text h3 {
+
+    font-size: clamp(23px, 2.8vw, 34px);
+
+    font-weight: 500;
+
+    line-height: 1.25;
+
+    color: var(--research-accent);
+
+    margin: 15px 0 20px;
+
+}
+
+.sp-lab-text p:not(.sp-label) {
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: var(--research-muted);
+
+    margin-bottom: 18px;
+
+}
+
+
+/* SKILL TAGS */
+
+.sp-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 20px;
+
+}
+
+.sp-tags span {
+
+    padding: 7px 10px;
+
+    font-family: var(--research-mono);
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    color: var(--research-muted);
+
+    border: 1px solid var(--research-border);
+
+    border-radius: 4px;
+
+}
+
+
+/* LAB PHOTO GALLERY */
+
+.sp-lab-gallery {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+    margin-top: 35px;
+
+}
+
+.sp-gallery-image {
+
+    aspect-ratio: 16 / 10;
+
+    height: auto;
+
+}
+
+.sp-lab-gallery figcaption {
+
+    margin-top: 12px;
+
+    font-family: var(--research-mono);
+
+    font-size: 12px;
+
+    color: var(--research-muted);
+
+}
+
+
+/* =========================================
+   EXPERIMENTAL TIMELINE
+========================================= */
+
+.sp-timeline {
+
+    position: relative;
+
+    margin-top: 35px;
+
+    padding-left: 55px;
+
+}
+
+
+/* VERTICAL TIMELINE LINE */
+
+.sp-timeline::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 15px;
+
+    bottom: 15px;
+
+    left: 14px;
+
+    width: 1px;
+
+    background: var(--research-secondary);
+
+}
+
+.sp-timeline-item {
+
+    position: relative;
+
+    margin-bottom: 35px;
+
+}
+
+.sp-timeline-item:last-child {
+
+    margin-bottom: 0;
+
+}
+
+.sp-timeline-marker {
+
+    position: absolute;
+
+    top: 0;
+
+    left: -55px;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 29px;
+
+    height: 29px;
+
+    background: var(--research-background);
+
+    border: 1px solid var(--research-secondary);
+
+    border-radius: 50%;
+
+    color: var(--research-accent);
+
+    font-family: var(--research-mono);
+
+    font-size: 11px;
+
+    z-index: 1;
+
+}
+
+.sp-timeline-content {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1fr)
+
+        minmax(0, 0.85fr);
+
+    gap: 25px;
+
+    align-items: center;
+
+    padding-bottom: 30px;
+
+    border-bottom: 1px solid var(--research-border);
+
+}
+
+.sp-timeline-item:last-child
+.sp-timeline-content {
+
+    border-bottom: 0;
+
+    padding-bottom: 0;
+
+}
+
+.sp-timeline-text h3 {
+
+    font-size: 23px;
+
+    font-weight: 500;
+
+    color: var(--research-accent);
+
+    margin-bottom: 13px;
+
+}
+
+.sp-timeline-text p {
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    color: var(--research-muted);
+
+}
+
+.sp-timeline-image {
+
+    height: auto;
+
+    aspect-ratio: 16 / 9;
+
+}
+
+
+/* =========================================
+   HYSTERESIS GRAPH CONTAINER
+========================================= */
+
+.sp-graph-card {
+
+    min-width: 0;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: clamp(18px, 3vw, 35px);
+
+    background: var(--research-surface);
+
+    border: 1px solid var(--research-border);
+
+    border-radius: 6px;
+
+}
+
+.sp-visually-hidden {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    padding: 0;
+
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+
+    border: 0;
+
+}
+
+
+/* HIDE DEFAULT RADIO BUTTON APPEARANCE */
+
+.sp-graph-card > input[type="radio"] {
+
+    position: absolute;
+
+    opacity: 0;
+
+    width: 1px;
+
+    height: 1px;
+
+}
+
+
+/* GRAPH LAYOUT */
+
+.sp-graph {
+
+    max-width: 720px;
+
+    margin: 0 auto;
+
+}
+
+.sp-hysteresis-svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    margin: 20px auto 10px;
+
+    overflow: visible;
+
+}
+
+.sp-graph-grid-line {
+
+    fill: none;
+
+    stroke: var(--research-border);
+
+    stroke-width: 0.5;
+
+    opacity: 0.6;
+
+}
+
+.sp-graph-axis {
+
+    stroke: var(--research-muted);
+
+    stroke-width: 0.8;
+
+    opacity: 0.8;
+
+}
+
+.sp-graph-loop {
+
+    fill: none;
+
+    stroke: var(--research-accent);
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+}
+
+.sp-axis-label {
+
+    fill: var(--research-muted);
+
+    font-family: var(--research-mono);
+
+    font-size: 9px;
+
+}
+
+.sp-graph-caption {
+
+    font-family: var(--research-mono);
+
+    font-size: 11px;
+
+    text-align: center;
+
+    color: var(--research-muted);
+
+}
+
+
+/* =========================================
+   GRAPH ANNOTATIONS
+========================================= */
+
+.sp-graph-annotation {
+
+    display: none;
+
+    color: var(--research-secondary);
+
+}
+
+.sp-graph-annotation circle {
+
+    fill: var(--research-secondary);
+
+    stroke: var(--research-surface);
+
+    stroke-width: 1;
+
+}
+
+.sp-graph-annotation text {
+
+    font-family: var(--research-mono);
+
+    font-size: 10px;
+
+    fill: var(--research-text);
+
+}
+
+.sp-annotation-line {
+
+    stroke: var(--research-secondary);
+
+    stroke-width: 1.2;
+
+    stroke-dasharray: 4 3;
+
+}
+
+.sp-shifted-loop {
+
+    fill: none;
+
+    stroke: var(--research-secondary);
+
+    stroke-width: 1.8;
+
+    stroke-dasharray: 5 3;
+
+}
+
+
+/* SHOW ANNOTATIONS BASED ON SELECTION */
+
+#sp-coercivity:checked
+~ .sp-graph
+.sp-coercivity-annotation {
+
+    display: block;
+
+}
+
+#sp-remanence:checked
+~ .sp-graph
+.sp-remanence-annotation {
+
+    display: block;
+
+}
+
+#sp-exchange-bias:checked
+~ .sp-graph
+.sp-exchange-annotation {
+
+    display: block;
+
+}
+
+
+/* =========================================
+   GRAPH INTERACTION CONTROLS
+========================================= */
+
+.sp-graph-controls {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 30px;
+
+}
+
+.sp-graph-controls label {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 40px;
+
+    padding: 10px 18px;
+
+    border: 1px solid var(--research-border);
+
+    border-radius: 4px;
+
+    background: var(--research-background);
+
+    color: var(--research-muted);
+
+    font-family: var(--research-mono);
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+
+        background-color 0.25s ease,
+
+        border-color 0.25s ease,
+
+        color 0.25s ease;
+
+}
+
+.sp-graph-controls label:hover {
+
+    border-color: var(--research-accent);
+
+    color: var(--research-accent);
+
+}
+
+
+/* ACTIVE CONTROL */
+
+#sp-coercivity:checked
+~ .sp-graph-controls
+label[for="sp-coercivity"],
+
+#sp-remanence:checked
+~ .sp-graph-controls
+label[for="sp-remanence"],
+
+#sp-exchange-bias:checked
+~ .sp-graph-controls
+label[for="sp-exchange-bias"] {
+
+    border-color: var(--research-accent);
+
+    color: var(--research-accent);
+
+    background: transparent;
+
+}
+
+
+/* KEYBOARD FOCUS */
+
+#sp-coercivity:focus-visible
+~ .sp-graph-controls
+label[for="sp-coercivity"],
+
+#sp-remanence:focus-visible
+~ .sp-graph-controls
+label[for="sp-remanence"],
+
+#sp-exchange-bias:focus-visible
+~ .sp-graph-controls
+label[for="sp-exchange-bias"] {
+
+    outline: 2px solid var(--research-accent);
+
+    outline-offset: 3px;
+
+}
+
+
+/* =========================================
+   GRAPH EXPLANATIONS
+========================================= */
+
+.sp-graph-explanations {
+
+    min-height: 145px;
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    background: var(--research-background);
+
+    border-left: 2px solid var(--research-accent);
+
+    border-radius: 0 4px 4px 0;
+
+}
+
+.sp-graph-explanation {
+
+    display: none;
+
+}
+
+.sp-graph-explanation h3 {
+
+    font-size: 22px;
+
+    font-weight: 500;
+
+    color: var(--research-accent);
+
+    margin-bottom: 12px;
+
+}
+
+.sp-graph-explanation p {
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    color: var(--research-muted);
+
+}
+
+#sp-coercivity:checked
+~ .sp-graph-explanations
+.sp-coercivity-text {
+
+    display: block;
+
+}
+
+#sp-remanence:checked
+~ .sp-graph-explanations
+.sp-remanence-text {
+
+    display: block;
+
+}
+
+#sp-exchange-bias:checked
+~ .sp-graph-explanations
+.sp-exchange-text {
+
+    display: block;
+
+}
+
+
+/* =========================================
+   TECHNICAL EXPERIENCE
+========================================= */
+
+.sp-experience-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+}
+
+.sp-experience-card {
+
+    padding: 24px;
+
+    background: var(--research-surface);
+
+    border: 1px solid var(--research-border);
+
+    border-radius: 5px;
+
+    transition:
+
+        border-color 0.25s ease,
+
+        transform 0.25s ease;
+
+}
+
+.sp-experience-card:hover {
+
+    border-color: var(--research-accent);
+
+    transform: translateY(-3px);
+
+}
+
+.sp-experience-card h3 {
+
+    font-size: 20px;
+
+    font-weight: 500;
+
+    color: var(--research-accent);
+
+    margin-bottom: 12px;
+
+}
+
+.sp-experience-card p {
+
+    font-size: 14px;
+
+    line-height: 1.75;
+
+    color: var(--research-muted);
+
+}
+
+
+/* =========================================
+   ONGOING RESEARCH SECTION
+========================================= */
+
+.sp-ongoing {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 25px;
+
+    padding: 40px 0;
+
+}
+
+.sp-ongoing-marker {
+
+    font-size: 35px;
+
+    line-height: 1;
+
+    color: var(--research-accent);
+
+}
+
+.sp-ongoing h2 {
+
+    font-size: 28px;
+
+    font-weight: 500;
+
+    color: var(--research-accent);
+
+    margin: 12px 0 15px;
+
+}
+
+.sp-ongoing p:not(.sp-label) {
+
+    max-width: 800px;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: var(--research-muted);
+
+}
+
+
+/* =========================================
+   BACK TO RESEARCH
+========================================= */
+
+.sp-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 10px 0 0;
+
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .sp-concepts {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .sp-hero-grid {
+
+        gap: 30px;
+
+    }
+
+    .sp-container .sp-title {
+
+        font-size: 45px;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 760px) {
+
+    .spintronics-page .sp-container {
+
+        padding-top: 15px;
+
+    }
+
+    .sp-hero-grid {
+
+        grid-template-columns: 1fr;
+
+        padding: 35px 0;
+
+        gap: 30px;
+
+    }
+
+    .sp-container .sp-title {
+
+        font-size: clamp(36px, 10vw, 48px);
+
+    }
+
+    .sp-container .sp-hero-description {
+
+        font-size: 15px;
+
+    }
+
+    .sp-research-details {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+    }
+
+    .sp-section {
+
+        padding: 40px 0;
+
+    }
+
+    .sp-container .sp-heading {
+
+        font-size: 32px;
+
+    }
+
+    .sp-lab-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .sp-lab-image {
+
+        aspect-ratio: 4 / 3;
+
+    }
+
+    .sp-lab-gallery {
+
+        gap: 12px;
+
+    }
+
+    .sp-timeline {
+
+        padding-left: 38px;
+
+    }
+
+    .sp-timeline::before {
+
+        left: 11px;
+
+    }
+
+    .sp-timeline-marker {
+
+        left: -38px;
+
+        width: 24px;
+
+        height: 24px;
+
+        font-size: 10px;
+
+    }
+
+    .sp-timeline-content {
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+
+    }
+
+    .sp-timeline-text h3 {
+
+        font-size: 20px;
+
+    }
+
+    .sp-graph-card {
+
+        padding: 15px;
+
+    }
+
+    .sp-graph-controls {
+
+        gap: 7px;
+
+        margin-top: 20px;
+
+    }
+
+    .sp-graph-controls label {
+
+        font-size: 11px;
+
+        padding: 8px 10px;
+
+    }
+
+    .sp-graph-explanations {
+
+        padding: 18px;
+
+    }
+
+    .sp-experience-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .sp-ongoing {
+
+        gap: 15px;
+
+        padding: 30px 0;
+
+    }
+
+}
+
+@media (max-width: 390px) {
+
+    .sp-concepts {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .sp-lab-gallery {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sp-container *,
+    .sp-container *::before,
+    .sp-container *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}

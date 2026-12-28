@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- INSTANT THEME INITIALIZATION -->
+    <script>
+        (function () {
+            let theme = "light";
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+            } catch (error) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        html { background-color: #DDE5DA; color-scheme: light; }
+        html[data-theme="dark"] { background-color: #244562; color-scheme: dark; }
+    </style>
+
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>About Me | Shifali Dinesh</title>
+    <meta name="description"
+      content="Learn about Shifali Dinesh, her engineering background, technical skills, personal interests, and passion for design, experimentation, and exploration.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details.css">
+
+    <script src="script.js" defer></script>
+
+    <link rel="stylesheet" href="page-loader.css">
+    <script src="page-loader.js"></script>
+
+</head>
+
+<body>
+
+
+    <!-- SIDEBAR NAVIGATION -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="wordmark">
+
+            Shifali Dinesh
+
+        </a>
+
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="about.html" class="nav-link active" aria-current="page">About Me</a>
+
+            <a href="projects.html" class="nav-link">Projects</a>
+
+            <a href="research.html" class="nav-link">Research</a>
+
+            <a href="resume.html" class="nav-link">Resume</a>
+
+        </nav>
+
+
+
+        <!-- SIDEBAR QUICK LINKS -->
+
+        <div class="sidebar-footer">
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+
+
+            <button class="theme-toggle"
+                    id="theme-toggle"
+                    type="button">
+
+                <svg class="moon-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1
+                             A7 7 0 0 0 20.9 13.35Z"/>
+
+                </svg>
+
+
+                <svg class="sun-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true"
+                     hidden>
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2V5 M12 19V22
+                             M2 12H5 M19 12H22
+                             M5 5L7 7 M17 17L19 19
+                             M5 19L7 17 M17 7L19 5"/>
+
+                </svg>
+
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN ABOUT CONTENT -->
+
+    <main class="main-content">
+
+        <section class="about-section" id="about">
+
+            <h1 class="about-page-title">
+
+                About me.
+
+            </h1>
+
+            <div class="about-layout">
+
+
+                <!-- ABOUT TEXT -->
+
+                <div class="about-content">
+
+
+                    <!-- ENGINEERING BACKGROUND -->
+
+                    <section class="about-blurb">
+
+                        <h2 class="about-subtitle">
+
+                            What I've done.
+
+                        </h2>
+
+                        <p>
+
+                            My interest in engineering began with a
+                            biotechnology course in high school.
+                            At Harvey Mudd, that interest grew through
+                            hands-on experiences in the machine shop,
+                            building a hammer, and working with Stoke
+                            Space on a flexline cleaning prototype.
+
+                            These experiences have taught me how much
+                            I enjoy solving problems, experimenting,
+                            and understanding how things work.
+
+                        </p>
+
+                    </section>
+
+
+
+                    <!-- CURRENT INTERESTS -->
+
+                    <section class="about-blurb">
+
+                        <h2 class="about-subtitle">
+
+                            What I'm working on.
+
+                        </h2>
+
+                        <p>
+
+                            I'm currently developing a planetary
+                            exploration rover and exploring different
+                            areas of engineering, particularly mechanical
+                            design, robotics, and biotechnology.
+
+                            I'm interested in developing technology
+                            that can withstand harsh environments,
+                            open up new possibilities for exploration,
+                            and improve life on Earth.
+
+                        </p>
+
+                        <p>
+
+                            I want to keep learning and working across
+                            different fields as I discover where my
+                            interests take me.
+
+                        </p>
+
+                    </section>
+
+
+
+                    <!-- PERSONAL INTERESTS -->
+
+                    <section class="about-blurb">
+
+                        <h2 class="about-subtitle">
+
+                            A little more about me.
+
+                        </h2>
+
+                        <p>
+
+                            I've played competitive tennis for most
+                            of my life. Outside of engineering, I enjoy
+                            content creation, digital art, and learning
+                            about philosophy.
+
+                            I'm also always up for discovering a new
+                            coffee shop, especially if it turns into
+                            an excuse to explore somewhere new.
+
+                        </p>
+
+                    </section>
+
+                </div>
+
+
+
+                <!-- PERSONAL INTERESTS COLLAGE -->
+
+                <div class="about-visual interests-visual">
+
+                    <figure class="interests-artwork">
+
+                        <img src="assets/personal/interests-collage.svg"
+                             alt="Illustrations of engineering, space, competitive tennis, philosophy, digital art and coffee shops"
+                             class="interests-collage-image">
+
+                    </figure>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- STAR DIVIDER -->
+
+        <div class="section-divider" aria-hidden="true">
+
+            <span></span>
+
+            <svg viewBox="0 0 24 24">
+
+                <path d="M12 0
+                         Q12 12 24 12
+                         Q12 12 12 24
+                         Q12 12 0 12
+                         Q12 12 12 0Z"/>
+
+            </svg>
+
+            <span></span>
+
+        </div>
+
+
+
+        <!-- INTERACTIVE ENGINEERING TOOLKIT -->
+
+        <section class="toolkit-section" id="toolkit">
+            <h2 class="section-title">Engineering toolkit.</h2>
+            <div class="toolkit-grid">
+                <article class="toolkit-card">
+                    <h3>Mechanical Design</h3>
+                    <ul class="toolkit-skills">
+                        <li>SolidWorks</li>
+                        <li>Finite Element Analysis (FEA)</li>
+                        <li>Parametric Modeling</li>
+                        <li>3D CAD</li>
+                        <li>Engineering Drawings</li>
+                        <li>Tolerance Analysis</li>
+                        <li>Mechanical Assemblies</li>
+                        <li>OpenRocket</li>
+                        <li>Human-Centered Design</li>
+                    </ul>
+                </article>
+
+                <article class="toolkit-card">
+                    <h3>Manufacturing</h3>
+                    <ul class="toolkit-skills">
+                        <li>CNC Machining</li>
+                        <li>Manual Milling</li>
+                        <li>Lathe Turning</li>
+                        <li>FDM 3D Printing</li>
+                        <li>Laser Cutting</li>
+                        <li>Waterjet Cutting</li>
+                        <li>Bandsaw</li>
+                        <li>Mechanical Assembly</li>
+                        <li>Dimensional Inspection</li>
+                        <li>Material Selection</li>
+                    </ul>
+                </article>
+
+                <article class="toolkit-card">
+                    <h3>Programming</h3>
+                    <ul class="toolkit-skills">
+                        <li>Python</li>
+                        <li>MATLAB</li>
+                        <li>R</li>
+                        <li>C#</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>GitHub</li>
+                    </ul>
+                </article>
+
+                <article class="toolkit-card">
+                    <h3>Electronics &amp; Controls</h3>
+                    <ul class="toolkit-skills">
+                        <li>LabVIEW</li>
+                        <li>Oscilloscope</li>
+                        <li>Multimeter</li>
+                        <li>Function Generator</li>
+                        <li>Breadboarding</li>
+                        <li>Soldering</li>
+                        <li>PCB Assembly</li>
+                        <li>PWM Motor Control</li>
+                        <li>Feedback Control</li>
+                        <li>Pressure Sensors</li>
+                        <li>Dynamic System Modeling</li>
+                        <li>Circuit Analysis</li>
+                        <li>Sensor Calibration</li>
+                    </ul>
+                </article>
+
+                <article class="toolkit-card">
+                    <h3>Experimental Research</h3>
+                    <ul class="toolkit-skills">
+                        <li>PPMS Cryostat</li>
+                        <li>Magnetic Thin-Film Characterization</li>
+                        <li>Hysteresis Analysis</li>
+                        <li>FTIR Spectroscopy</li>
+                        <li>UV-Vis Spectroscopy</li>
+                        <li>Optical Testing</li>
+                        <li>Experimental Design</li>
+                        <li>Prototype Testing</li>
+                        <li>Equipment Troubleshooting</li>
+                        <li>Measurement Repeatability</li>
+                    </ul>
+                </article>
+
+                <article class="toolkit-card">
+                    <h3>Data Analysis</h3>
+                    <ul class="toolkit-skills">
+                        <li>OriginLab</li>
+                        <li>RStudio</li>
+                        <li>Microsoft Excel</li>
+                        <li>Statistical Analysis</li>
+                        <li>Hypothesis Testing</li>
+                        <li>Regression Analysis</li>
+                        <li>Curve Fitting</li>
+                        <li>Chi-Square Analysis</li>
+                        <li>Data Visualization</li>
+                        <li>Uncertainty Analysis</li>
+                        <li>Background Correction</li>
+                        <li>Experimental Data Processing</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

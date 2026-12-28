@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- INSTANT THEME INITIALIZATION -->
+    <script>
+        (function () {
+            let theme = "light";
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+            } catch (error) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        html { background-color: #DDE5DA; color-scheme: light; }
+        html[data-theme="dark"] { background-color: #244562; color-scheme: dark; }
+    </style>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Planetary Exploration Rover | Shifali Dinesh</title>
+    <meta name="description"
+      content="An ongoing independent planetary exploration rover project exploring modular mechanical design, mobility, suspension, and autonomous navigation.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="rover.css">
+
+    <script src="script.js" defer></script>
+
+    <link rel="stylesheet" href="page-loader.css">
+    <script src="page-loader.js"></script>
+
+</head>
+
+<body class="rover-page">
+
+
+    <!-- SIDEBAR NAVIGATION -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="wordmark">
+            Shifali Dinesh
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="about.html" class="nav-link">About Me</a>
+
+            <a href="projects.html" class="nav-link active" aria-current="location">Projects</a>
+
+            <a href="research.html" class="nav-link">Research</a>
+
+            <a href="resume.html" class="nav-link">Resume</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+
+            <button class="theme-toggle"
+                    id="theme-toggle"
+                    type="button">
+
+                <svg class="moon-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1
+                             A7 7 0 0 0 20.9 13.35Z"/>
+
+                </svg>
+
+                <svg class="sun-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true"
+                     hidden>
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2V5 M12 19V22
+                             M2 12H5 M19 12H22
+                             M5 5L7 7 M17 17L19 19
+                             M5 19L7 17 M17 7L19 5"/>
+
+                </svg>
+
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN PROJECT CONTENT -->
+
+    <main class="main-content">
+
+        <div class="rover-wrapper">
+
+
+            <!-- PROJECT HERO -->
+
+            <header class="rover-hero">
+
+                <a href="projects.html" class="rover-back">
+                    ← All projects
+                </a>
+
+                <div class="rover-hero-meta">
+
+                    <p class="rover-eyebrow">
+                        INDEPENDENT ENGINEERING PROJECT
+                    </p>
+
+                    <span class="rover-status">
+                        <span class="rover-status-dot"></span>
+                        In development
+                    </span>
+
+                </div>
+
+                <h1>Planetary Exploration Rover.</h1>
+
+                <p class="rover-intro">
+
+                    Exploring the design and development of
+                    a modular robotic platform for autonomous
+                    planetary exploration.
+
+                </p>
+
+
+                <!-- ROVER CONCEPT BLUEPRINT -->
+
+                <a href="assets/rover/rover-blueprint.svg"
+   target="_blank"
+   rel="noopener noreferrer">
+
+    <img src="assets/rover/rover-blueprint.svg"
+         alt="Conceptual engineering blueprint of a six-wheel planetary exploration rover"
+         class="rover-blueprint-image">
+
+</a>
+
+                        <!-- ROVER BODY -->
+
+                        <g class="blueprint-main">
+
+                            <path d="M215 160
+                                     H685
+                                     L720 205
+                                     L680 235
+                                     H220
+                                     L180 205Z"/>
+
+                            <rect x="275"
+                                  y="120"
+                                  width="350"
+                                  height="40"
+                                  rx="4"/>
+
+                            <rect x="300"
+                                  y="130"
+                                  width="300"
+                                  height="18"
+                                  rx="2"/>
+
+                            <path d="M230 185H670"/>
+
+                            <path d="M250 217H650"/>
+
+
+                            <!-- CAMERA MAST -->
+
+                            <rect x="438"
+                                  y="70"
+                                  width="24"
+                                  height="50"/>
+
+                            <rect x="405"
+                                  y="45"
+                                  width="90"
+                                  height="28"
+                                  rx="5"/>
+
+                            <circle cx="425"
+                                    cy="59"
+                                    r="7"/>
+
+                            <circle cx="475"
+                                    cy="59"
+                                    r="7"/>
+
+
+                            <!-- SUSPENSION CONCEPT -->
+
+                            <path d="M320 235
+                                     L250 270
+                                     L450 270
+                                     L580 235
+                                     L650 270"/>
+
+                            <path d="M320 235L450 270"/>
+
+                            <circle cx="320"
+                                    cy="235"
+                                    r="10"/>
+
+                            <circle cx="580"
+                                    cy="235"
+                                    r="10"/>
+
+                        </g>
+
+
+                        <!-- WHEELS -->
+
+                        <g class="blueprint-far-wheels">
+
+                            <circle cx="275" cy="260" r="47"/>
+                            <circle cx="475" cy="260" r="47"/>
+                            <circle cx="675" cy="260" r="47"/>
+
+                        </g>
+
+                        <g class="blueprint-wheels">
+
+                            <circle cx="250" cy="270" r="48"/>
+                            <circle cx="450" cy="270" r="48"/>
+                            <circle cx="650" cy="270" r="48"/>
+
+                            <circle cx="250" cy="270" r="35"/>
+                            <circle cx="450" cy="270" r="35"/>
+                            <circle cx="650" cy="270" r="35"/>
+
+                            <circle cx="250" cy="270" r="13"/>
+                            <circle cx="450" cy="270" r="13"/>
+                            <circle cx="650" cy="270" r="13"/>
+
+                        </g>
+
+
+                        <!-- TECHNICAL CALLOUTS -->
+
+                        <g class="blueprint-callout-lines">
+
+                            <path d="M495 59H600L640 35"/>
+
+                            <path d="M300 138H180L130 90"/>
+
+                            <path d="M700 200H775L805 170"/>
+
+                            <path d="M210 290H130L100 325"/>
+
+                        </g>
+
+                        <g class="blueprint-labels">
+
+                            <text x="645" y="30">
+                                Sensor mast
+                            </text>
+
+                            <text x="45" y="78">
+                                Modular payload
+                            </text>
+
+                            <text x="750" y="155">
+                                Chassis
+                            </text>
+
+                            <text x="45" y="345">
+                                Mobility
+                            </text>
+
+                            <text x="450"
+                                  y="393"
+                                  text-anchor="middle">
+
+                                SIDE VIEW · CONCEPTUAL
+
+                            </text>
+
+                        </g>
+
+
+                        <!-- DIMENSION GUIDES -->
+
+                        <g class="blueprint-guides">
+
+                            <path d="M250 335V365
+                                     M650 335V365
+                                     M250 355H650"/>
+
+                            <path d="M243 348L257 362
+                                     M643 348L657 362"/>
+
+                        </g>
+
+
+                        <!-- DECORATIVE STAR -->
+
+                        <path class="blueprint-star"
+                              d="M810 40
+                                 Q810 55 825 55
+                                 Q810 55 810 70
+                                 Q810 55 795 55
+                                 Q810 55 810 40Z"/>
+
+                    </svg>
+
+                    <figcaption>
+
+                        Preliminary rover concept.
+                        Illustrative only — not final CAD
+                        or a dimensioned manufacturing drawing.
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- PROJECT INFORMATION -->
+
+                <div class="rover-metadata">
+
+                    <div class="rover-meta-item">
+
+                        <span>Project type</span>
+                        <p>Independent project</p>
+
+                    </div>
+
+                    <div class="rover-meta-item">
+
+                        <span>Focus</span>
+                        <p>Planetary robotics</p>
+
+                    </div>
+
+                    <div class="rover-meta-item">
+
+                        <span>Development stage</span>
+                        <p>Planning and learning</p>
+
+                    </div>
+
+                    <div class="rover-meta-item">
+
+                        <span>Disciplines</span>
+                        <p>Mechanical, electrical &amp; software</p>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- STICKY CONTENT NAVIGATION -->
+
+            <nav class="rover-navigation"
+                 aria-label="Project contents">
+
+                <a href="#overview">Overview</a>
+                <a href="#architecture">Architecture</a>
+                <a href="#development">Development</a>
+                <a href="#decisions">Design decisions</a>
+                <a href="#journal">Journal</a>
+
+            </nav>
+
+
+            <!-- PROJECT OVERVIEW -->
+
+            <section class="rover-section" id="overview">
+
+                <p class="rover-eyebrow">
+                    PROJECT OVERVIEW
+                </p>
+
+                <h2>Designing for exploration.</h2>
+
+                <div class="rover-overview-grid">
+
+                    <div class="rover-copy">
+
+                        <p>
+
+                            The goal of this independent project
+                            is to explore the engineering behind
+                            a planetary rover, from mechanical
+                            architecture and mobility to autonomous
+                            navigation and system integration.
+
+                        </p>
+
+                        <p>
+
+                            The project is intended to bring
+                            together multiple engineering
+                            disciplines through an iterative
+                            process of designing, building
+                            and testing.
+
+                        </p>
+
+                    </div>
+
+                    <aside class="rover-objective">
+
+                        <p class="rover-eyebrow">
+                            DESIGN OBJECTIVE
+                        </p>
+
+                        <h3>
+
+                            Develop a modular robotic platform
+                            capable of navigating varied terrain
+                            and supporting exploration tasks.
+
+                        </h3>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+
+            <!-- STAR DIVIDER -->
+
+            <div class="section-divider" aria-hidden="true">
+
+                <span></span>
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M12 0
+                             Q12 12 24 12
+                             Q12 12 12 24
+                             Q12 12 0 12
+                             Q12 12 12 0Z"/>
+
+                </svg>
+
+                <span></span>
+
+            </div>
+
+
+            <!-- INTERACTIVE SYSTEM ARCHITECTURE -->
+
+            <section class="rover-section" id="architecture">
+
+                <p class="rover-eyebrow">
+                    SYSTEM ARCHITECTURE
+                </p>
+
+                <h2>One rover, interconnected systems.</h2>
+
+                <p class="rover-section-description">
+
+                    Select a subsystem to explore its intended
+                    functions and development goals.
+
+                </p>
+
+                <fieldset class="rover-system-map">
+
+                    <legend class="rover-visually-hidden">
+                        Select a rover subsystem
+                    </legend>
+
+
+                    <!-- SUBSYSTEM SELECTION CONTROLS -->
+
+                    <input type="radio"
+                           name="rover-system"
+                           id="system-mechanical"
+                           checked>
+
+                    <input type="radio"
+                           name="rover-system"
+                           id="system-electronics">
+
+                    <input type="radio"
+                           name="rover-system"
+                           id="system-autonomy">
+
+                    <input type="radio"
+                           name="rover-system"
+                           id="system-payload">
+
+
+                    <!-- INTERACTIVE MAP -->
+
+                    <div class="rover-map-nodes">
+
+                        <svg class="rover-map-connections"
+                             viewBox="0 0 600 250"
+                             preserveAspectRatio="none"
+                             aria-hidden="true">
+
+                            <path d="M300 125
+                                     L100 62.5
+                                     M300 125
+                                     L100 187.5
+                                     M300 125
+                                     L500 62.5
+                                     M300 125
+                                     L500 187.5"/>
+
+                        </svg>
+
+                        <div class="rover-map-core">
+
+                            <svg viewBox="0 0 60 60"
+                                 aria-hidden="true">
+
+                                <rect x="16" y="17"
+                                      width="28" height="26"
+                                      rx="3"/>
+
+                                <path d="M10 18V26
+                                         M10 34V42
+                                         M50 18V26
+                                         M50 34V42
+                                         M16 22H10
+                                         M16 38H10
+                                         M44 22H50
+                                         M44 38H50"/>
+
+                                <circle cx="30"
+                                        cy="30"
+                                        r="7"/>
+
+                            </svg>
+
+                            <span>ROVER</span>
+
+                        </div>
+
+                        <label for="system-mechanical"
+                               class="rover-system-node node-mechanical">
+
+                            Mechanical
+                            Systems
+
+                        </label>
+
+                        <label for="system-electronics"
+                               class="rover-system-node node-electronics">
+
+                            Electronics
+                            &amp; Power
+
+                        </label>
+
+                        <label for="system-autonomy"
+                               class="rover-system-node node-autonomy">
+
+                            Autonomy
+                            &amp; Navigation
+
+                        </label>
+
+                        <label for="system-payload"
+                               class="rover-system-node node-payload">
+
+                            Modular
+                            Payloads
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- SUBSYSTEM INFORMATION -->
+
+                    <div class="rover-system-panels">
+
+                        <article class="rover-system-panel panel-mechanical">
+
+                            <p class="rover-eyebrow">
+                                MECHANICAL SYSTEMS
+                            </p>
+
+                            <h3>Mobility and structure.</h3>
+
+                            <p>
+
+                                The mechanical system will
+                                investigate chassis design,
+                                suspension, wheel geometry
+                                and terrain traversal.
+
+                            </p>
+
+                            <ul>
+
+                                <li>Six-wheel architecture</li>
+                                <li>Suspension design</li>
+                                <li>Structural design and CAD</li>
+                                <li>Manufacturing and assembly</li>
+
+                            </ul>
+
+                        </article>
+
+
+                        <article class="rover-system-panel panel-electronics">
+
+                            <p class="rover-eyebrow">
+                                ELECTRONICS &amp; POWER
+                            </p>
+
+                            <h3>Connecting hardware.</h3>
+
+                            <p>
+
+                                The electrical system will
+                                provide power, motor control,
+                                sensing and communication
+                                between the rover's subsystems.
+
+                            </p>
+
+                            <ul>
+
+                                <li>Power distribution</li>
+                                <li>Motor selection and control</li>
+                                <li>Sensor integration</li>
+                                <li>Onboard computing</li>
+
+                            </ul>
+
+                        </article>
+
+
+                        <article class="rover-system-panel panel-autonomy">
+
+                            <p class="rover-eyebrow">
+                                AUTONOMY &amp; NAVIGATION
+                            </p>
+
+                            <h3>Understanding the environment.</h3>
+
+                            <p>
+
+                                The autonomy system will
+                                explore how a rover can
+                                perceive its surroundings,
+                                navigate and make decisions.
+
+                            </p>
+
+                            <ul>
+
+                                <li>Localization and mapping</li>
+                                <li>Obstacle detection</li>
+                                <li>Path planning</li>
+                                <li>Autonomous navigation</li>
+
+                            </ul>
+
+                        </article>
+
+
+                        <article class="rover-system-panel panel-payload">
+
+                            <p class="rover-eyebrow">
+                                MODULAR PAYLOADS
+                            </p>
+
+                            <h3>Designing for adaptability.</h3>
+
+                            <p>
+
+                                A modular architecture will
+                                explore how instruments and
+                                functional components could
+                                be replaced or reconfigured.
+
+                            </p>
+
+                            <ul>
+
+                                <li>Interchangeable mounting</li>
+                                <li>Payload interfaces</li>
+                                <li>Sensor configurations</li>
+                                <li>Future system expansion</li>
+
+                            </ul>
+
+                        </article>
+
+                    </div>
+
+                </fieldset>
+
+            </section>
+
+
+            <!-- VERTICAL DEVELOPMENT TIMELINE -->
+
+            <section class="rover-section" id="development">
+
+                <p class="rover-eyebrow">
+                    DEVELOPMENT TIMELINE
+                </p>
+
+                <h2>From concept to reality.</h2>
+
+                <p class="rover-section-description">
+
+                    Planned development stages, to be updated
+                    as the project progresses.
+
+                </p>
+
+                <div class="rover-timeline">
+
+
+                    <article class="rover-timeline-item current">
+
+                        <span class="rover-timeline-marker"></span>
+
+                        <div class="rover-timeline-heading">
+
+                            <span class="rover-phase">
+                                PHASE 01
+                            </span>
+
+                            <span class="rover-phase-status">
+                                Planning
+                            </span>
+
+                        </div>
+
+                        <h3>Research and requirements</h3>
+
+                        <p>
+
+                            Study existing rover architectures,
+                            establish design requirements
+                            and identify the key engineering
+                            challenges.
+
+                        </p>
+
+                    </article>
+
+
+                    <article class="rover-timeline-item">
+
+                        <span class="rover-timeline-marker"></span>
+
+                        <div class="rover-timeline-heading">
+
+                            <span class="rover-phase">
+                                PHASE 02
+                            </span>
+
+                            <span class="rover-phase-status">
+                                Planned
+                            </span>
+
+                        </div>
+
+                        <h3>Mechanical architecture</h3>
+
+                        <p>
+
+                            Explore chassis configurations,
+                            suspension mechanisms, materials
+                            and mobility requirements.
+
+                        </p>
+
+                    </article>
+
+
+                    <article class="rover-timeline-item">
+
+                        <span class="rover-timeline-marker"></span>
+
+                        <div class="rover-timeline-heading">
+
+                            <span class="rover-phase">
+                                PHASE 03
+                            </span>
+
+                            <span class="rover-phase-status">
+                                Planned
+                            </span>
+
+                        </div>
+
+                        <h3>CAD and prototyping</h3>
+
+                        <p>
+
+                            Develop detailed models,
+                            investigate manufacturing
+                            approaches and iterate
+                            through physical prototypes.
+
+                        </p>
+
+                    </article>
+
+
+                    <article class="rover-timeline-item">
+
+                        <span class="rover-timeline-marker"></span>
+
+                        <div class="rover-timeline-heading">
+
+                            <span class="rover-phase">
+                                PHASE 04
+                            </span>
+
+                            <span class="rover-phase-status">
+                                Planned
+                            </span>
+
+                        </div>
+
+                        <h3>Electronics and integration</h3>
+
+                        <p>
+
+                            Integrate electrical components,
+                            sensors, control systems and
+                            onboard computing.
+
+                        </p>
+
+                    </article>
+
+
+                    <article class="rover-timeline-item">
+
+                        <span class="rover-timeline-marker"></span>
+
+                        <div class="rover-timeline-heading">
+
+                            <span class="rover-phase">
+                                PHASE 05
+                            </span>
+
+                            <span class="rover-phase-status">
+                                Planned
+                            </span>
+
+                        </div>
+
+                        <h3>Autonomy and navigation</h3>
+
+                        <p>
+
+                            Develop and evaluate navigation,
+                            environmental perception and
+                            autonomous movement.
+
+                        </p>
+
+                    </article>
+
+
+                    <article class="rover-timeline-item">
+
+                        <span class="rover-timeline-marker"></span>
+
+                        <div class="rover-timeline-heading">
+
+                            <span class="rover-phase">
+                                PHASE 06
+                            </span>
+
+                            <span class="rover-phase-status">
+                                Planned
+                            </span>
+
+                        </div>
+
+                        <h3>Testing and validation</h3>
+
+                        <p>
+
+                            Test the integrated rover,
+                            evaluate performance and
+                            identify opportunities
+                            for improvement.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ENGINEERING DECISION LOG -->
+
+            <section class="rover-section" id="decisions">
+
+                <p class="rover-eyebrow">
+                    ENGINEERING DECISION LOG
+                </p>
+
+                <h2>Behind the design.</h2>
+
+                <p class="rover-section-description">
+
+                    A record of engineering questions,
+                    alternatives and design trade-offs.
+
+                </p>
+
+                <div class="rover-decision-list">
+
+
+                    <!-- DECISION 01 -->
+
+                    <details class="rover-decision">
+
+                        <summary>
+
+                            <div class="rover-decision-title">
+
+                                <span>01</span>
+
+                                <h3>Suspension architecture</h3>
+
+                            </div>
+
+                            <span class="rover-expand"></span>
+
+                        </summary>
+
+                        <div class="rover-decision-content">
+
+                            <p class="rover-decision-status">
+                                UNDER EXPLORATION
+                            </p>
+
+                            <h4>Engineering question</h4>
+
+                            <p>
+
+                                What suspension configuration
+                                provides suitable terrain
+                                adaptability while keeping
+                                mechanical complexity manageable?
+
+                            </p>
+
+                            <h4>Alternatives to investigate</h4>
+
+                            <ul>
+
+                                <li>Rigid chassis</li>
+                                <li>Rocker-bogie suspension</li>
+                                <li>Independent suspension</li>
+
+                            </ul>
+
+                            <h4>Decision</h4>
+
+                            <p>To be determined.</p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- DECISION 02 -->
+
+                    <details class="rover-decision">
+
+                        <summary>
+
+                            <div class="rover-decision-title">
+
+                                <span>02</span>
+
+                                <h3>Wheel geometry and materials</h3>
+
+                            </div>
+
+                            <span class="rover-expand"></span>
+
+                        </summary>
+
+                        <div class="rover-decision-content">
+
+                            <p class="rover-decision-status">
+                                UNDER EXPLORATION
+                            </p>
+
+                            <h4>Engineering question</h4>
+
+                            <p>
+
+                                How should wheel geometry
+                                balance traction, durability,
+                                mass and terrain compatibility?
+
+                            </p>
+
+                            <h4>Considerations</h4>
+
+                            <ul>
+
+                                <li>Wheel diameter and width</li>
+                                <li>Tread geometry</li>
+                                <li>Material selection</li>
+                                <li>Manufacturability</li>
+
+                            </ul>
+
+                            <h4>Decision</h4>
+
+                            <p>To be determined.</p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- DECISION 03 -->
+
+                    <details class="rover-decision">
+
+                        <summary>
+
+                            <div class="rover-decision-title">
+
+                                <span>03</span>
+
+                                <h3>Modular chassis design</h3>
+
+                            </div>
+
+                            <span class="rover-expand"></span>
+
+                        </summary>
+
+                        <div class="rover-decision-content">
+
+                            <p class="rover-decision-status">
+                                UNDER EXPLORATION
+                            </p>
+
+                            <h4>Engineering question</h4>
+
+                            <p>
+
+                                How can the chassis accommodate
+                                interchangeable components
+                                without compromising structural
+                                integrity?
+
+                            </p>
+
+                            <h4>Considerations</h4>
+
+                            <ul>
+
+                                <li>Mounting interfaces</li>
+                                <li>Accessibility</li>
+                                <li>Structural stiffness</li>
+                                <li>Weight distribution</li>
+
+                            </ul>
+
+                            <h4>Decision</h4>
+
+                            <p>To be determined.</p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- DECISION 04 -->
+
+                    <details class="rover-decision">
+
+                        <summary>
+
+                            <div class="rover-decision-title">
+
+                                <span>04</span>
+
+                                <h3>Onboard computing and sensing</h3>
+
+                            </div>
+
+                            <span class="rover-expand"></span>
+
+                        </summary>
+
+                        <div class="rover-decision-content">
+
+                            <p class="rover-decision-status">
+                                UNDER EXPLORATION
+                            </p>
+
+                            <h4>Engineering question</h4>
+
+                            <p>
+
+                                What combination of computing
+                                hardware and sensors can support
+                                the intended autonomy functions?
+
+                            </p>
+
+                            <h4>Considerations</h4>
+
+                            <ul>
+
+                                <li>Processing requirements</li>
+                                <li>Power consumption</li>
+                                <li>Sensor accuracy</li>
+                                <li>Hardware integration</li>
+
+                            </ul>
+
+                            <h4>Decision</h4>
+
+                            <p>To be determined.</p>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </section>
+
+
+            <!-- DEVELOPMENT JOURNAL -->
+
+            <section class="rover-section" id="journal">
+
+                <p class="rover-eyebrow">
+                    DEVELOPMENT JOURNAL
+                </p>
+
+                <h2>Notes from the process.</h2>
+
+                <p class="rover-section-description">
+
+                    A chronological record of what I learn,
+                    design, test and improve throughout
+                    the project.
+
+                </p>
+
+                <div class="rover-journal-list">
+
+
+                    <!-- JOURNAL ENTRY TEMPLATE -->
+
+                    <article class="rover-journal-entry">
+
+                        <div class="rover-journal-date">
+
+                            <span class="rover-journal-star">
+                                ✧
+                            </span>
+
+                            <span>DATE TO BE ADDED</span>
+
+                        </div>
+
+                        <div class="rover-journal-content">
+
+                            <span class="rover-journal-category">
+                                PLANNING
+                            </span>
+
+                            <h3>First development entry.</h3>
+
+                            <p>
+
+                                [Document initial research,
+                                project planning, design
+                                questions and the next steps.]
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- DUPLICATE JOURNAL ENTRIES HERE
+                         AS THE PROJECT PROGRESSES -->
+
+                </div>
+
+            </section>
+
+
+            <!-- CURRENT PROJECT STATUS -->
+
+            <section class="rover-current-status">
+
+                <div>
+
+                    <p class="rover-eyebrow">
+                        CURRENT STATUS
+                    </p>
+
+                    <h2>Still in development.</h2>
+
+                    <p>
+
+                        This is an ongoing independent engineering
+                        project. The journal will evolve as concepts
+                        are developed into designs, prototypes
+                        and tested systems.
+
+                    </p>
+
+                </div>
+
+                <span class="rover-ending-star"
+                      aria-hidden="true">
+
+                    ✦
+
+                </span>
+
+            </section>
+
+
+            <!-- RETURN TO PROJECTS -->
+
+            <div class="rover-ending">
+
+                <a href="projects.html" class="rover-back">
+                    ← Back to all projects
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

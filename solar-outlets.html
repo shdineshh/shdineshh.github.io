@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- INSTANT THEME INITIALIZATION -->
+    <script>
+        (function () {
+            let theme = "light";
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+            } catch (error) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        html { background-color: #DDE5DA; color-scheme: light; }
+        html[data-theme="dark"] { background-color: #244562; color-scheme: dark; }
+    </style>
+
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Portable Solar-Powered Outlets | Shifali Dinesh</title>
+    <meta name="description"
+      content="An ongoing Design for America project investigating portable solar-powered charging solutions to make outdoor study more accessible for students.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="additional-projects.css">
+
+
+    <!-- SOLAR OUTLETS PAGE STYLING -->
+
+    <style>
+
+        .solar-outlets-page .solar-hero-intro {
+
+            margin-bottom: 26px;
+
+        }
+
+
+        .solar-outlets-page .solar-concept-frame {
+
+            width: 100%;
+
+            min-height: 0;
+
+            height: auto;
+
+            aspect-ratio: auto;
+
+            overflow: visible;
+
+            margin: 0 0 28px;
+
+        }
+
+
+        .solar-outlets-page .solar-concept-link {
+
+            display: block;
+
+            overflow: hidden;
+
+            border-radius: 5px;
+
+        }
+
+
+        .solar-outlets-page .solar-concept-image {
+
+            display: block;
+
+            width: 100%;
+
+            height: auto;
+
+            object-fit: contain;
+
+            transition: transform 0.3s ease;
+
+        }
+
+
+        .solar-outlets-page .solar-concept-link:hover
+        .solar-concept-image {
+
+            transform: scale(1.015);
+
+        }
+
+
+        .solar-outlets-page .solar-concept-frame figcaption {
+
+            margin-top: 12px;
+
+            line-height: 1.6;
+
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .solar-outlets-page .solar-concept-image {
+
+                transition: none;
+
+            }
+
+            .solar-outlets-page .solar-concept-link:hover
+            .solar-concept-image {
+
+                transform: none;
+
+            }
+
+        }
+
+    </style>
+
+
+    <script src="script.js" defer></script>
+
+    <link rel="stylesheet" href="page-loader.css">
+    <script src="page-loader.js"></script>
+
+</head>
+
+<body class="mini-project-page solar-outlets-page">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="wordmark">
+
+            Shifali Dinesh
+
+        </a>
+
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="about.html" class="nav-link">About Me</a>
+
+            <a href="projects.html" class="nav-link active" aria-current="location">Projects</a>
+
+            <a href="research.html" class="nav-link">Research</a>
+
+            <a href="resume.html" class="nav-link">Resume</a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+
+
+            <button class="theme-toggle"
+                    id="theme-toggle"
+                    type="button">
+
+                <svg class="moon-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1
+                             A7 7 0 0 0 20.9 13.35Z"/>
+
+                </svg>
+
+
+                <svg class="sun-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true"
+                     hidden>
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2V5 M12 19V22
+                             M2 12H5 M19 12H22
+                             M5 5L7 7 M17 17L19 19
+                             M5 19L7 17 M17 7L19 5"/>
+
+                </svg>
+
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="mp-wrapper">
+
+
+            <!-- HERO SECTION -->
+
+            <header class="mp-hero">
+
+                <a href="projects.html" class="mp-back">
+
+                    ← All projects
+
+                </a>
+
+
+                <div class="solar-hero-intro">
+
+                    <p class="mp-eyebrow">
+
+                        DFA / WINTER 2026 — PRESENT
+
+                    </p>
+
+
+                    <div class="project-status">
+
+                        <span class="status-dot"></span>
+
+                        In development
+
+                    </div>
+
+
+                    <h1>
+
+                        Portable Solar-Powered Outlets.
+
+                    </h1>
+
+
+                    <p class="mp-hero-description">
+
+                        Exploring sustainable and accessible
+                        charging solutions for students who
+                        want to study outdoors without being
+                        limited by their devices' battery life.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- CONCEPTUAL SOLAR ILLUSTRATION -->
+
+                <figure class="mp-image-frame solar-concept-frame">
+
+                    <span class="frame-corner top-left"></span>
+
+                    <span class="frame-corner top-right"></span>
+
+                    <span class="frame-corner bottom-left"></span>
+
+                    <span class="frame-corner bottom-right"></span>
+
+
+                    <a href="assets/solar-outlets/dfa-solar-concept.svg"
+                       class="solar-concept-link"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <img src="assets/solar-outlets/dfa-solar-concept.svg"
+                             alt="Conceptual illustration of outdoor student charging using solar power"
+                             class="solar-concept-image">
+
+                    </a>
+
+
+                    <figcaption>
+
+                        Conceptual illustration.
+                        System architecture has not yet been selected.
+
+                    </figcaption>
+
+                </figure>
+
+
+
+                <!-- PROJECT INFORMATION -->
+
+                <div class="mp-metadata">
+
+                    <div class="mp-meta-item">
+
+                        <span>Organization</span>
+
+                        <p>DFA</p>
+
+                    </div>
+
+
+                    <div class="mp-meta-item">
+
+                        <span>Focus</span>
+
+                        <p>Sustainable &amp; Human-Centered Design</p>
+
+                    </div>
+
+
+                    <div class="mp-meta-item">
+
+                        <span>Development stage</span>
+
+                        <p>Research and Planning</p>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- THE PROBLEM -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+
+                    THE USER NEED
+
+                </p>
+
+
+                <h2>
+
+                    Making outdoor study more accessible.
+
+                </h2>
+
+
+                <div class="mp-editorial">
+
+                    <div class="mp-copy">
+
+                        <p>
+
+                            Outdoor spaces provide students
+                            with an alternative environment
+                            for studying and working.
+
+                        </p>
+
+
+                        <p>
+
+                            However, limited access to electrical
+                            outlets can make it difficult to
+                            remain outdoors when laptops and
+                            other devices run out of battery.
+
+                        </p>
+
+
+                        <p>
+
+                            This project explores how portable
+                            solar-powered outlets could address
+                            that challenge.
+
+                        </p>
+
+                    </div>
+
+
+                    <aside class="mp-callout">
+
+                        <p class="mp-eyebrow">
+
+                            DESIGN QUESTION
+
+                        </p>
+
+
+                        <h3>
+
+                            How might we make outdoor study spaces
+                            more accessible by providing portable,
+                            sustainable charging solutions?
+
+                        </h3>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- DESIGN CONSIDERATIONS -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+
+                    PRELIMINARY DESIGN CONSIDERATIONS
+
+                </p>
+
+
+                <h2>
+
+                    Understanding the constraints.
+
+                </h2>
+
+
+                <p class="mp-description">
+
+                    Potential areas of investigation as the
+                    team develops project requirements.
+
+                </p>
+
+
+                <div class="mp-card-grid">
+
+
+                    <article class="mp-card">
+
+                        <h3>Portability</h3>
+
+                        <p>
+
+                            Investigate how the solution could
+                            be transported and used in different
+                            outdoor environments.
+
+                        </p>
+
+                    </article>
+
+
+                    <article class="mp-card">
+
+                        <h3>Energy availability</h3>
+
+                        <p>
+
+                            Explore solar energy collection
+                            and the power requirements of
+                            common student devices.
+
+                        </p>
+
+                    </article>
+
+
+                    <article class="mp-card">
+
+                        <h3>Usability</h3>
+
+                        <p>
+
+                            Understand student preferences
+                            and how the solution could fit
+                            into everyday study routines.
+
+                        </p>
+
+                    </article>
+
+
+                    <article class="mp-card">
+
+                        <h3>Outdoor durability</h3>
+
+                        <p>
+
+                            Consider environmental exposure,
+                            reliability and electrical safety
+                            during outdoor use.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- RESEARCH AND PLANNING -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+
+                    RESEARCH AND PLANNING
+
+                </p>
+
+
+                <h2>
+
+                    Asking the right questions.
+
+                </h2>
+
+
+                <div class="mp-details-list">
+
+
+                    <details class="mp-details">
+
+                        <summary>
+
+                            Understanding student needs
+
+                        </summary>
+
+
+                        <div class="mp-details-body">
+
+                            <p>
+
+                                [Add findings from student feedback,
+                                interviews or other information
+                                gathered during the research phase.]
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <details class="mp-details">
+
+                        <summary>
+
+                            Investigating existing solutions
+
+                        </summary>
+
+
+                        <div class="mp-details-body">
+
+                            <p>
+
+                                [Add research into existing outdoor
+                                charging solutions and opportunities
+                                for improvement.]
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <details class="mp-details">
+
+                        <summary>
+
+                            Exploring technical feasibility
+
+                        </summary>
+
+
+                        <div class="mp-details-body">
+
+                            <p>
+
+                                [Add potential energy requirements,
+                                solar technologies and electrical
+                                system considerations.]
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <details class="mp-details">
+
+                        <summary>
+
+                            Establishing design requirements
+
+                        </summary>
+
+
+                        <div class="mp-details-body">
+
+                            <p>
+
+                                [Add project requirements, constraints
+                                and evaluation criteria once established.]
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- PROJECT DEVELOPMENT -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+
+                    DEVELOPMENT PROCESS
+
+                </p>
+
+
+                <h2>
+
+                    From research to implementation.
+
+                </h2>
+
+
+                <div class="mp-process">
+
+
+                    <article class="mp-process-step">
+
+                        <p class="mp-eyebrow">
+
+                            CURRENT STAGE
+
+                        </p>
+
+
+                        <h3>
+
+                            Information gathering and planning
+
+                        </h3>
+
+
+                        <p>
+
+                            Collecting information and developing
+                            an understanding of the problem
+                            before selecting a design direction.
+
+                        </p>
+
+                    </article>
+
+
+                    <article class="mp-process-step">
+
+                        <p class="mp-eyebrow">
+
+                            PLANNED
+
+                        </p>
+
+
+                        <h3>Concept development</h3>
+
+
+                        <p>
+
+                            Explore potential solutions and
+                            evaluate their technical and
+                            practical feasibility.
+
+                        </p>
+
+                    </article>
+
+
+                    <article class="mp-process-step">
+
+                        <p class="mp-eyebrow">
+
+                            PLANNED
+
+                        </p>
+
+
+                        <h3>Prototyping</h3>
+
+
+                        <p>
+
+                            Develop and refine a selected
+                            design concept.
+
+                        </p>
+
+                    </article>
+
+
+                    <article class="mp-process-step">
+
+                        <p class="mp-eyebrow">
+
+                            PLANNED
+
+                        </p>
+
+
+                        <h3>Testing and evaluation</h3>
+
+
+                        <p>
+
+                            Evaluate the design against
+                            established engineering and
+                            user-centered requirements.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- CURRENT STATUS -->
+
+            <section class="mp-reflection">
+
+                <p class="mp-eyebrow">
+
+                    CURRENT STATUS
+
+                </p>
+
+
+                <h2>
+
+                    Research in progress.
+
+                </h2>
+
+
+                <p>
+
+                    The project is currently in its information
+                    gathering and planning phase. Further design
+                    decisions, technical specifications and
+                    development updates will be documented
+                    as the project progresses.
+
+                </p>
+
+            </section>
+
+
+
+            <!-- RETURN TO PROJECTS -->
+
+            <div class="mp-ending">
+
+                <a href="projects.html" class="mp-back">
+
+                    ← Back to all projects
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

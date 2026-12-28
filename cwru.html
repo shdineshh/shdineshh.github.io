@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- INSTANT THEME INITIALIZATION -->
+    <script>
+        (function () {
+            let theme = "light";
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+            } catch (error) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        html { background-color: #DDE5DA; color-scheme: light; }
+        html[data-theme="dark"] { background-color: #244562; color-scheme: dark; }
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CWRU Research | Shifali Dinesh</title>
+    <meta name="description"
+      content="Clinical research experience at Case Western Reserve University examining childhood dental health, xylitol interventions, and statistical analysis using R.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="cwru.css">
+
+    <style>
+      .cwru-page .cwru-study-visual {margin:0; min-width:0;}
+      .cwru-page .cwru-study-visual a {display:block; border:1px solid var(--research-border, #81968a); border-radius:7px; overflow:hidden;}
+      .cwru-page .cwru-study-visual img {display:block; width:100%; height:auto; object-fit:contain;}
+      .cwru-page .cwru-study-visual figcaption {font-size:.8rem; line-height:1.6; margin-top:.7rem; opacity:.8;}
+      .cwru-page .cwru-trial-stats {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:24px 0;}
+      .cwru-page .cwru-trial-stat {padding:20px; border:1px solid currentColor; border-radius:5px; min-width:0;}
+      .cwru-page .cwru-trial-stat strong {display:block;font-size:clamp(1.7rem,4vw,2.8rem); font-weight:500;line-height:1.2;}
+      .cwru-page .cwru-trial-stat span {font-size:.88rem;line-height:1.5; display:block;margin-top:.4rem;}
+      .cwru-page .cwru-result-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px;margin:24px 0;}
+      .cwru-page .cwru-result-chart {border:1px solid currentColor;border-radius:6px;margin:0;padding:clamp(16px,3vw,30px);min-width:0;}
+      .cwru-page .cwru-result-chart h3 {font-size:1.15rem;margin:0 0 10px;}
+      .cwru-page .cwru-result-chart p {line-height:1.6; font-size:.9rem;margin:0 0 18px;}
+      .cwru-page .cwru-bar-row {margin:18px 0;}
+      .cwru-page .cwru-bar-label {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem;font-size:.85rem;margin-bottom:6px;}
+      .cwru-page .cwru-track {height:13px;border-radius:2px;background:rgba(128,128,128,.17);overflow:hidden;}
+      .cwru-page .cwru-bar {display:block;height:100%;background:#885766;border-radius:2px;}
+      .cwru-page .cwru-bar.sage {background:#708b7b;}
+      .cwru-page .cwru-result-chart figcaption,.cwru-page .cwru-source {font-size:.8rem;line-height:1.65;opacity:.84;margin-top:16px;}
+      .cwru-page .cwru-axis {display:flex;justify-content:space-between;font: .75rem monospace;opacity:.75;}
+      .cwru-page .cwru-data-note {margin:20px 0;padding:20px;border-left:2px solid #81968a; background:rgba(128,128,128,.07);line-height:1.75;}
+      .cwru-page .cwru-data-note h3 {font-size:1.1rem;margin-bottom:8px;}
+      .cwru-page .cwru-data-note p + p {margin-top:12px;}
+      .cwru-page .cwru-result-table {width:100%;border-collapse:collapse;margin:18px 0;font-size:.9rem;line-height:1.6;}
+      .cwru-page .cwru-result-table th,.cwru-page .cwru-result-table td {padding:12px 8px;border-bottom:1px solid rgba(128,128,128,.35);text-align:left;vertical-align:top;}
+      .cwru-page .cwru-result-table th:last-child,.cwru-page .cwru-result-table td:last-child {white-space:nowrap;}
+      .cwru-page .cwru-navigation {flex-wrap:wrap;}
+      @media(max-width:740px){.cwru-page .cwru-result-grid{grid-template-columns:1fr;}.cwru-page .cwru-trial-stats{grid-template-columns:1fr;}}
+    </style>
+
+
+
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="page-loader.css">
+    <script src="page-loader.js"></script>
+
+</head>
+
+<body class="cwru-page">
+
+    <!-- SIDEBAR NAVIGATION -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="wordmark">
+            Shifali Dinesh
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="about.html" class="nav-link">About Me</a>
+
+            <a href="projects.html" class="nav-link">Projects</a>
+
+            <a href="research.html" class="nav-link active" aria-current="location">Research</a>
+
+            <a href="resume.html" class="nav-link">Resume</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+
+            <button class="theme-toggle"
+                    id="theme-toggle"
+                    type="button">
+
+                <svg class="moon-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1
+                             A7 7 0 0 0 20.9 13.35Z"/>
+
+                </svg>
+
+                <svg class="sun-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true"
+                     hidden>
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2V5 M12 19V22
+                             M2 12H5 M19 12H22
+                             M5 5L7 7 M17 17L19 19
+                             M5 19L7 17 M17 7L19 5"/>
+
+                </svg>
+
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN RESEARCH PAGE -->
+
+    <main class="main-content">
+
+        <div class="cwru-wrapper">
+
+            <!-- RESEARCH HERO -->
+
+            <header class="cwru-hero">
+
+                <a href="research.html" class="cwru-back">
+                    ← All research
+                </a>
+
+                <div class="cwru-hero-layout">
+
+                    <div class="cwru-hero-text">
+
+                        <p class="cwru-eyebrow">
+                            CASE WESTERN RESERVE UNIVERSITY
+                            / SUMMER 2024
+                        </p>
+
+                        <h1>
+                            Investigating xylitol through
+                            clinical research.
+                        </h1>
+
+                        <p class="cwru-intro">
+                            Exploring whether a school-based xylitol intervention reduced dental caries, and using R to investigate patterns in the clinical study data.
+                        </p>
+
+                    </div>
+
+                    <!-- CLINICAL STUDY ILLUSTRATION -->
+                    <figure class="cwru-study-visual">
+                        <a href="assets/cwru/xylitol-study.svg" target="_blank" rel="noopener">
+                            <img src="assets/cwru/xylitol-study.svg" alt="Conceptual comparison of xylitol and placebo gummies for dental caries outcomes" decoding="async">
+                        </a>
+                        <figcaption>Study concept · Xylitol (C<sub>5</sub>H<sub>12</sub>O<sub>5</sub>) versus placebo.</figcaption>
+                    </figure>
+
+                </div>
+
+                <!-- RESEARCH INFORMATION -->
+
+                <div class="cwru-metadata">
+
+                    <div class="cwru-meta-item">
+                        <span>Institution</span>
+                        <p>Case Western Reserve University</p>
+                    </div>
+
+                    <div class="cwru-meta-item">
+                        <span>Experience</span>
+                        <p>Research Internship</p>
+                    </div>
+
+                    <div class="cwru-meta-item">
+                        <span>Research area</span>
+                        <p>Clinical Research</p>
+                    </div>
+
+                    <div class="cwru-meta-item">
+                        <span>Tools</span>
+                        <p>R / RStudio</p>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- STICKY CONTENT NAVIGATION -->
+
+            <nav class="cwru-navigation"
+                 aria-label="Research page contents">
+
+                <a href="#overview">Overview</a>
+                <a href="#study">Study design</a>
+                <a href="#analysis">Data analysis</a>
+                <a href="#results">Results</a>
+                <a href="#concepts">Scientific concepts</a>
+                <a href="#reflection">Reflection</a>
+
+            </nav>
+
+
+            <!-- RESEARCH OVERVIEW -->
+
+            <section class="cwru-section" id="overview">
+
+                <p class="cwru-eyebrow">
+                    RESEARCH OVERVIEW
+                </p>
+
+                <h2>Understanding the question.</h2>
+
+                <div class="cwru-editorial">
+
+                    <div class="cwru-copy">
+
+                        <p>
+                            During my research experience at
+                            Case Western Reserve University,
+                            I was introduced to clinical research
+                            through a study comparing xylitol
+                            and placebo gummies.
+                        </p>
+
+                        <p>
+                            My internship focused on reviewing a published school-based clinical trial and analyzing participant characteristics, dental caries experience, and caregiver survey variables in R.
+                        </p>
+
+                    </div>
+
+                    <aside class="cwru-question">
+
+                        <span class="cwru-small-label">
+                            CENTRAL RESEARCH QUESTION
+                        </span>
+
+                        <p>
+                            Does a xylitol gummy intervention reduce dental caries progression in children compared with a placebo?
+                        </p>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+
+            <!-- STAR DIVIDER -->
+
+            <div class="section-divider" aria-hidden="true">
+
+                <span></span>
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 0
+                             Q12 12 24 12
+                             Q12 12 12 24
+                             Q12 12 0 12
+                             Q12 12 12 0Z"/>
+                </svg>
+
+                <span></span>
+
+            </div>
+
+
+            <!-- STUDY DESIGN -->
+
+            <section class="cwru-section" id="study">
+
+                <p class="cwru-eyebrow">
+                    EXPERIMENTAL DESIGN
+                </p>
+
+                <h2>Comparing two groups.</h2>
+
+                <p class="cwru-section-description">
+                    The original study was a double-blind, classroom-cluster randomized trial involving children aged 5–6 from five elementary schools in East Cleveland, Ohio.
+                </p>
+
+                <div class="cwru-trial-stats">
+                    <div class="cwru-trial-stat"><strong>562</strong><span>Children enrolled</span></div>
+                    <div class="cwru-trial-stat"><strong>9 months</strong><span>Intervention duration</span></div>
+                    <div class="cwru-trial-stat"><strong>30 months</strong><span>Follow-up period</span></div>
+                </div>
+
+                <div class="cwru-study-diagram">
+
+                    <div class="cwru-study-origin">
+                        562 children at enrollment
+                    </div>
+
+                    <div class="cwru-branch"
+                         aria-hidden="true"></div>
+
+                    <div class="cwru-study-groups">
+
+                        <article class="cwru-group">
+
+                            <span class="cwru-small-label">
+                                INTERVENTION
+                            </span>
+
+                            <div class="cwru-gummy"
+                                 aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <h3>Xylitol</h3>
+
+                            <p>Xylitol gummy bears</p>
+
+                        </article>
+
+                        <article class="cwru-group">
+
+                            <span class="cwru-small-label">
+                                COMPARISON
+                            </span>
+
+                            <div class="cwru-gummy placebo"
+                                 aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <h3>Placebo</h3>
+
+                            <p>Sugar-free placebo gummy bears containing inulin fiber</p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="cwru-branch bottom"
+                         aria-hidden="true"></div>
+
+                    <div class="cwru-study-origin">
+                        Dental examinations and follow-up
+                    </div>
+
+                </div>
+
+                <p class="cwru-note">
+                    Both groups received two gummies three times daily for nine months, alongside the same oral-health prevention program. Follow-up lasted 30 months. Allocation was by classroom, not by individual child.
+                </p>
+
+            </section>
+
+
+            <!-- DATA ANALYSIS WORKFLOW -->
+
+            <section class="cwru-section" id="analysis">
+
+                <p class="cwru-eyebrow">
+                    DATA ANALYSIS
+                </p>
+
+                <h2>From data to understanding.</h2>
+
+                <p class="cwru-section-description">
+                    My work involved exploring the clinical dataset, producing stratified summaries, and interpreting statistical comparisons.
+                </p>
+
+                <div class="cwru-workflow">
+
+                    <article class="cwru-workflow-step">
+
+                        <span class="cwru-step-number">
+                            01
+                        </span>
+
+                        <div>
+
+                            <h3>Understand the study</h3>
+
+                            <p>
+                                Review the trial design, research question, and the clinical and caregiver variables.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="cwru-workflow-step">
+
+                        <span class="cwru-step-number">
+                            02
+                        </span>
+
+                        <div>
+
+                            <h3>Prepare the data</h3>
+
+                            <p>
+                                Group the data by caries experience, decay status, and child gender.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="cwru-workflow-step">
+
+                        <span class="cwru-step-number">
+                            03
+                        </span>
+
+                        <div>
+
+                            <h3>Analyze using R</h3>
+
+                            <p>
+                                Use RStudio to examine descriptive statistics, group percentages, and reported p-values across three stratified tables.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="cwru-workflow-step">
+
+                        <span class="cwru-step-number">
+                            04
+                        </span>
+
+                        <div>
+
+                            <h3>Interpret the analysis</h3>
+
+                            <p>
+                                Compare group characteristics and identify associations worth investigating further, without treating them as causal effects.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p class="cwru-note">
+                    The analysis used a nominal significance threshold of 0.05. The specific statistical tests are not named in my internship report.
+                </p>
+
+            </section>
+
+
+            <!-- RESULTS: TRIAL OUTCOME AND INTERNSHIP ANALYSIS -->
+            <section class="cwru-section" id="results">
+                <p class="cwru-eyebrow">RESULTS &amp; INTERPRETATION</p>
+                <h2>What the data revealed.</h2>
+                <div class="cwru-data-note">
+                    <h3>Original clinical trial</h3>
+                    <p>The published study did not find a statistically significant additional caries-prevention benefit from xylitol gummies compared with the placebo under the conditions studied. Both groups also received preventive dental care.</p>
+                    <p>The shared prevention measures, delivery method, intervention duration and possible effects of the placebo were discussed as potential explanations. A non-significant difference does not establish that the treatments are equivalent.</p>
+                </div>
+                <div class="cwru-result-grid">
+                    <figure class="cwru-result-chart">
+                        <h3>Participant follow-up</h3>
+                        <p>Original trial enrollment and exit-exam attendance.</p>
+                        <div class="cwru-bar-row"><div class="cwru-bar-label"><span>Enrolled</span><strong>562</strong></div><div class="cwru-track"><span class="cwru-bar sage" style="width:100%"></span></div></div>
+                        <div class="cwru-bar-row"><div class="cwru-bar-label"><span>Exit exam</span><strong>295</strong></div><div class="cwru-track"><span class="cwru-bar" style="width:52.49%"></span></div></div>
+                        <div class="cwru-axis" aria-hidden="true"><span>0</span><span>281</span><span>562 children</span></div>
+                        <figcaption>52.5% of the originally enrolled children attended the final dental exam. This is a follow-up count, not a treatment effect.</figcaption>
+                    </figure>
+                    <figure class="cwru-result-chart">
+                        <h3>Caregiver smoking and caries experience</h3>
+                        <p>Percentage reporting current smoking within each caries-experience group.</p>
+                        <div class="cwru-bar-row"><div class="cwru-bar-label"><span>No caries experience</span><strong>32.2%</strong></div><div class="cwru-track"><span class="cwru-bar sage" style="width:32.2%"></span></div></div>
+                        <div class="cwru-bar-row"><div class="cwru-bar-label"><span>Caries experience</span><strong>41.8%</strong></div><div class="cwru-track"><span class="cwru-bar" style="width:41.8%"></span></div></div>
+                        <div class="cwru-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+                        <figcaption>Internship report, Table 1: 75/233 and 84/201 respondents, respectively; p = 0.038. Association only, not a causal conclusion.</figcaption>
+                    </figure>
+                </div>
+                <h3>Exploratory comparisons from my analysis</h3>
+                <table class="cwru-result-table">
+                    <thead><tr><th scope="col">Grouping</th><th scope="col">Variable</th><th scope="col">p-value</th></tr></thead>
+                    <tbody>
+                        <tr><td>Caries experience</td><td>Age in months</td><td>0.021</td></tr>
+                        <tr><td>Caries experience</td><td>Caregiver smoking</td><td>0.038</td></tr>
+                        <tr><td>Child gender</td><td>Caregiver dental visits</td><td>0.030</td></tr>
+                    </tbody>
+                </table>
+                <p class="cwru-source">Selected nominal p-values from my June 2024 report. These exploratory comparisons were not presented as adjusted for multiple testing. Missing values mean the denominators differ by variable. Associations should not be interpreted as confirmed predictors.</p>
+                <p class="cwru-source">Source: Shifali Dinesh, June 27, 2024, internship report summarizing <em>The Effectiveness of Xylitol in a School-Based Cluster-Randomized Clinical Trial</em> and reporting three stratified data tables.</p>
+            </section>
+
+
+
+            <!-- EXPANDABLE SCIENTIFIC CONCEPTS -->
+
+            <section class="cwru-section" id="concepts">
+
+                <p class="cwru-eyebrow">
+                    SCIENTIFIC NOTEBOOK
+                </p>
+
+                <h2>Inside the research.</h2>
+
+                <p class="cwru-section-description">
+                    Explore the scientific and analytical
+                    concepts behind the study.
+                </p>
+
+                <div class="cwru-concept-grid">
+
+                    <details class="cwru-concept">
+
+                        <summary>
+                            <span>Study variables</span>
+                            <span class="cwru-expand"></span>
+                        </summary>
+
+                        <div class="cwru-concept-body">
+
+                            <p>
+                                Variables describe the factors
+                                being measured or compared
+                                in a study.
+                            </p>
+
+                            <p>
+                                Variables included age, gender, decay, caries experience, caregiver smoking, and caregiver dental-visit frequency.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                    <details class="cwru-concept">
+
+                        <summary>
+                            <span>Placebo comparison</span>
+                            <span class="cwru-expand"></span>
+                        </summary>
+
+                        <div class="cwru-concept-body">
+
+                            <p>
+                                A placebo provides a comparison
+                                that helps researchers evaluate
+                                the effect of an intervention.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                    <details class="cwru-concept">
+
+                        <summary>
+                            <span>Statistical analysis</span>
+                            <span class="cwru-expand"></span>
+                        </summary>
+
+                        <div class="cwru-concept-body">
+
+                            <p>
+                                Statistical methods help
+                                researchers distinguish
+                                patterns in data from random
+                                variation.
+                            </p>
+
+                            <p>
+                                My report summarized group means, percentages and p-values. A p-value does not measure the size or practical importance of an effect.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                    <details class="cwru-concept">
+
+                        <summary>
+                            <span>Interpreting evidence</span>
+                            <span class="cwru-expand"></span>
+                        </summary>
+
+                        <div class="cwru-concept-body">
+
+                            <p>
+                                Interpreting research involves
+                                considering uncertainty,
+                                limitations and the strength
+                                of the available evidence.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESEARCH SKILLS -->
+
+            <section class="cwru-section">
+
+                <p class="cwru-eyebrow">
+                    TECHNICAL EXPERIENCE
+                </p>
+
+                <h2>Research toolkit.</h2>
+
+                <div class="cwru-skill-grid">
+
+                    <article class="cwru-skill">
+
+                        <h3>R / RStudio</h3>
+
+                        <p>
+                            Statistical computing and
+                            research data analysis.
+                        </p>
+
+                    </article>
+
+                    <article class="cwru-skill">
+
+                        <h3>Clinical Research</h3>
+
+                        <p>
+                            Exposure to intervention-based
+                            scientific studies.
+                        </p>
+
+                    </article>
+
+                    <article class="cwru-skill">
+
+                        <h3>Research Training</h3>
+
+                        <p>
+                            Human-subjects research training, including informed consent, the Belmont Report, IRB review and participant confidentiality.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- PERSONAL REFLECTION -->
+
+            <section class="cwru-reflection"
+                     id="reflection">
+
+                <p class="cwru-eyebrow">
+                    REFLECTION
+                </p>
+
+                <h2>What I took away.</h2>
+
+                <p>
+                    This experience introduced me to the importance of study design, careful data interpretation, and research ethics. Learning R gave me a foundation in statistical computing that I can carry into other areas of scientific and engineering research.
+                </p>
+
+            </section>
+
+
+            <!-- RETURN TO RESEARCH -->
+
+            <div class="cwru-ending">
+
+                <a href="research.html" class="cwru-back">
+                    ← Back to all research
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

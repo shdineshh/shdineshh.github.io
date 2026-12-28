@@ -1,0 +1,668 @@
+/* ========================================
+   ADDITIONAL ENGINEERING PROJECTS
+   Shared case study stylesheet
+   ======================================== */
+
+
+/* COLORS */
+
+.mini-project-page {
+    --mp-panel: #edf0e9;
+    --mp-accent: #633640;
+    --mp-secondary: #52685e;
+    --mp-text: #34413b;
+    --mp-muted: #607069;
+    --mp-border: #aebbb0;
+    --mp-contrast: #2d3d46;
+    --mp-contrast-text: #edf0e9;
+    --mp-mono: "Share Tech Mono", monospace;
+
+    color: var(--mp-text);
+}
+
+[data-theme="dark"] .mini-project-page {
+    --mp-panel: #25343e;
+    --mp-accent: #d9b3a1;
+    --mp-secondary: #a5c3b7;
+    --mp-text: #e1e7e4;
+    --mp-muted: #aabbb5;
+    --mp-border: #52676c;
+    --mp-contrast: #354955;
+    --mp-contrast-text: #edf0e9;
+}
+
+
+/* PAGE LAYOUT */
+
+.mp-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    margin: 0 auto;
+}
+
+.mp-wrapper,
+.mp-wrapper * {
+    box-sizing: border-box;
+}
+
+.mp-wrapper p {
+    line-height: 1.8;
+}
+
+.mp-wrapper a {
+    color: var(--mp-accent);
+    text-decoration: none;
+}
+
+.mp-wrapper a:focus-visible,
+.mp-wrapper summary:focus-visible {
+    outline: 2px solid var(--mp-accent);
+    outline-offset: 4px;
+}
+
+
+/* TYPOGRAPHY */
+
+.mp-eyebrow {
+    font-family: var(--mp-mono);
+    font-size: 0.77rem;
+    letter-spacing: 0.12em;
+    color: var(--mp-secondary);
+}
+
+.mp-wrapper h2 {
+    color: var(--mp-accent);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    margin: 12px 0 24px;
+}
+
+.mp-wrapper h3 {
+    color: var(--mp-accent);
+    font-size: 1.2rem;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+.mp-description {
+    max-width: 750px;
+    color: var(--mp-muted);
+    margin-bottom: 30px;
+}
+
+
+/* HERO */
+
+.mp-hero {
+    padding-top: 25px;
+}
+
+.mp-back {
+    display: inline-block;
+    font-family: var(--mp-mono);
+    font-size: 0.9rem;
+    transition: transform 0.25s ease;
+}
+
+.mp-back:hover {
+    transform: translateX(-4px);
+}
+
+.mp-hero-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 45px;
+    align-items: center;
+    padding: 55px 0 45px;
+}
+
+.mp-hero h1 {
+    font-size: clamp(2.5rem, 4.5vw, 4.3rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    color: var(--mp-accent);
+    margin: 22px 0;
+}
+
+.mp-hero-description {
+    font-size: 1.07rem;
+    color: var(--mp-muted);
+}
+
+
+/* IMAGE AND ILLUSTRATION FRAMES */
+
+.mp-image-frame {
+    position: relative;
+    margin: 0;
+
+    background: var(--mp-panel);
+    border: 1px solid var(--mp-border);
+    border-radius: 5px;
+
+    padding: 25px;
+}
+
+.mp-image-frame svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.mp-image-frame figcaption {
+    margin-top: 15px;
+    font-family: var(--mp-mono);
+    font-size: 0.73rem;
+    color: var(--mp-muted);
+    text-align: center;
+    line-height: 1.5;
+}
+
+.mp-photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 230px;
+    padding: 25px;
+
+    text-align: center;
+    font-family: var(--mp-mono);
+    font-size: 0.9rem;
+    color: var(--mp-secondary);
+}
+
+.mp-image-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+}
+
+
+/* TECHNICAL DRAWING STYLES */
+
+.mp-drawing {
+    fill: none;
+    stroke: var(--mp-accent);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.mp-drawing-fill {
+    fill: var(--mp-panel);
+    stroke: var(--mp-accent);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.mp-guide {
+    fill: none;
+    stroke: var(--mp-secondary);
+    stroke-width: 0.6;
+    stroke-dasharray: 3 5;
+    opacity: 0.7;
+}
+
+.mp-drawing-text {
+    fill: var(--mp-secondary);
+    font-family: var(--mp-mono);
+    font-size: 10px;
+    text-anchor: middle;
+}
+
+.mp-drawing-star {
+    fill: var(--mp-accent);
+}
+
+
+/* PROJECT INFORMATION */
+
+.mp-metadata {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    border-top: 1px solid var(--mp-border);
+    border-bottom: 1px solid var(--mp-border);
+}
+
+.mp-meta-item {
+    padding: 22px 18px;
+    border-right: 1px solid var(--mp-border);
+}
+
+.mp-meta-item:last-child {
+    border-right: none;
+}
+
+.mp-meta-item span {
+    font-family: var(--mp-mono);
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--mp-secondary);
+}
+
+.mp-meta-item p {
+    margin: 8px 0 0;
+    font-size: 0.95rem;
+}
+
+
+/* SECTIONS */
+
+.mp-section {
+    padding: 50px 0;
+}
+
+.mp-editorial {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.mp-copy p {
+    margin: 0 0 18px;
+}
+
+.mp-callout {
+    padding: 25px;
+
+    background: var(--mp-panel);
+    border: 1px solid var(--mp-border);
+    border-left: 3px solid var(--mp-accent);
+    border-radius: 4px;
+}
+
+.mp-callout h3 {
+    margin: 12px 0 0;
+}
+
+
+/* TECHNICAL CARDS */
+
+.mp-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.mp-card {
+    position: relative;
+
+    padding: 25px;
+
+    background: var(--mp-panel);
+    border: 1px solid var(--mp-border);
+    border-radius: 5px;
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        background-color 0.35s ease;
+}
+
+.mp-card h3 {
+    margin: 0 0 12px;
+}
+
+.mp-card p {
+    margin: 0;
+    color: var(--mp-muted);
+    font-size: 0.95rem;
+}
+
+.mp-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--mp-accent);
+}
+
+.mp-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+
+    width: 12px;
+    height: 12px;
+
+    border-top: 1px solid var(--mp-accent);
+    border-left: 1px solid var(--mp-accent);
+
+    transition:
+        width 0.25s ease,
+        height 0.25s ease;
+}
+
+.mp-card:hover::before {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* EXPANDABLE TECHNICAL DETAILS */
+
+.mp-details-list {
+    display: grid;
+    gap: 15px;
+}
+
+.mp-details {
+    background: var(--mp-panel);
+    border: 1px solid var(--mp-border);
+    border-radius: 5px;
+    transition: border-color 0.25s ease;
+}
+
+.mp-details:hover,
+.mp-details[open] {
+    border-color: var(--mp-accent);
+}
+
+.mp-details summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    list-style: none;
+    padding: 22px 25px;
+
+    color: var(--mp-accent);
+    font-weight: 500;
+}
+
+.mp-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.mp-details summary::after {
+    content: "+";
+    font-family: var(--mp-mono);
+    font-size: 1.3rem;
+    color: var(--mp-secondary);
+}
+
+.mp-details[open] summary::after {
+    content: "−";
+}
+
+.mp-details-body {
+    padding: 0 25px 25px;
+    font-size: 0.95rem;
+    color: var(--mp-muted);
+}
+
+.mp-details-body p {
+    margin: 10px 0;
+}
+
+
+/* PROCESS TIMELINE */
+
+.mp-process {
+    margin: 35px 0 0 10px;
+    padding-left: 28px;
+    border-left: 1px solid var(--mp-border);
+}
+
+.mp-process-step {
+    position: relative;
+    padding-bottom: 30px;
+}
+
+.mp-process-step:last-child {
+    padding-bottom: 0;
+}
+
+.mp-process-step::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: -33px;
+
+    width: 9px;
+    height: 9px;
+
+    background: var(--mp-accent);
+    transform: rotate(45deg);
+}
+
+.mp-process-step h3 {
+    margin: 0 0 10px;
+}
+
+.mp-process-step p {
+    color: var(--mp-muted);
+    margin: 0;
+}
+
+
+/* MATERIALS AND SPECIFICATIONS TABLES */
+
+.mp-table-wrapper {
+    overflow-x: auto;
+}
+
+.mp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.mp-table th,
+.mp-table td {
+    padding: 17px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--mp-border);
+}
+
+.mp-table th {
+    background: var(--mp-panel);
+    font-family: var(--mp-mono);
+    font-weight: 400;
+    color: var(--mp-secondary);
+}
+
+.mp-table td:first-child {
+    color: var(--mp-accent);
+}
+
+
+/* TECHNICAL SKILL TAGS */
+
+.mp-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.mp-skills span {
+    font-family: var(--mp-mono);
+    font-size: 0.8rem;
+
+    border: 1px solid var(--mp-border);
+    border-radius: 3px;
+
+    color: var(--mp-secondary);
+    padding: 9px 13px;
+}
+
+
+/* REFLECTION PANEL */
+
+.mp-reflection {
+    padding: 35px;
+    margin: 30px 0;
+
+    background: var(--mp-contrast);
+    color: var(--mp-contrast-text);
+    border-radius: 5px;
+}
+
+.mp-reflection h2,
+.mp-reflection .mp-eyebrow {
+    color: var(--mp-contrast-text);
+}
+
+.mp-reflection p:last-child {
+    max-width: 750px;
+    margin-bottom: 0;
+}
+
+
+/* BOTTOM NAVIGATION */
+
+.mp-ending {
+    padding: 40px 0 60px;
+    text-align: center;
+}
+
+
+/* THEME TRANSITIONS */
+
+.mp-image-frame,
+.mp-callout,
+.mp-details,
+.mp-reflection {
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.25s ease;
+}
+
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 800px) {
+
+    .mp-hero-layout,
+    .mp-editorial {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .mp-hero-layout {
+        padding: 35px 0;
+    }
+
+    .mp-hero h1 {
+        font-size: clamp(2.3rem, 7vw, 3.4rem);
+    }
+
+    .mp-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mp-metadata {
+        grid-template-columns: 1fr;
+    }
+
+    .mp-meta-item {
+        padding: 15px 10px;
+        border-right: none;
+    }
+
+    .mp-meta-item:not(:last-child) {
+        border-bottom: 1px solid var(--mp-border);
+    }
+
+    .mp-image-frame {
+        padding: 15px;
+    }
+
+    .mp-section {
+        padding: 35px 0;
+    }
+
+    .mp-reflection {
+        padding: 25px;
+    }
+
+    .mp-table th,
+    .mp-table td {
+        padding: 12px 8px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mp-wrapper *,
+    .mp-wrapper *::before,
+    .mp-wrapper *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+
+/* ========================================
+   BULLET LIST SPACING
+   ======================================== */
+
+.mp-details-body ul,
+.mp-details-body ol {
+    padding-left: 32px;
+    margin: 16px 0 20px;
+    list-style-position: outside;
+}
+
+.mp-details-body li {
+    padding-left: 5px;
+    margin-bottom: 8px;
+    line-height: 1.7;
+}
+
+.mp-details-body li::marker {
+    color: var(--mp-secondary);
+}
+/* =========================================
+   OSCILLOSCOPE IMAGE CROPPING
+========================================= */
+
+.rov-page .rov-image-link[href$="oscilloscope.webp"] {
+    aspect-ratio: 3 / 2;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.rov-page .rov-image-link[href$="oscilloscope.webp"] img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Low-pass photograph */
+
+.rov-page img[src$="low-pass-oscilloscope.webp"] {
+    object-position: center center;
+}
+
+/* High-pass photograph */
+
+.rov-page img[src$="high-pass-oscilloscope.webp"] {
+    object-position: center 30%;
+}
+.dfa-concept-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+    transition: transform 0.3s ease;
+}
+
+.dfa-concept-image:hover {
+    transform: scale(1.015);
+}

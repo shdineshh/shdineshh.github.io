@@ -1,0 +1,951 @@
+/* =========================================
+   RESEARCH PAGE COLOR SYSTEM
+========================================= */
+
+.research-page {
+
+    --research-background: #dde4da;
+
+    --research-surface: #edf0e8;
+
+    --research-image: #d1dbd1;
+
+    --research-text: #303c37;
+
+    --research-muted: #53665d;
+
+    --research-accent: #71394a;
+
+    --research-secondary: #728b7d;
+
+    --research-border: #aebbb0;
+
+    --research-mono: "Share Tech Mono", monospace;
+
+    --research-body: "IBM Plex Sans", sans-serif;
+
+}
+
+
+/* DARK MODE */
+
+html[data-theme="dark"] .research-page {
+
+    --research-background: #283d4a;
+
+    --research-surface: #304754;
+
+    --research-image: #405967;
+
+    --research-text: #e4ebe6;
+
+    --research-muted: #b5c5c7;
+
+    --research-accent: #c9a0a8;
+
+    --research-secondary: #9ab5ae;
+
+    --research-border: #58717b;
+
+}
+
+
+/* =========================================
+   PAGE WRAPPER
+========================================= */
+
+/*
+   The existing style.css controls the
+   main-content layout and sidebar spacing.
+
+   This stylesheet only controls the
+   Research content inside that layout.
+*/
+
+.research-page .research-content-wrapper {
+
+    width: 100%;
+
+    max-width: 1300px;
+
+    margin: 0 auto;
+
+    padding: 30px 0 45px;
+
+    font-family: var(--research-body);
+
+    color: var(--research-text);
+
+}
+
+.research-content-wrapper *,
+.research-content-wrapper *::before,
+.research-content-wrapper *::after {
+
+    box-sizing: border-box;
+
+}
+
+.research-content-wrapper h1,
+.research-content-wrapper h2,
+.research-content-wrapper p,
+.research-content-wrapper figure {
+
+    margin: 0;
+
+}
+
+
+/* =========================================
+   PAGE INTRODUCTION
+========================================= */
+
+.research-page .research-header {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1fr)
+
+        160px;
+
+    gap: 35px;
+
+    align-items: center;
+
+    margin-bottom: 45px;
+
+}
+
+.research-page .research-page-title {
+
+    font-family: var(--research-body);
+
+    font-size: clamp(48px, 6vw, 88px);
+
+    font-weight: 600;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.045em;
+
+    color: var(--research-accent);
+
+    margin-bottom: 20px;
+
+}
+
+.research-page .research-introduction {
+
+    max-width: 650px;
+
+    font-size: clamp(16px, 1.5vw, 20px);
+
+    line-height: 1.75;
+
+    color: var(--research-muted);
+
+}
+
+
+/* =========================================
+   ORBITAL HEADER DETAIL
+========================================= */
+
+.research-page .research-header-orbit {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 160px;
+
+    justify-self: end;
+
+    overflow: visible;
+
+}
+
+.research-orbit-reference {
+
+    fill: none;
+
+    stroke: var(--research-border);
+
+    stroke-width: 0.7;
+
+}
+
+.research-orbit-line {
+
+    fill: none;
+
+    stroke: var(--research-secondary);
+
+    stroke-width: 1;
+
+}
+
+.research-dashed-orbit {
+
+    stroke-dasharray: 4 6;
+
+    opacity: 0.6;
+
+}
+
+.research-orbit-star {
+
+    fill: var(--research-accent);
+
+}
+
+.research-orbit-point {
+
+    fill: var(--research-secondary);
+
+}
+
+
+/* =========================================
+   RESEARCH ENTRY LAYOUT
+========================================= */
+
+.research-page .research-entry {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1fr)
+
+        minmax(0, 1fr);
+
+    gap: clamp(35px, 5vw, 75px);
+
+    align-items: center;
+
+    padding: 50px 0;
+
+}
+
+.research-page .research-visual {
+
+    min-width: 0;
+
+}
+
+.research-page .research-entry-text {
+
+    min-width: 0;
+
+}
+
+
+/* REVERSE SECOND ENTRY */
+
+.research-page
+.research-entry-reversed
+.research-visual {
+
+    order: 2;
+
+}
+
+.research-page
+.research-entry-reversed
+.research-entry-text {
+
+    order: 1;
+
+}
+
+
+/* =========================================
+   RESEARCH IMAGE FRAMES
+========================================= */
+
+.research-page .research-image-frame {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    margin: 0;
+
+}
+
+.research-page .research-image-placeholder {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: var(--research-surface);
+
+    border: 1px solid var(--research-border);
+
+    border-radius: 5px;
+
+    padding: 25px;
+
+    font-family: var(--research-mono);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+    color: var(--research-muted);
+
+    transition:
+
+        background-color 0.4s ease,
+
+        border-color 0.25s ease;
+
+}
+
+.research-page
+.research-image-placeholder span {
+
+    max-width: 240px;
+
+}
+
+.research-page .research-image-frame:hover
+.research-image-placeholder {
+
+    border-color: var(--research-accent);
+
+}
+
+
+/* REAL PHOTOS WILL USE THIS STYLING */
+
+.research-page .research-image-frame img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    border: 1px solid var(--research-border);
+
+    border-radius: 5px;
+
+}
+
+
+/* =========================================
+   TECHNICAL CORNERS
+========================================= */
+
+.research-page
+.research-image-frame
+.frame-corner {
+
+    position: absolute;
+
+    width: 20px;
+
+    height: 20px;
+
+    border-color: var(--research-accent);
+
+    border-style: solid;
+
+    border-width: 0;
+
+    pointer-events: none;
+
+    transition: transform 0.25s ease;
+
+    z-index: 2;
+
+}
+
+.research-page
+.research-image-frame
+.top-left {
+
+    top: -6px;
+
+    left: -6px;
+
+    border-top-width: 1px;
+
+    border-left-width: 1px;
+
+}
+
+.research-page
+.research-image-frame
+.top-right {
+
+    top: -6px;
+
+    right: -6px;
+
+    border-top-width: 1px;
+
+    border-right-width: 1px;
+
+}
+
+.research-page
+.research-image-frame
+.bottom-left {
+
+    bottom: -6px;
+
+    left: -6px;
+
+    border-bottom-width: 1px;
+
+    border-left-width: 1px;
+
+}
+
+.research-page
+.research-image-frame
+.bottom-right {
+
+    bottom: -6px;
+
+    right: -6px;
+
+    border-bottom-width: 1px;
+
+    border-right-width: 1px;
+
+}
+
+.research-page
+.research-image-frame:hover
+.top-left {
+
+    transform: translate(-3px, -3px);
+
+}
+
+.research-page
+.research-image-frame:hover
+.top-right {
+
+    transform: translate(3px, -3px);
+
+}
+
+.research-page
+.research-image-frame:hover
+.bottom-left {
+
+    transform: translate(-3px, 3px);
+
+}
+
+.research-page
+.research-image-frame:hover
+.bottom-right {
+
+    transform: translate(3px, 3px);
+
+}
+
+
+/* =========================================
+   SMALL SUPPORTING IMAGE PANELS
+========================================= */
+
+.research-page .research-supporting-visuals {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin-top: 18px;
+
+}
+
+.research-page .research-small-image {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    aspect-ratio: 5 / 3;
+
+    padding: 15px;
+
+    text-align: center;
+
+    font-family: var(--research-mono);
+
+    font-size: 11px;
+
+    color: var(--research-muted);
+
+    background: var(--research-surface);
+
+    border: 1px solid var(--research-border);
+
+    border-radius: 4px;
+
+    overflow: hidden;
+
+    transition:
+
+        background-color 0.4s ease,
+
+        border-color 0.25s ease;
+
+}
+
+.research-page .research-small-image:hover {
+
+    border-color: var(--research-accent);
+
+}
+
+.research-page .research-small-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+/* =========================================
+   RESEARCH INFORMATION
+========================================= */
+
+.research-page .research-meta {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 17px;
+
+}
+
+.research-page .research-institution {
+
+    font-family: var(--research-mono);
+
+    font-size: 12px;
+
+    letter-spacing: 0.1em;
+
+    line-height: 1.6;
+
+    color: var(--research-accent);
+
+}
+
+.research-page .research-date {
+
+    font-family: var(--research-mono);
+
+    font-size: 11px;
+
+    letter-spacing: 0.08em;
+
+    line-height: 1.5;
+
+    color: var(--research-muted);
+
+}
+
+.research-page .research-entry-title {
+
+    font-family: var(--research-body);
+
+    font-size: clamp(28px, 3.1vw, 46px);
+
+    font-weight: 500;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.035em;
+
+    color: var(--research-accent);
+
+    margin-bottom: 20px;
+
+}
+
+.research-page .research-description {
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: var(--research-muted);
+
+}
+
+
+/* =========================================
+   SCIENTIFIC NOTEBOOK BOX
+========================================= */
+
+.research-page .research-question {
+
+    margin: 25px 0;
+
+    padding: 18px 20px;
+
+    background: var(--research-surface);
+
+    border-left: 2px solid var(--research-secondary);
+
+    border-radius: 0 5px 5px 0;
+
+    transition: background-color 0.4s ease;
+
+}
+
+.research-page .research-question-label {
+
+    font-family: var(--research-mono);
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    letter-spacing: 0.12em;
+
+    color: var(--research-muted);
+
+    margin-bottom: 10px;
+
+}
+
+.research-page
+.research-question
+p:not(.research-question-label) {
+
+    color: var(--research-text);
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    font-weight: 500;
+
+}
+
+
+/* =========================================
+   TECHNICAL SKILL TAGS
+========================================= */
+
+.research-page .research-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 25px;
+
+}
+
+.research-page .research-tags span {
+
+    display: inline-block;
+
+    padding: 7px 10px;
+
+    font-family: var(--research-mono);
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    color: var(--research-muted);
+
+    border: 1px solid var(--research-border);
+
+    border-radius: 4px;
+
+    transition:
+
+        color 0.25s ease,
+
+        border-color 0.25s ease;
+
+}
+
+.research-page .research-tags span:hover {
+
+    color: var(--research-accent);
+
+    border-color: var(--research-accent);
+
+}
+
+
+/* =========================================
+   FUTURE RESEARCH CASE STUDY LINKS
+========================================= */
+
+.research-page .research-case-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-top: 25px;
+
+    padding-bottom: 7px;
+
+    font-family: var(--research-mono);
+
+    font-size: 13px;
+
+    text-decoration: none;
+
+    color: var(--research-accent);
+
+    border-bottom: 1px solid var(--research-accent);
+
+    transition:
+
+        gap 0.25s ease,
+
+        opacity 0.25s ease;
+
+}
+
+.research-page .research-case-link:hover {
+
+    gap: 27px;
+
+    opacity: 0.8;
+
+}
+
+.research-page .research-case-link:focus-visible {
+
+    outline: 2px solid var(--research-accent);
+
+    outline-offset: 5px;
+
+}
+
+
+/* =========================================
+   TABLET LAYOUT
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .research-page .research-entry {
+
+        gap: 30px;
+
+    }
+
+    .research-page .research-entry-title {
+
+        font-size: 32px;
+
+    }
+
+    .research-page .research-header {
+
+        grid-template-columns:
+
+            minmax(0, 1fr)
+
+            120px;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE LAYOUT
+========================================= */
+
+@media (max-width: 760px) {
+
+    .research-page
+    .research-content-wrapper {
+
+        padding: 15px 0 25px;
+
+    }
+
+    .research-page .research-header {
+
+        grid-template-columns:
+
+            minmax(0, 1fr)
+
+            70px;
+
+        gap: 15px;
+
+        margin-bottom: 30px;
+
+    }
+
+    .research-page .research-page-title {
+
+        font-size: 45px;
+
+    }
+
+    .research-page .research-introduction {
+
+        font-size: 15px;
+
+    }
+
+    .research-page .research-header-orbit {
+
+        align-self: start;
+
+        margin-top: 10px;
+
+    }
+
+    .research-page .research-entry {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        padding: 35px 0;
+
+    }
+
+    .research-page
+    .research-entry-reversed
+    .research-visual {
+
+        order: 0;
+
+    }
+
+    .research-page
+    .research-entry-reversed
+    .research-entry-text {
+
+        order: 1;
+
+    }
+
+    .research-page .research-entry-title {
+
+        font-size: 33px;
+
+    }
+
+    .research-page .research-description {
+
+        font-size: 15px;
+
+    }
+
+    .research-page .research-question {
+
+        margin: 20px 0;
+
+        padding: 15px 17px;
+
+    }
+
+    .research-page .research-tags {
+
+        margin-top: 20px;
+
+    }
+
+    .research-page .research-institution {
+
+        font-size: 11px;
+
+    }
+
+    .research-page .research-small-image {
+
+        font-size: 10px;
+
+    }
+
+}
+
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+
+    .research-page .research-header {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .research-page .research-page-title {
+
+        font-size: 40px;
+
+    }
+
+    .research-page .research-header-orbit {
+
+        display: none;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .research-content-wrapper *,
+    .research-content-wrapper *::before,
+    .research-content-wrapper *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="600" viewBox="0 0 940 600" role="img" aria-labelledby="t d">
+<title id="t">Controlled field and temperature measurement schematic</title><desc id="d">A generic cryostat with sample chamber, field control and temperature control, linked to data acquisition.</desc>
+<defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#9aada3" stroke-opacity=".29"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#703a4b"/></marker>
+<marker id="sagearrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#526f65"/></marker>
+</defs><rect width="940" height="600" rx="8" fill="#edf0e8"/><rect x="13" y="13" width="914" height="574" rx="4" fill="url(#grid)" stroke="#9aada3"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#526f65"><text x="36" y="50" font-size="16" letter-spacing="1.5">MAGNETIC CHARACTERIZATION</text>
+<text x="36" y="80" font-size="22" fill="#703a4b" font-weight="bold">PPMS measurement concept</text>
+<g stroke="#526f65" stroke-width="2" fill="#dce3db"><rect x="250" y="130" width="270" height="345" rx="42"/><ellipse cx="385" cy="132" rx="100" ry="18" fill="#c0cfc3"/><rect x="365" y="110" width="40" height="250" rx="8" fill="#edf0e8"/><rect x="290" y="239" width="190" height="145" rx="20" fill="#c1d1c7"/><rect x="355" y="265" width="60" height="90" rx="8" fill="#edf0e8"/></g>
+<g stroke="#703a4b" stroke-width="4" fill="none"><path d="M280 255h47M280 268h47M280 281h47M280 294h47M280 307h47M280 320h47M280 333h47M280 346h47M443 255h47M443 268h47M443 281h47M443 294h47M443 307h47M443 320h47M443 333h47M443 346h47"/></g>
+<rect x="369" y="301" width="32" height="9" rx="1" fill="#703a4b"/>
+<g stroke="#526f65" fill="none" stroke-width="2"><path d="M385 301V210H580V135H630"/><path d="M295 301H190V231H65"/><path d="M285 402H145V439H60"/><path d="M520 420H630"/></g>
+<g font-size="15"><text x="57" y="217">Applied field</text><text x="57" y="425">Temperature</text><text x="57" y="448">control</text><text x="637" y="140">Sample support</text><text x="420" y="327">Sample</text></g>
+<g fill="#edf0e8" stroke="#526f65" stroke-width="2"><rect x="630" y="320" width="257" height="145" rx="7"/><rect x="650" y="343" width="217" height="92" rx="3"/></g>
+<path d="M667 418H850M667 418V354" stroke="#526f65" fill="none"/>
+<path d="M676 412C735 412 728 371 770 369S815 368 850 366" fill="none" stroke="#703a4b" stroke-width="2"/>
+<text x="630" y="493" font-size="15">Data acquisition</text><text x="36" y="560" font-size="12">FUNCTIONAL SCHEMATIC · NOT A PHOTOGRAPH OR MODEL-SPECIFIC CUTAWAY</text></g></svg>

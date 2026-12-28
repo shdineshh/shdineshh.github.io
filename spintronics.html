@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- INSTANT THEME INITIALIZATION -->
+    <script>
+        (function () {
+            let theme = "light";
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+            } catch (error) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        html { background-color: #DDE5DA; color-scheme: light; }
+        html[data-theme="dark"] { background-color: #244562; color-scheme: dark; }
+    </style>
+
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Spintronics Research | Shifali Dinesh</title>
+    <meta name="description"
+      content="Ongoing experimental research at Harvey Mudd College investigating LSMO/LSFO magnetic thin films using PPMS measurements and magnetic data analysis.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="research.css">
+    <link rel="stylesheet" href="spintronics.css">
+
+    <style>
+        /* Spintronics figures — scoped to this page */
+        .spintronics-page .sp-image-frame.sp-new-visual {
+            aspect-ratio: auto;
+            min-height: 0;
+            align-self: center;
+        }
+        .spintronics-page .sp-new-visual {
+            min-width: 0;
+            margin: 0;
+        }
+        .spintronics-page .sp-new-visual a {
+            display: block;
+            overflow: hidden;
+            border: 1px solid var(--research-border);
+            border-radius: 5px;
+            background: #edf0e8;
+        }
+        .spintronics-page .sp-new-visual a:hover,
+        .spintronics-page .sp-new-visual a:focus-visible {
+            border-color: var(--research-accent);
+        }
+        .spintronics-page .sp-new-visual img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+        .spintronics-page .sp-new-visual figcaption {
+            margin: 12px 4px 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--research-muted);
+        }
+        .spintronics-page .sp-timeline-content {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .spintronics-page .sp-materials {
+            margin: 32px 0;
+        }
+        .spintronics-page .sp-correction {
+            margin-top: 38px;
+        }
+        .spintronics-page .sp-correction h3 {
+            margin-bottom: 12px;
+            font-size: clamp(21px, 2.5vw, 29px);
+            color: var(--research-accent);
+        }
+        .spintronics-page .sp-correction p {
+            margin-bottom: 20px;
+            color: var(--research-muted);
+            line-height: 1.8;
+        }
+        .spintronics-page .sp-correction .sp-new-visual {
+            max-width: 900px;
+            margin-inline: auto;
+        }
+    </style>
+
+    <script src="script.js" defer></script>
+
+    <link rel="stylesheet" href="page-loader.css">
+    <script src="page-loader.js"></script>
+
+</head>
+
+<body class="research-page spintronics-page">
+
+
+    <!-- =====================================
+         SIDEBAR NAVIGATION
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="wordmark">
+            Shifali Dinesh
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="about.html" class="nav-link">About Me</a>
+
+            <a href="projects.html" class="nav-link">Projects</a>
+
+            <a href="research.html" class="nav-link active" aria-current="location">Research</a>
+
+            <a href="resume.html" class="nav-link">Resume</a>
+
+        </nav>
+
+
+        <!-- SIDEBAR QUICK LINKS -->
+
+        <div class="sidebar-footer">
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+
+            <button class="theme-toggle"
+                    id="theme-toggle"
+                    type="button">
+
+                <svg class="moon-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1
+                             A7 7 0 0 0 20.9 13.35Z"/>
+
+                </svg>
+
+                <svg class="sun-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true"
+                     hidden>
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2V5 M12 19V22
+                             M2 12H5 M19 12H22
+                             M5 5L7 7 M17 17L19 19
+                             M5 19L7 17 M17 7L19 5"/>
+
+                </svg>
+
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         RESEARCH CASE STUDY
+    ====================================== -->
+
+    <main class="main-content">
+
+        <div class="sp-container">
+
+
+            <!-- =================================
+                 HERO
+            ================================== -->
+
+            <header class="sp-hero" id="overview">
+
+                <a href="research.html"
+                   class="sp-back-link">
+
+                    ← All research
+
+                </a>
+
+                <div class="sp-hero-grid">
+
+                    <div class="sp-hero-text">
+
+                        <p class="sp-eyebrow">
+
+                            HARVEY MUDD COLLEGE /
+                            SPINTRONICS LAB
+
+                        </p>
+
+                        <h1 class="sp-title">
+
+                            Exploring magnetism at the
+                            thin-film scale.
+
+                        </h1>
+
+                        <p class="sp-hero-description">
+
+                            Investigating the magnetic
+                            properties of thin-film
+                            materials through
+                            temperature-dependent
+                            experimentation and
+                            data analysis.
+
+                        </p>
+
+                        <div class="sp-status">
+
+                            <span class="sp-status-dot"></span>
+
+                            Ongoing research
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MATERIALS SCHEMATIC -->
+
+                    <figure class="sp-image-frame sp-hero-image sp-new-visual">
+
+                        <span class="frame-corner top-left"></span>
+                        <span class="frame-corner top-right"></span>
+                        <span class="frame-corner bottom-left"></span>
+                        <span class="frame-corner bottom-right"></span>
+
+                        <a href="assets/spintronics/oxide-bilayer.svg" target="_blank" rel="noopener">
+                            <img src="assets/spintronics/oxide-bilayer.svg"
+                                 alt="Conceptual stacked LSMO and LSFO layers with parallel and alternating magnetic moments" decoding="async">
+                        </a>
+                        <figcaption>Conceptual LSMO/LSFO interface. Layer arrangement and scale are illustrative.</figcaption>
+
+                    </figure>
+
+                </div>
+
+
+                <!-- RESEARCH DETAILS -->
+
+                <div class="sp-research-details">
+
+                    <div>
+
+                        <p class="sp-label">LABORATORY</p>
+
+                        <h3>Spintronics Lab</h3>
+
+                        <p>Harvey Mudd College</p>
+
+                    </div>
+
+                    <div>
+
+                        <p class="sp-label">TIMELINE</p>
+
+                        <h3>Summer 2026 – Present</h3>
+
+                    </div>
+
+                    <div>
+
+                        <p class="sp-label">RESEARCH AREA</p>
+
+                        <h3>Magnetic Materials</h3>
+
+                        <p>
+                            Experimental characterization
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- STAR DIVIDER -->
+
+            <div class="section-divider" aria-hidden="true">
+
+                <span></span>
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M12 0
+                             Q12 12 24 12
+                             Q12 12 12 24
+                             Q12 12 0 12
+                             Q12 12 12 0Z"/>
+
+                </svg>
+
+                <span></span>
+
+            </div>
+
+
+            <!-- =================================
+                 SCIENTIFIC BACKGROUND
+            ================================== -->
+
+            <section class="sp-section"
+                     id="background">
+
+                <p class="sp-section-label">
+
+                    <span>01</span>
+
+                    THE SCIENTIFIC QUESTION
+
+                </p>
+
+                <div class="sp-science-feature">
+
+                    <h2>
+
+                        How does temperature influence
+                        the magnetic behavior of
+                        thin-film materials?
+
+                    </h2>
+
+                    <p>
+
+                        Understanding how magnetic
+                        materials respond to different
+                        conditions provides insight
+                        into their interactions and
+                        physical properties.
+
+                        My research explores these
+                        relationships through
+                        experimental measurements
+                        and analysis.
+
+                    </p>
+
+                </div>
+
+
+                <div class="sp-experience-grid sp-materials">
+                    <article class="sp-experience-card">
+                        <h3>LSMO · Ferromagnetic oxide</h3>
+                        <p>La<sub>2/3</sub>Sr<sub>1/3</sub>MnO<sub>3</sub> is a perovskite oxide whose magnetic moments can align to produce a net magnetization.</p>
+                    </article>
+                    <article class="sp-experience-card">
+                        <h3>LSFO · Antiferromagnetic oxide</h3>
+                        <p>La<sub>1/3</sub>Sr<sub>2/3</sub>FeO<sub>3</sub> is a perovskite oxide that can exhibit opposing magnetic order. Coupling at the interface with LSMO is of particular interest in studying hysteresis.</p>
+                    </article>
+                </div>
+
+                <!-- EXPANDABLE SCIENTIFIC CONCEPTS -->
+
+                <div class="sp-concepts">
+
+                    <details class="sp-concept">
+
+                        <summary>
+                            Spintronics
+                        </summary>
+
+                        <p>
+
+                            A field of research that
+                            investigates how electron spin,
+                            in addition to electric charge,
+                            can be used to understand and
+                            develop electronic materials
+                            and devices.
+
+                        </p>
+
+                    </details>
+
+                    <details class="sp-concept">
+
+                        <summary>
+                            Magnetic thin films
+                        </summary>
+
+                        <p>
+
+                            Thin layers of materials
+                            whose magnetic behavior
+                            can be influenced by their
+                            composition, structure,
+                            interfaces and temperature.
+
+                        </p>
+
+                    </details>
+
+                    <details class="sp-concept">
+
+                        <summary>
+                            Magnetic hysteresis
+                        </summary>
+
+                        <p>
+
+                            The dependence of a material's
+                            magnetic state on its previous
+                            exposure to magnetic fields.
+
+                        </p>
+
+                    </details>
+
+                    <details class="sp-concept">
+
+                        <summary>
+                            Coercivity
+                        </summary>
+
+                        <p>
+
+                            A measure of the resistance
+                            of a magnetic material to
+                            reversal of its magnetization.
+
+                        </p>
+
+                    </details>
+
+                    <details class="sp-concept">
+
+                        <summary>
+                            Exchange bias
+                        </summary>
+
+                        <p>
+
+                            A displacement of the magnetic
+                            hysteresis loop that can arise
+                            from interactions between
+                            magnetic materials.
+
+                        </p>
+
+                    </details>
+
+                    <details class="sp-concept">
+
+                        <summary>
+                            Temperature dependence
+                        </summary>
+
+                        <p>
+
+                            Changes in temperature can
+                            influence magnetic ordering,
+                            interactions and the response
+                            of materials to applied fields.
+
+                        </p>
+
+                    </details>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 INSIDE THE LABORATORY
+            ================================== -->
+
+            <section class="sp-section"
+                     id="laboratory">
+
+                <p class="sp-section-label">
+
+                    <span>02</span>
+
+                    INSIDE THE LABORATORY
+
+                </p>
+
+                <h2 class="sp-heading">
+
+                    Experimentation and characterization.
+
+                </h2>
+
+                <div class="sp-lab-grid">
+
+                    <figure class="sp-image-frame sp-lab-image sp-new-visual">
+
+                        <span class="frame-corner top-left"></span>
+                        <span class="frame-corner top-right"></span>
+                        <span class="frame-corner bottom-left"></span>
+                        <span class="frame-corner bottom-right"></span>
+
+                        <a href="assets/spintronics/ppms-schematic.svg" target="_blank" rel="noopener">
+                            <img src="assets/spintronics/ppms-schematic.svg"
+                                 alt="Illustration of a variable-temperature magnetic measurement system" decoding="async">
+                        </a>
+                        <figcaption>PPMS measurement principle. Schematic, not a photograph of the lab instrument.</figcaption>
+
+                    </figure>
+
+                    <div class="sp-lab-text">
+
+                        <p class="sp-label">
+                            EXPERIMENTAL EQUIPMENT
+                        </p>
+
+                        <h3>
+
+                            Physical Property
+                            Measurement System
+
+                        </h3>
+
+                        <p>
+
+                            The Physical Property
+                            Measurement System (PPMS)
+                            enables material
+                            characterization under
+                            controlled experimental
+                            conditions.
+
+                        </p>
+
+                        <p>
+
+                            My research experience
+                            involves collecting and
+                            analyzing magnetic
+                            measurements across
+                            different temperatures.
+
+                        </p>
+
+                        <div class="sp-tags">
+
+                            <span>PPMS</span>
+
+                            <span>
+                                Magnetic Characterization
+                            </span>
+
+                            <span>
+                                Temperature-Dependent Measurements
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 EXPERIMENTAL WORKFLOW
+            ================================== -->
+
+            <section class="sp-section"
+                     id="workflow">
+
+                <p class="sp-section-label">
+
+                    <span>03</span>
+
+                    EXPERIMENTAL WORKFLOW
+
+                </p>
+
+                <h2 class="sp-heading">
+
+                    From measurement to interpretation.
+
+                </h2>
+
+
+                <!-- VERTICAL TIMELINE -->
+
+                <div class="sp-timeline">
+
+
+                    <!-- STEP 01 -->
+
+                    <article class="sp-timeline-item">
+
+                        <span class="sp-timeline-marker">
+
+                            01
+
+                        </span>
+
+                        <div class="sp-timeline-content">
+
+                            <div class="sp-timeline-text">
+
+                                <h3>
+
+                                    Sample organization
+
+                                </h3>
+
+                                <p>
+
+                                    Working with five magnetic thin-film samples, primarily LSMO/LSFO, and organizing their measurements for comparison.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- STEP 02 -->
+
+                    <article class="sp-timeline-item">
+
+                        <span class="sp-timeline-marker">
+
+                            02
+
+                        </span>
+
+                        <div class="sp-timeline-content">
+
+                            <div class="sp-timeline-text">
+
+                                <h3>
+
+                                    Experimental measurements
+
+                                </h3>
+
+                                <p>
+
+                                    Using the PPMS to collect magnetic measurements over a temperature range of 180–305 K, in 25 K increments.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- STEP 03 -->
+
+                    <article class="sp-timeline-item">
+
+                        <span class="sp-timeline-marker">
+
+                            03
+
+                        </span>
+
+                        <div class="sp-timeline-content">
+
+                            <div class="sp-timeline-text">
+
+                                <h3>
+
+                                    Data processing
+
+                                </h3>
+
+                                <p>
+
+                                    Processing magnetic measurement data in OriginLab, including background correction work using a palladium reference.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- STEP 04 -->
+
+                    <article class="sp-timeline-item">
+
+                        <span class="sp-timeline-marker">
+
+                            04
+
+                        </span>
+
+                        <div class="sp-timeline-content">
+
+                            <div class="sp-timeline-text">
+
+                                <h3>
+
+                                    Parameter extraction
+
+                                </h3>
+
+                                <p>
+
+                                    Analyzing hysteresis loops and extracting coercivity and exchange bias from their field-axis crossings.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- STEP 05 -->
+
+                    <article class="sp-timeline-item">
+
+                        <span class="sp-timeline-marker">
+
+                            05
+
+                        </span>
+
+                        <div class="sp-timeline-content">
+
+                            <div class="sp-timeline-text">
+
+                                <h3>
+
+                                    Evaluation and refinement
+
+                                </h3>
+
+                                <p>
+
+                                    Checking repeatability, investigating sources of uncertainty, and refining the analysis before interpreting temperature-dependent trends.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="sp-correction">
+                    <h3>Separating the magnetic signal from the background.</h3>
+                    <p>I worked on background correction as part of the analysis process, including measurements involving palladium. The diagram illustrates the general idea of subtracting a background contribution; the actual correction depends on the measurement and reference procedure.</p>
+                    <figure class="sp-new-visual">
+                        <a href="assets/spintronics/background-correction.svg" target="_blank" rel="noopener">
+                            <img src="assets/spintronics/background-correction.svg"
+                                 alt="Three illustrative plots showing a raw magnetic response, a hypothetical linear background and a corrected response" decoding="async">
+                        </a>
+                        <figcaption>Illustrative normalized curves only. These are not experimental measurements or a palladium calibration.</figcaption>
+                    </figure>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 INTERACTIVE HYSTERESIS LOOP
+            ================================== -->
+
+            <section class="sp-section"
+                     id="visualization">
+
+                <p class="sp-section-label">
+
+                    <span>04</span>
+
+                    UNDERSTANDING THE DATA
+
+                </p>
+
+                <h2 class="sp-heading">
+
+                    Reading a magnetic hysteresis loop.
+
+                </h2>
+
+                <p class="sp-section-intro">
+
+                    Select a magnetic property to see
+                    how it relates to the shape and
+                    position of a hysteresis loop.
+
+                </p>
+
+
+                <!-- INTERACTIVE DIAGRAM -->
+
+                <fieldset class="sp-graph-card">
+
+                    <legend class="sp-visually-hidden">
+
+                        Select a magnetic property
+
+                    </legend>
+
+
+                    <!-- RADIO CONTROLS -->
+
+                    <input type="radio"
+                           name="magnetic-property"
+                           id="sp-coercivity"
+                           checked>
+
+                    <input type="radio"
+                           name="magnetic-property"
+                           id="sp-remanence">
+
+                    <input type="radio"
+                           name="magnetic-property"
+                           id="sp-exchange-bias">
+
+
+                    <!-- GRAPH -->
+
+                    <div class="sp-graph">
+
+                        <p class="sp-label">
+
+                            CONCEPTUAL HYSTERESIS LOOP
+
+                        </p>
+
+                        <svg class="sp-hysteresis-svg"
+                             viewBox="0 0 340 220"
+                             role="img"
+                             aria-label="Illustrative magnetic hysteresis loop">
+
+                            <defs>
+
+                                <pattern id="sp-graph-grid"
+                                         width="22"
+                                         height="22"
+                                         patternUnits="userSpaceOnUse">
+
+                                    <path d="M22 0H0V22"
+                                          class="sp-graph-grid-line"/>
+
+                                </pattern>
+
+                            </defs>
+
+
+                            <!-- GRAPH PAPER -->
+
+                            <rect x="22"
+                                  y="10"
+                                  width="306"
+                                  height="180"
+                                  fill="url(#sp-graph-grid)"/>
+
+
+                            <!-- AXES -->
+
+                            <line x1="22"
+                                  y1="96"
+                                  x2="326"
+                                  y2="96"
+                                  class="sp-graph-axis"/>
+
+                            <line x1="160"
+                                  y1="12"
+                                  x2="160"
+                                  y2="180"
+                                  class="sp-graph-axis"/>
+
+
+                            <!-- CENTERED CONCEPTUAL LOOP -->
+
+                            <path class="sp-graph-loop"
+                                  d="M26 150
+                                     C80 150 88 149 112 96
+                                     C136 43 150 42 294 42"/>
+
+                            <path class="sp-graph-loop"
+                                  d="M294 42
+                                     C240 42 232 43 208 96
+                                     C184 149 170 150 26 150"/>
+
+
+                            <!-- COERCIVITY ANNOTATIONS -->
+
+                            <g class="sp-graph-annotation sp-coercivity-annotation">
+
+                                <circle cx="112"
+                                        cy="96"
+                                        r="4"/>
+
+                                <circle cx="208"
+                                        cy="96"
+                                        r="4"/>
+
+                                <line x1="112"
+                                      y1="112"
+                                      x2="208"
+                                      y2="112"
+                                      class="sp-annotation-line"/>
+
+                                <text x="112"
+                                      y="87"
+                                      text-anchor="middle">
+
+                                    −Hc
+
+                                </text>
+
+                                <text x="208"
+                                      y="87"
+                                      text-anchor="middle">
+
+                                    +Hc
+
+                                </text>
+
+                            </g>
+
+
+                            <!-- REMANENCE ANNOTATIONS -->
+
+                            <g class="sp-graph-annotation sp-remanence-annotation">
+
+                                <circle cx="160"
+                                        cy="43"
+                                        r="4"/>
+
+                                <circle cx="160"
+                                        cy="149"
+                                        r="4"/>
+
+                                <text x="172"
+                                      y="35">
+
+                                    +Mr
+
+                                </text>
+
+                                <text x="172"
+                                      y="164">
+
+                                    −Mr
+
+                                </text>
+
+                            </g>
+
+
+                            <!-- EXCHANGE BIAS ILLUSTRATION -->
+
+                            <g class="sp-graph-annotation sp-exchange-annotation">
+
+                                <g transform="translate(20 0)">
+
+                                    <path d="M26 150
+                                             C80 150 88 149 112 96
+                                             C136 43 150 42 294 42"
+                                          class="sp-shifted-loop"/>
+
+                                    <path d="M294 42
+                                             C240 42 232 43 208 96
+                                             C184 149 170 150 26 150"
+                                          class="sp-shifted-loop"/>
+
+                                </g>
+
+                                <line x1="180"
+                                      y1="15"
+                                      x2="180"
+                                      y2="175"
+                                      class="sp-annotation-line"/>
+
+                                <line x1="160"
+                                      y1="178"
+                                      x2="180"
+                                      y2="178"
+                                      class="sp-annotation-line"/>
+
+                                <text x="185"
+                                      y="24">
+
+                                    Shift
+
+                                </text>
+
+                            </g>
+
+
+                            <!-- AXIS LABELS -->
+
+                            <text x="175"
+                                  y="210"
+                                  text-anchor="middle"
+                                  class="sp-axis-label">
+
+                                Applied magnetic field (H)
+
+                            </text>
+
+                            <text transform="translate(10 98) rotate(-90)"
+                                  text-anchor="middle"
+                                  class="sp-axis-label">
+
+                                Magnetization (M)
+
+                            </text>
+
+                        </svg>
+
+                        <p class="sp-graph-caption">
+
+                            Illustrative diagram.
+                            No experimental data shown.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- CLICKABLE CONTROLS -->
+
+                    <div class="sp-graph-controls">
+
+                        <label for="sp-coercivity">
+
+                            Coercivity
+
+                        </label>
+
+                        <label for="sp-remanence">
+
+                            Remanence
+
+                        </label>
+
+                        <label for="sp-exchange-bias">
+
+                            Exchange bias
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- CHANGING EXPLANATIONS -->
+
+                    <div class="sp-graph-explanations">
+
+                        <div class="sp-graph-explanation sp-coercivity-text">
+
+                            <h3>Coercivity</h3>
+
+                            <p>
+
+                                Coercivity describes a
+                                magnetic material's
+                                resistance to magnetization
+                                reversal. The indicated
+                                points show where
+                                magnetization crosses zero.
+
+                            </p>
+
+                        </div>
+
+                        <div class="sp-graph-explanation sp-remanence-text">
+
+                            <h3>Remanence</h3>
+
+                            <p>
+
+                                Remanence is the magnetization
+                                remaining when the applied
+                                magnetic field is returned
+                                to zero.
+
+                            </p>
+
+                        </div>
+
+                        <div class="sp-graph-explanation sp-exchange-text">
+
+                            <h3>Exchange bias</h3>
+
+                            <p>
+
+                                A horizontal displacement
+                                of the hysteresis loop can
+                                indicate exchange bias.
+                                The additional curve
+                                illustrates a hypothetical
+                                shifted loop.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+            </section>
+
+
+            <!-- =================================
+                 TECHNICAL EXPERIENCE
+            ================================== -->
+
+            <section class="sp-section"
+                     id="experience">
+
+                <p class="sp-section-label">
+
+                    <span>05</span>
+
+                    TECHNICAL EXPERIENCE
+
+                </p>
+
+                <h2 class="sp-heading">
+
+                    Developing an experimental toolkit.
+
+                </h2>
+
+                <div class="sp-experience-grid">
+
+                    <article class="sp-experience-card">
+
+                        <h3>
+
+                            Experimental characterization
+
+                        </h3>
+
+                        <p>
+
+                            Working with laboratory
+                            instrumentation and
+                            magnetic measurements.
+
+                        </p>
+
+                    </article>
+
+                    <article class="sp-experience-card">
+
+                        <h3>
+
+                            Data analysis
+
+                        </h3>
+
+                        <p>
+
+                            Processing experimental
+                            data and extracting
+                            relevant parameters
+                            using OriginLab.
+
+                        </p>
+
+                    </article>
+
+                    <article class="sp-experience-card">
+
+                        <h3>
+
+                            Troubleshooting
+
+                        </h3>
+
+                        <p>
+
+                            Investigating measurement
+                            inconsistencies and
+                            evaluating potential
+                            sources of uncertainty.
+
+                        </p>
+
+                    </article>
+
+                    <article class="sp-experience-card">
+
+                        <h3>
+
+                            Scientific interpretation
+
+                        </h3>
+
+                        <p>
+
+                            Connecting experimental
+                            observations with
+                            underlying material
+                            properties.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 ONGOING RESEARCH
+            ================================== -->
+
+            <section class="sp-ongoing">
+
+                <div class="sp-ongoing-marker"
+                     aria-hidden="true">
+
+                    ✦
+
+                </div>
+
+                <div>
+
+                    <p class="sp-label">
+
+                        ONGOING INVESTIGATION
+
+                    </p>
+
+                    <h2>
+
+                        Continuing to explore.
+
+                    </h2>
+
+                    <p>
+
+                        This research is ongoing.
+                        I am continuing to develop
+                        my understanding of magnetic
+                        materials, experimental
+                        characterization and
+                        scientific data analysis.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- BACK TO RESEARCH -->
+
+            <div class="sp-footer">
+
+                <a href="research.html"
+                   class="sp-back-link">
+
+                    ← Back to research
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

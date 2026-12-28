@@ -1,0 +1,237 @@
+/* =========================================
+   PORTFOLIO LOADING SCREEN
+========================================= */
+
+.portfolio-loader {
+
+    --loader-background: #DDE5DA;
+    --loader-heading: #743044;
+    --loader-text: #41645B;
+    --loader-grid: rgba(65, 100, 91, 0.08);
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--loader-background);
+
+    background-image:
+        linear-gradient(
+            var(--loader-grid) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            var(--loader-grid) 1px,
+            transparent 1px
+        );
+
+    background-size: 40px 40px;
+
+    color: var(--loader-heading);
+
+    animation: loader-appear 180ms ease-out;
+
+}
+
+
+/* DARK MODE */
+
+html[data-theme="dark"] .portfolio-loader {
+
+    --loader-background: #244562;
+    --loader-heading: #F0E8DD;
+    --loader-text: #A8C8B7;
+    --loader-grid: rgba(220, 229, 236, 0.06);
+
+}
+
+
+/* LOADING CONTENT */
+
+.loader-content {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    text-align: center;
+
+}
+
+
+.loader-symbol {
+
+    width: 150px;
+    height: 150px;
+
+    overflow: visible;
+
+}
+
+
+.loader-star {
+
+    fill: var(--loader-heading);
+
+    transform-origin: center;
+
+    animation: loader-star-pulse 2s ease-in-out infinite;
+
+}
+
+
+.loader-orbit {
+
+    transform-origin: center;
+    transform-box: view-box;
+
+    animation: loader-rotation 2.6s linear infinite;
+
+}
+
+
+.loader-orbit ellipse {
+
+    fill: none;
+
+    stroke: var(--loader-text);
+    stroke-width: 0.8;
+
+    opacity: 0.65;
+
+}
+
+
+.loader-orbit circle {
+
+    fill: var(--loader-heading);
+
+}
+
+
+.loader-name {
+
+    margin: 0;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 22px;
+
+    font-weight: 500;
+
+    letter-spacing: -0.5px;
+
+}
+
+
+.loader-message {
+
+    margin: 0;
+
+    font-family: "Share Tech Mono", monospace;
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    color: var(--loader-text);
+
+    animation: loader-text-pulse 1.6s ease-in-out infinite;
+
+}
+
+
+/* ANIMATIONS */
+
+@keyframes loader-rotation {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+@keyframes loader-star-pulse {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+
+}
+
+
+@keyframes loader-text-pulse {
+
+    0%, 100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes loader-appear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .loader-symbol {
+
+        width: 125px;
+        height: 125px;
+
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portfolio-loader,
+    .loader-star,
+    .loader-orbit,
+    .loader-message {
+
+        animation: none;
+
+    }
+
+}

@@ -1,0 +1,901 @@
+/* =========================================
+   FLEXLINE PROJECT
+   MEDIA AND TECHNICAL ILLUSTRATIONS
+========================================= */
+
+
+/* =========================================
+   DIAGRAM COLOR PALETTE
+========================================= */
+
+.flexline-page {
+
+    --diagram-background: #e3e9e0;
+    --diagram-grid: #a8b9ad;
+
+    --diagram-line: #53665d;
+
+    --diagram-metal-light: #edf1ed;
+    --diagram-metal-middle: #c2cec7;
+    --diagram-metal-dark: #91a59b;
+
+    --diagram-secondary: #9eb1a7;
+    --diagram-hole: #52665e;
+
+    --diagram-accent: #ae808b;
+    --diagram-accent-line: #71394a;
+
+    --diagram-hose: #657b71;
+    --diagram-hose-ridge: #b4c4ba;
+
+    --diagram-nozzle: #be9f7c;
+    --diagram-nozzle-side: #9e7f60;
+
+}
+
+
+html[data-theme="dark"] .flexline-page {
+
+    --diagram-background: #293e4a;
+    --diagram-grid: #45606d;
+
+    --diagram-line: #b3c6c4;
+
+    --diagram-metal-light: #bccbc9;
+    --diagram-metal-middle: #819998;
+    --diagram-metal-dark: #597477;
+
+    --diagram-secondary: #6e898a;
+    --diagram-hole: #1d303b;
+
+    --diagram-accent: #a77d89;
+    --diagram-accent-line: #d9aeb8;
+
+    --diagram-hose: #577176;
+    --diagram-hose-ridge: #9eb4b2;
+
+    --diagram-nozzle: #bb9978;
+    --diagram-nozzle-side: #907454;
+
+}
+
+
+/* =========================================
+   FULL WIDTH HERO
+========================================= */
+
+.flexline-page .cs-hero-grid {
+
+    grid-template-columns: minmax(0, 1fr);
+
+    min-height: 0;
+
+    padding: 35px 0 40px;
+
+    gap: 35px;
+
+    align-items: start;
+
+}
+
+.flexline-page .cs-hero-description {
+
+    max-width: 850px;
+
+}
+
+.flexline-page .cs-hero-figure {
+
+    width: 100%;
+
+    margin: 0;
+
+}
+
+.flexline-page .cs-hero-media {
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    background: #e9ebed;
+
+}
+
+.flexline-page .cs-hero-media img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    border-radius: 5px;
+
+}
+
+
+/* =========================================
+   GIF MEDIA
+========================================= */
+
+.flexline-page .cs-gif-media {
+
+    position: relative;
+
+    min-width: 0;
+
+    background-image: none;
+
+}
+
+.flexline-page .cs-gif-media .cs-gif {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    transform: none;
+
+}
+
+.flexline-page .cs-gif-fallback {
+
+    display: none;
+
+    font-family: var(--cs-mono);
+
+    font-size: 14px;
+
+    color: var(--cs-muted);
+
+    padding: 20px;
+
+    text-align: center;
+
+}
+
+
+/* =========================================
+   FLEXLINE CLOSE-UP
+========================================= */
+
+.flexline-page .cs-convolutes-image {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: 50% 50%;
+
+}
+
+
+/* =========================================
+   NOZZLE DEVELOPMENT GRID
+========================================= */
+
+.flexline-page .cs-prototype-grid {
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+}
+
+.flexline-page .cs-prototype-image {
+
+    aspect-ratio: 9 / 8;
+
+    overflow: hidden;
+
+    background-color: #e4e5e7;
+
+    background-image: none;
+
+}
+
+.flexline-page .cs-prototype-image img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    transform: scale(var(--cad-zoom, 1));
+
+    transition: transform 0.4s ease;
+
+}
+
+.flexline-page .cs-prototype-card:hover
+.cs-prototype-image img {
+
+    transform: scale(var(--cad-zoom-hover, 1));
+
+}
+
+
+/* ELBOW NOZZLE */
+
+.flexline-page .cad-elbow {
+
+    --cad-zoom: 1.09;
+    --cad-zoom-hover: 1.13;
+
+}
+
+.flexline-page .cad-elbow img {
+
+    object-position: 50% 50%;
+
+}
+
+
+/* CYLINDER */
+
+.flexline-page .cad-cylinder {
+
+    --cad-zoom: 1;
+    --cad-zoom-hover: 1.025;
+
+}
+
+.flexline-page .cad-cylinder img {
+
+    object-position: 50% 50%;
+
+}
+
+
+/* BALL TRANSFER */
+
+.flexline-page .cad-ball {
+
+    --cad-zoom: 1;
+    --cad-zoom-hover: 1.02;
+
+}
+
+.flexline-page .cad-ball img {
+
+    object-position: 50% 50%;
+
+}
+
+
+/* ANNOTATED STRUTS */
+
+.flexline-page .cad-struts {
+
+    --cad-zoom: 1;
+    --cad-zoom-hover: 1;
+
+}
+
+.flexline-page .cad-struts img {
+
+    object-fit: contain;
+
+    object-position: center;
+
+}
+
+
+/* =========================================
+   TRAVERSAL ANIMATIONS
+========================================= */
+
+.flexline-page .cs-traversal-image {
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: #e9ebed;
+
+}
+
+.flexline-page .cs-traversal-image img {
+
+    object-fit: contain;
+
+    transform: none;
+
+}
+
+.flexline-page .cs-prototype-card:hover
+.cs-traversal-image img {
+
+    transform: none;
+
+}
+
+
+/* =========================================
+   EXPLODED ASSEMBLY FRAME
+========================================= */
+
+.flexline-page .cs-exploded-media {
+
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+
+    aspect-ratio: auto;
+
+    background: var(--diagram-background);
+
+    border: 1px solid var(--cs-border);
+
+    border-radius: 5px;
+
+    overflow: hidden;
+
+    transition:
+
+        background-color 0.4s ease,
+
+        border-color 0.4s ease;
+
+}
+
+.flexline-page .cs-svg-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    padding: 10px;
+
+}
+
+.flexline-page .cs-exploded-svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    overflow: visible;
+
+}
+
+
+/* =========================================
+   BLUEPRINT GRID AND CENTERLINE
+========================================= */
+
+.flexline-page .diagram-grid-line {
+
+    stroke: var(--diagram-grid);
+
+    stroke-width: 0.7;
+
+    opacity: 0.4;
+
+}
+
+.flexline-page .diagram-corners {
+
+    fill: none;
+
+    stroke: var(--diagram-accent-line);
+
+    stroke-width: 1;
+
+}
+
+.flexline-page .diagram-axis {
+
+    fill: none;
+
+    stroke: var(--diagram-line);
+
+    stroke-width: 1;
+
+    stroke-dasharray: 12 7 2 7;
+
+    opacity: 0.5;
+
+}
+
+.flexline-page .diagram-direction {
+
+    stroke: var(--diagram-line);
+
+    stroke-width: 1.4;
+
+    fill: none;
+
+    opacity: 0.75;
+
+}
+
+
+/* =========================================
+   METALLIC GRADIENT
+========================================= */
+
+.flexline-page .metal-light {
+
+    stop-color: var(--diagram-metal-light);
+
+}
+
+.flexline-page .metal-middle {
+
+    stop-color: var(--diagram-metal-middle);
+
+}
+
+.flexline-page .metal-dark {
+
+    stop-color: var(--diagram-metal-dark);
+
+}
+
+
+/* =========================================
+   COMPONENT GEOMETRY
+========================================= */
+
+.flexline-page .diagram-metal {
+
+    fill: url(#assembly-metal);
+
+    stroke: var(--diagram-line);
+
+    stroke-width: 1.6;
+
+}
+
+.flexline-page .diagram-secondary {
+
+    fill: var(--diagram-secondary);
+
+    stroke: var(--diagram-line);
+
+    stroke-width: 1.5;
+
+}
+
+.flexline-page .diagram-hole {
+
+    fill: var(--diagram-hole);
+
+    stroke: var(--diagram-line);
+
+    stroke-width: 1;
+
+}
+
+.flexline-page .diagram-cutout {
+
+    fill: var(--diagram-background);
+
+    stroke: var(--diagram-line);
+
+    stroke-width: 1.5;
+
+}
+
+.flexline-page .diagram-accent {
+
+    fill: var(--diagram-accent);
+
+    stroke: var(--diagram-accent-line);
+
+    stroke-width: 1.5;
+
+}
+
+.flexline-page .diagram-inner-ring {
+
+    fill: none;
+
+    stroke: var(--diagram-line);
+
+    stroke-width: 2;
+
+}
+
+.flexline-page .diagram-hose {
+
+    fill: var(--diagram-hose);
+
+    stroke: var(--diagram-line);
+
+    stroke-width: 1.5;
+
+}
+
+.flexline-page .diagram-hose-ridges {
+
+    fill: none;
+
+    stroke: var(--diagram-hose-ridge);
+
+    stroke-width: 1.5;
+
+}
+
+.flexline-page .diagram-nozzle-face {
+
+    fill: var(--diagram-nozzle);
+
+    stroke: var(--diagram-line);
+
+    stroke-width: 1.4;
+
+    stroke-linejoin: round;
+
+}
+
+.flexline-page .diagram-nozzle-side {
+
+    fill: var(--diagram-nozzle-side);
+
+    stroke: var(--diagram-line);
+
+    stroke-width: 1.4;
+
+    stroke-linejoin: round;
+
+}
+
+
+/* =========================================
+   TECHNICAL ANNOTATIONS
+========================================= */
+
+.flexline-page .diagram-leader {
+
+    fill: none;
+
+    stroke: var(--diagram-accent-line);
+
+    stroke-width: 1.2;
+
+}
+
+.flexline-page .diagram-label {
+
+    fill: var(--diagram-accent-line);
+
+    font-family: "Share Tech Mono", monospace;
+
+    font-size: 15px;
+
+    letter-spacing: 0.7px;
+
+}
+
+.flexline-page .diagram-note {
+
+    fill: var(--diagram-line);
+
+    font-family: "Share Tech Mono", monospace;
+
+    font-size: 11px;
+
+}
+
+.flexline-page .cs-diagram-caption {
+
+    margin-top: 12px;
+
+    font-family: var(--cs-mono);
+
+    font-size: 11px;
+
+    color: var(--cs-muted);
+
+    text-align: center;
+
+}
+
+
+/* =========================================
+   INTERACTIVE SUBSYSTEM HIGHLIGHTING
+========================================= */
+
+.flexline-page .diagram-component {
+
+    opacity: 1;
+
+    transition: opacity 0.35s ease;
+
+}
+
+.flexline-page .cs-assembly:has(
+    [data-component="traversal"].is-active
+) .diagram-component:not(.diagram-traversal) {
+
+    opacity: 0.35;
+
+}
+
+.flexline-page .cs-assembly:has(
+    [data-component="pole"].is-active
+) .diagram-component:not(.diagram-pole) {
+
+    opacity: 0.35;
+
+}
+
+.flexline-page .cs-assembly:has(
+    [data-component="nozzle"].is-active
+) .diagram-component:not(.diagram-nozzle) {
+
+    opacity: 0.35;
+
+}
+
+
+/* =========================================
+   MANUFACTURING TEXT
+========================================= */
+
+.flexline-page .cs-manufacturing-copy {
+
+    margin: 45px 0 0;
+
+    max-width: 850px;
+
+}
+
+.flexline-page .cs-manufacturing-copy h3 {
+
+    margin-bottom: 16px;
+
+    font-size: clamp(20px, 2vw, 26px);
+
+    color: var(--cs-accent);
+
+}
+
+.flexline-page .cs-manufacturing-copy p {
+
+    margin-bottom: 15px;
+
+}
+
+
+/* =========================================
+   PROTOTYPE DEMONSTRATION
+========================================= */
+
+.flexline-page .cs-demonstration {
+
+    max-width: 900px;
+
+    margin: 55px auto;
+
+}
+
+.flexline-page .cs-demonstration-media {
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: #202627;
+
+}
+
+.flexline-page .cs-demonstration-media img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+}
+
+.flexline-page .cs-demonstration figcaption {
+
+    text-align: center;
+
+}
+
+
+/* =========================================
+   TEST METHODOLOGY
+========================================= */
+
+.flexline-page .cs-methodology ol {
+
+    padding-left: 24px;
+
+}
+
+.flexline-page .cs-methodology li {
+
+    padding-left: 5px;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* =========================================
+   TEAM ACKNOWLEDGEMENTS
+========================================= */
+
+.flexline-page .cs-team h2 {
+
+    font-size: clamp(16px, 1.5vw, 21px);
+
+    font-weight: 500;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================
+   FOOTER SPACING
+========================================= */
+
+.flexline-page .cs-footer {
+
+    padding: 35px 20px;
+
+    min-height: 0;
+
+}
+
+
+/* =========================================
+   TABLET LAYOUT
+========================================= */
+
+@media (max-width: 1150px) {
+
+    .flexline-page .cs-prototype-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE LAYOUT
+========================================= */
+
+@media (max-width: 760px) {
+
+    .flexline-page .cs-hero-grid {
+
+        padding: 28px 0;
+
+        gap: 25px;
+
+    }
+
+    .flexline-page .cs-prototype-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+    }
+
+    .flexline-page .cs-prototype-image {
+
+        aspect-ratio: 9 / 8;
+
+    }
+
+    .flexline-page .cs-exploded-svg {
+
+        min-width: 650px;
+
+    }
+
+    .flexline-page .cs-svg-wrapper {
+
+        padding: 5px;
+
+    }
+
+    .flexline-page .cs-traversal-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .flexline-page .cs-manufacturing-copy {
+
+        margin-top: 30px;
+
+    }
+
+    .flexline-page .cs-demonstration {
+
+        margin: 35px 0;
+
+    }
+
+    .flexline-page .cs-team h2 {
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .flexline-page .cs-prototype-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY / REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .flexline-page .cs-gif-media .cs-gif {
+
+        display: none;
+
+    }
+
+    .flexline-page .cs-gif-media {
+
+        display: grid;
+
+        place-items: center;
+
+        background: var(--cs-surface);
+
+    }
+
+    .flexline-page .cs-gif-fallback {
+
+        display: block;
+
+    }
+
+    .flexline-page .diagram-component {
+
+        transition: none;
+
+    }
+
+    .flexline-page .cs-prototype-image img {
+
+        transition: none;
+
+    }
+
+}

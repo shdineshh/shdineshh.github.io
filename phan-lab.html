@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- INSTANT THEME INITIALIZATION -->
+    <script>
+        (function () {
+            let theme = "light";
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+            } catch (error) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        html { background-color: #DDE5DA; color-scheme: light; }
+        html[data-theme="dark"] { background-color: #244562; color-scheme: dark; }
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Phan Lab | Shifali Dinesh</title>
+    <meta name="description"
+      content="Ongoing research affiliation with the Phan Lab exploring robophysics, robotic locomotion, collective behavior, and experimental physical systems.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="cwru.css">
+
+    <style>
+        .phan-page .phan-figure {
+            min-width: 0;
+            margin: 0;
+        }
+        .phan-page .phan-figure svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid #81968a;
+        }
+        .phan-page .phan-figure figcaption {
+            font-size: .8rem;
+            line-height: 1.6;
+            margin-top: 12px;
+            opacity: .8;
+        }
+        .phan-page .phan-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 12px;
+            border: 1px solid currentColor;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-size: .82rem;
+        }
+        .phan-page .phan-status::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #829b83;
+        }
+        .phan-page .phan-focus {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .phan-page .phan-focus .cwru-skill { min-width: 0; }
+        .phan-page .phan-focus .cwru-skill h3 { margin-bottom: 12px; }
+        .phan-page .phan-focus .cwru-skill p { line-height: 1.7; }
+        .phan-page .phan-updates {
+            padding: 26px;
+            border-left: 2px solid #81968a;
+            background: rgba(128, 128, 128, .07);
+        }
+        .phan-page .phan-updates h3 { margin: 0 0 10px; }
+        .phan-page .phan-updates p { line-height: 1.7; }
+        @media(max-width: 760px) {
+            .phan-page .phan-focus { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="page-loader.css">
+    <script src="page-loader.js"></script>
+
+</head>
+
+<body class="cwru-page phan-page">
+
+    <!-- SIDEBAR NAVIGATION -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="wordmark">
+            Shifali Dinesh
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="about.html" class="nav-link">About Me</a>
+
+            <a href="projects.html" class="nav-link">Projects</a>
+
+            <a href="research.html" class="nav-link active" aria-current="location">Research</a>
+
+            <a href="resume.html" class="nav-link">Resume</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+
+            <button class="theme-toggle"
+                    id="theme-toggle"
+                    type="button">
+
+                <svg class="moon-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1
+                             A7 7 0 0 0 20.9 13.35Z"/>
+
+                </svg>
+
+                <svg class="sun-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true"
+                     hidden>
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2V5 M12 19V22
+                             M2 12H5 M19 12H22
+                             M5 5L7 7 M17 17L19 19
+                             M5 19L7 17 M17 7L19 5"/>
+
+                </svg>
+
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN RESEARCH PAGE -->
+
+    <main class="main-content">
+
+
+        <div class="cwru-wrapper">
+
+            <header class="cwru-hero">
+                <a href="research.html" class="cwru-back">← All research</a>
+
+                <div class="cwru-hero-layout">
+                    <div class="cwru-hero-text">
+                        <p class="cwru-eyebrow">SCRIPPS &amp; PITZER COLLEGES / PHAN LAB</p>
+                        <h1>Exploring collective behavior through robophysics.</h1>
+                        <p class="cwru-intro">
+                            Investigating the intersection of robotics, physics,
+                            and the behavior of interacting systems.
+                        </p>
+                        <div class="phan-status">Upcoming research · Project to be determined</div>
+                    </div>
+                    <figure class="phan-figure">
+                        <svg viewBox="0 0 640 410" role="img" aria-labelledby="swarm-title swarm-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="swarm-title">Conceptual robotic swarm</title>
+<desc id="swarm-desc">Seven schematic mobile robots with directional arrows and dashed connections illustrating individual movement and neighboring interactions.</desc>
+<defs>
+<pattern id="swarm-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a9b7aa" stroke-width=".7" opacity=".45"/></pattern>
+<marker id="swarm-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#805361"/></marker>
+</defs>
+<rect width="640" height="410" fill="#edf0e8"/>
+<rect x="14" y="14" width="612" height="382" fill="url(#swarm-grid)" stroke="#9daea0"/>
+<text x="36" y="49" font-size="14" font-family="monospace" letter-spacing="1.5" fill="#536b5f">CONCEPTUAL SYSTEM / COLLECTIVE MOTION</text>
+<g stroke="#927881" stroke-width="1.2" stroke-dasharray="4 6" opacity=".8"><line x1="128" y1="166" x2="240" y2="116"/><line x1="128" y1="166" x2="198" y2="245"/><line x1="240" y1="116" x2="360" y2="161"/><line x1="240" y1="116" x2="198" y2="245"/><line x1="360" y1="161" x2="310" y2="280"/><line x1="360" y1="161" x2="440" y2="239"/><line x1="360" y1="161" x2="505" y2="135"/><line x1="198" y1="245" x2="310" y2="280"/><line x1="310" y1="280" x2="440" y2="239"/><line x1="440" y1="239" x2="505" y2="135"/></g>
+<g transform="translate(128 166) rotate(16)">
+<circle r="34" fill="#e4eae1" stroke="#708b7a" stroke-dasharray="3 5"/>
+<rect x="-21" y="-15" width="42" height="30" rx="9" fill="#829b89" stroke="#536b5f" stroke-width="1.5"/>
+<rect x="-12" y="-20" width="24" height="5" rx="2" fill="#536b5f"/>
+<rect x="-12" y="15" width="24" height="5" rx="2" fill="#536b5f"/>
+<circle cx="8" cy="0" r="3.5" fill="#f7f6ef"/>
+<path d="M27 0 H55" stroke="#805361" stroke-width="1.6" marker-end="url(#swarm-arrow)"/>
+</g><g transform="translate(240 116) rotate(45)">
+<circle r="34" fill="#e4eae1" stroke="#708b7a" stroke-dasharray="3 5"/>
+<rect x="-21" y="-15" width="42" height="30" rx="9" fill="#829b89" stroke="#536b5f" stroke-width="1.5"/>
+<rect x="-12" y="-20" width="24" height="5" rx="2" fill="#536b5f"/>
+<rect x="-12" y="15" width="24" height="5" rx="2" fill="#536b5f"/>
+<circle cx="8" cy="0" r="3.5" fill="#f7f6ef"/>
+<path d="M27 0 H55" stroke="#805361" stroke-width="1.6" marker-end="url(#swarm-arrow)"/>
+</g><g transform="translate(360 161) rotate(15)">
+<circle r="34" fill="#e4eae1" stroke="#708b7a" stroke-dasharray="3 5"/>
+<rect x="-21" y="-15" width="42" height="30" rx="9" fill="#829b89" stroke="#536b5f" stroke-width="1.5"/>
+<rect x="-12" y="-20" width="24" height="5" rx="2" fill="#536b5f"/>
+<rect x="-12" y="15" width="24" height="5" rx="2" fill="#536b5f"/>
+<circle cx="8" cy="0" r="3.5" fill="#f7f6ef"/>
+<path d="M27 0 H55" stroke="#805361" stroke-width="1.6" marker-end="url(#swarm-arrow)"/>
+</g><g transform="translate(198 245) rotate(-25)">
+<circle r="34" fill="#e4eae1" stroke="#708b7a" stroke-dasharray="3 5"/>
+<rect x="-21" y="-15" width="42" height="30" rx="9" fill="#829b89" stroke="#536b5f" stroke-width="1.5"/>
+<rect x="-12" y="-20" width="24" height="5" rx="2" fill="#536b5f"/>
+<rect x="-12" y="15" width="24" height="5" rx="2" fill="#536b5f"/>
+<circle cx="8" cy="0" r="3.5" fill="#f7f6ef"/>
+<path d="M27 0 H55" stroke="#805361" stroke-width="1.6" marker-end="url(#swarm-arrow)"/>
+</g><g transform="translate(310 280) rotate(-35)">
+<circle r="34" fill="#e4eae1" stroke="#708b7a" stroke-dasharray="3 5"/>
+<rect x="-21" y="-15" width="42" height="30" rx="9" fill="#829b89" stroke="#536b5f" stroke-width="1.5"/>
+<rect x="-12" y="-20" width="24" height="5" rx="2" fill="#536b5f"/>
+<rect x="-12" y="15" width="24" height="5" rx="2" fill="#536b5f"/>
+<circle cx="8" cy="0" r="3.5" fill="#f7f6ef"/>
+<path d="M27 0 H55" stroke="#805361" stroke-width="1.6" marker-end="url(#swarm-arrow)"/>
+</g><g transform="translate(440 239) rotate(-15)">
+<circle r="34" fill="#e4eae1" stroke="#708b7a" stroke-dasharray="3 5"/>
+<rect x="-21" y="-15" width="42" height="30" rx="9" fill="#829b89" stroke="#536b5f" stroke-width="1.5"/>
+<rect x="-12" y="-20" width="24" height="5" rx="2" fill="#536b5f"/>
+<rect x="-12" y="15" width="24" height="5" rx="2" fill="#536b5f"/>
+<circle cx="8" cy="0" r="3.5" fill="#f7f6ef"/>
+<path d="M27 0 H55" stroke="#805361" stroke-width="1.6" marker-end="url(#swarm-arrow)"/>
+</g><g transform="translate(505 135) rotate(18)">
+<circle r="34" fill="#e4eae1" stroke="#708b7a" stroke-dasharray="3 5"/>
+<rect x="-21" y="-15" width="42" height="30" rx="9" fill="#829b89" stroke="#536b5f" stroke-width="1.5"/>
+<rect x="-12" y="-20" width="24" height="5" rx="2" fill="#536b5f"/>
+<rect x="-12" y="15" width="24" height="5" rx="2" fill="#536b5f"/>
+<circle cx="8" cy="0" r="3.5" fill="#f7f6ef"/>
+<path d="M27 0 H55" stroke="#805361" stroke-width="1.6" marker-end="url(#swarm-arrow)"/>
+</g>
+<g font-family="monospace" font-size="13" fill="#536b5f">
+<path d="M56 354H89" stroke="#805361" stroke-width="1.6" marker-end="url(#swarm-arrow)"/><text x="101" y="359">Movement</text>
+<path d="M293 354H328" stroke="#927881" stroke-width="1.5" stroke-dasharray="4 6"/><text x="339" y="359">Local interaction</text>
+</g>
+</svg>
+                        <figcaption>Illustration of a robotic swarm. Concept only; not a lab prototype or experimental data.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="cwru-metadata">
+                    <div class="cwru-meta-item"><span>Laboratory</span><p>Phan Lab</p></div>
+                    <div class="cwru-meta-item"><span>Faculty advisor</span><p>Prof. Trung Phan</p></div>
+                    <div class="cwru-meta-item"><span>Research area</span><p>Experimental robophysics</p></div>
+                    <div class="cwru-meta-item"><span>Status</span><p>Preparing to begin research</p></div>
+                </div>
+            </header>
+
+            <section class="cwru-section" id="overview">
+                <p class="cwru-eyebrow">RESEARCH BACKGROUND</p>
+                <h2>From individual motion to collective behavior.</h2>
+                <div class="cwru-editorial">
+                    <div class="cwru-copy">
+                        <p>The Phan Lab explores physical principles behind complex systems using experiments, mathematical models and robotic platforms. Its research connects the behavior of individual robots with the larger patterns that arise when they interact.</p>
+                        <p>I am interested in exploring how mechanical design and experimental testing can help us understand these systems.</p>
+                    </div>
+                    <aside class="cwru-question">
+                        <span class="cwru-small-label">GUIDING QUESTION</span>
+                        <p>How do individual interactions give rise to complex collective behavior?</p>
+                    </aside>
+                </div>
+                <a href="https://trungphan.squarespace.com/lab" class="cwru-back" target="_blank" rel="noopener noreferrer">Visit the Phan Lab ↗</a>
+            </section>
+
+            <div class="section-divider" aria-hidden="true">
+                <span></span>
+                <svg viewBox="0 0 24 24"><path d="M12 0Q12 12 24 12Q12 12 12 24Q12 12 0 12Q12 12 12 0Z"/></svg>
+                <span></span>
+            </div>
+
+            <section class="cwru-section" id="focus">
+                <p class="cwru-eyebrow">THE LAB'S RESEARCH AREAS</p>
+                <h2>Potential directions.</h2>
+                <div class="phan-focus">
+                    <article class="cwru-skill">
+                        <h3>Robotic locomotion</h3>
+                        <p>Exploring how robot shape and structure influence movement across different environments.</p>
+                    </article>
+                    <article class="cwru-skill">
+                        <h3>Swarm robotics</h3>
+                        <p>Examining how local interactions between robots can produce larger patterns of movement and coordination.</p>
+                    </article>
+                    <article class="cwru-skill">
+                        <h3>Active matter</h3>
+                        <p>Studying systems of self-driven components and the collective behavior that emerges from their interactions.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="cwru-section" id="updates">
+                <h2>Research in development.</h2>
+                <div class="phan-updates">
+                    <p>I have not started experiments yet. This page will be updated as my project direction, experimental methods and research activities become established.</p>
+                </div>
+            </section>
+
+            <div class="cwru-ending">
+                <a href="research.html" class="cwru-back">← Back to all research</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

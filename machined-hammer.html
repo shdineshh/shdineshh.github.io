@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- INSTANT THEME INITIALIZATION -->
+    <script>
+        (function () {
+            let theme = "light";
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+            } catch (error) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        html { background-color: #DDE5DA; color-scheme: light; }
+        html[data-theme="dark"] { background-color: #244562; color-scheme: dark; }
+    </style>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Precision Machined Hammer | Shifali Dinesh</title>
+    <meta name="description"
+      content="An independently manufactured dual-faced hammer demonstrating precision machining, material processing, dimensional inspection, and mechanical assembly.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="additional-projects.css">
+
+    <script src="script.js" defer></script>
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <style>
+        /* Hammer page only */
+        .hammer-page .hammer-photo {
+            display: block;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 5px;
+            cursor: zoom-in;
+        }
+        .hammer-page .hammer-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center 55%;
+            transition: transform .25s ease;
+        }
+        .hammer-page .hammer-photo:hover img { transform: scale(1.025); }
+        .hammer-page .mp-hero-layout > *,
+        .hammer-page .mp-editorial > * { min-width: 0; }
+        .hammer-page .hammer-assembly {
+            margin-top: 24px;
+            min-width: 0;
+        }
+        .hammer-page .hammer-diagram {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1000 / 670;
+        }
+        .hammer-page .hammer-diagram img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .hammer-page .hammer-pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            display: grid;
+            place-items: center;
+            width: clamp(26px, 3vw, 38px);
+            aspect-ratio: 1;
+            padding: 0;
+            border: 1px solid #703a4b;
+            border-radius: 50%;
+            background: #edf0e8;
+            color: #703a4b;
+            font: 15px "Share Tech Mono", monospace;
+            cursor: pointer;
+        }
+        .hammer-page .hammer-pin[aria-pressed="true"],
+        .hammer-page .hammer-pin:hover {
+            background: #703a4b;
+            color: #fff;
+        }
+        .hammer-page .hammer-pin:focus-visible,
+        .hammer-page .mp-details summary:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 4px;
+        }
+        .hammer-page .hammer-info {
+            margin-top: 20px;
+        }
+        .hammer-page .hammer-info [hidden] { display: none; }
+        .hammer-page .mp-details-body ul {
+            list-style: disc;
+            padding-inline-start: 1.6rem;
+            margin: 12px 0;
+            line-height: 1.8;
+        }
+        .hammer-page .hammer-note {
+            font-size: .85rem;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+        @media (max-width: 780px) {
+            .hammer-page .hammer-photo img {
+                max-height: 620px;
+                object-fit: contain;
+                background: #594131;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hammer-page .hammer-photo img { transition: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="page-loader.css">
+    <script src="page-loader.js"></script>
+
+</head>
+
+<body class="mini-project-page hammer-page">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="wordmark">
+            Shifali Dinesh
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="about.html" class="nav-link">About Me</a>
+
+            <a href="projects.html" class="nav-link active" aria-current="location">Projects</a>
+
+            <a href="research.html" class="nav-link">Research</a>
+
+            <a href="resume.html" class="nav-link">Resume</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+
+            <button class="theme-toggle"
+                    id="theme-toggle"
+                    type="button">
+
+                <svg class="moon-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1
+                             A7 7 0 0 0 20.9 13.35Z"/>
+
+                </svg>
+
+                <svg class="sun-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true" hidden>
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2V5 M12 19V22
+                             M2 12H5 M19 12H22
+                             M5 5L7 7 M17 17L19 19
+                             M5 19L7 17 M17 7L19 5"/>
+
+                </svg>
+
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="mp-wrapper">
+
+
+            <!-- HERO -->
+
+            <header class="mp-hero">
+
+                <a href="projects.html" class="mp-back">
+                    ← All projects
+                </a>
+
+                <div class="mp-hero-layout">
+
+                    <div>
+
+                        <p class="mp-eyebrow">
+                            HARVEY MUDD COLLEGE / E4 / FALL 2026
+                        </p>
+
+                        <h1>Precision Machined Hammer.</h1>
+
+                        <p class="mp-hero-description">
+
+                            Independently manufactured and assembled
+                            a dual-faced hammer using manual machining,
+                            heat treatment and woodworking processes,
+                            translating engineering drawings into
+                            functional hardware.
+
+                        </p>
+
+                    </div>
+
+                    <figure class="mp-image-frame">
+
+                        <span class="frame-corner top-left"></span>
+                        <span class="frame-corner top-right"></span>
+                        <span class="frame-corner bottom-left"></span>
+                        <span class="frame-corner bottom-right"></span>
+
+                        <a class="hammer-photo" href="assets/hammer/hammer-exploded.jpeg" target="_blank" rel="noopener">
+                            <img src="assets/hammer/hammer-exploded.jpeg" alt="My finished dual-faced machined hammer with wooden handle">
+                        </a>
+                        <figcaption>My completed hammer.</figcaption>
+
+                    </figure>
+
+                </div>
+
+                <div class="mp-metadata">
+
+                    <div class="mp-meta-item">
+
+                        <span>Course</span>
+
+                        <p>E4 — Design &amp; Manufacturing</p>
+
+                    </div>
+
+                    <div class="mp-meta-item">
+
+                        <span>Facility</span>
+
+                        <p>Laspa Machine Shop</p>
+
+                    </div>
+
+                    <div class="mp-meta-item">
+
+                        <span>Project type</span>
+
+                        <p>Individual Manufacturing Project</p>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PROJECT OVERVIEW -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+                    PROJECT OVERVIEW
+                </p>
+
+                <h2>From raw materials to hardware.</h2>
+
+                <div class="mp-editorial">
+
+                    <div class="mp-copy">
+
+                        <p>
+
+                            As part of Harvey Mudd's E4 Design
+                            and Manufacturing course, I
+                            independently fabricated and
+                            assembled a dual-faced hammer
+                            from metal, nylon and wooden stock.
+
+                        </p>
+
+                        <p>
+
+                            The project provided hands-on
+                            experience interpreting engineering
+                            drawings, following manufacturing
+                            process plans, operating machine shop
+                            equipment and inspecting components
+                            for dimensional accuracy.
+
+                        </p>
+
+                        <p>
+
+                            Each component required different
+                            manufacturing operations based on
+                            its material properties, geometry
+                            and intended function.
+
+                        </p>
+
+                    </div>
+
+                    <aside class="mp-callout">
+
+                        <p class="mp-eyebrow">
+                            MANUFACTURING OBJECTIVE
+                        </p>
+
+                        <h3>
+
+                            Translate engineering specifications
+                            into a functional mechanical assembly
+                            through precise fabrication,
+                            dimensional inspection and
+                            material processing.
+
+                        </h3>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+
+            <!-- STAR DIVIDER -->
+
+            <div class="section-divider" aria-hidden="true">
+
+                <span></span>
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M12 0
+                             Q12 12 24 12
+                             Q12 12 12 24
+                             Q12 12 0 12
+                             Q12 12 12 0Z"/>
+
+                </svg>
+
+                <span></span>
+
+            </div>
+
+
+            <!-- COMPONENT ARCHITECTURE -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+                    COMPONENT ARCHITECTURE
+                </p>
+
+                <h2>Inside the assembly.</h2>
+
+                <p class="mp-description">Select a component on the illustration to explore its material, manufacturing process and function.</p>
+                <figure class="mp-image-frame hammer-assembly">
+                    <div class="hammer-diagram">
+                        <img src="assets/hammer/hammer-exploded.svg" alt="Exploded schematic showing the nylon soft face, steel head, steel hard face and wooden handle" loading="lazy">
+                        <button class="hammer-pin" type="button" style="left:18.5%;top:32.5%" data-part="soft" aria-label="01 Nylon soft face" aria-controls="hammer-parts" aria-pressed="false">01</button>
+                        <button class="hammer-pin" type="button" style="left:50%;top:32.5%" data-part="head" aria-label="02 Steel head" aria-controls="hammer-parts" aria-pressed="true">02</button>
+                        <button class="hammer-pin" type="button" style="left:81%;top:32.5%" data-part="hard" aria-label="03 Steel hard face" aria-controls="hammer-parts" aria-pressed="false">03</button>
+                        <button class="hammer-pin" type="button" style="left:50%;top:72%" data-part="handle" aria-label="04 Wooden handle" aria-controls="hammer-parts" aria-pressed="false">04</button>
+                    </div>
+                    <figcaption>Exploded component schematic based on the finished hammer; not to scale.</figcaption>
+                </figure>
+                <div class="hammer-info mp-card" id="hammer-parts" aria-live="polite">
+                    <article data-component="soft" hidden><p class="mp-eyebrow">01 / NYLON</p><h3>Soft face.</h3><p>A threaded, replaceable striking surface intended for applications where minimizing damage to the workpiece matters.</p></article>
+                    <article data-component="head"><p class="mp-eyebrow">02 / AISI 1015 STEEL</p><h3>Hammer head.</h3><p>The central body joins the two striking faces and the handle. It required lathe operations, milling, drilling, threading and reaming to create the interfaces.</p></article>
+                    <article data-component="hard" hidden><p class="mp-eyebrow">03 / AISI 4340 STEEL</p><h3>Hard face.</h3><p>The steel striking face was shaped, heat-treated and tempered, then press-fitted into the head.</p></article>
+                    <article data-component="handle" hidden><p class="mp-eyebrow">04 / WOOD</p><h3>Handle.</h3><p>Shaped and sanded for grip and fitted into the central slot of the hammer head.</p></article>
+                </div>
+                <noscript><p class="hammer-note">The illustration labels all four components even without JavaScript.</p></noscript>
+
+            </section>
+
+
+            <!-- MATERIALS -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+                    MATERIALS
+                </p>
+
+                <h2>Different components, different functions.</h2>
+
+                <div class="mp-table-wrapper">
+
+                    <table class="mp-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">Component</th>
+                                <th scope="col">Material</th>
+                                <th scope="col">Function</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>Hammer head</td>
+
+                                <td>AISI 1015 steel</td>
+
+                                <td>
+                                    Structural body and
+                                    component interfaces
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Hard face</td>
+
+                                <td>AISI 4340 steel</td>
+
+                                <td>
+                                    Heat-treated striking surface
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Soft face</td>
+
+                                <td>Nylon</td>
+
+                                <td>
+                                    Softer contact surface
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Handle</td>
+
+                                <td>Wood</td>
+
+                                <td>
+                                    Grip and force transfer
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- MANUFACTURING PROCESS -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+                    MANUFACTURING PROCESS
+                </p>
+
+                <h2>Precision through fabrication.</h2>
+
+                <p class="mp-description">
+
+                    I completed the manufacturing operations
+                    for each component independently, using
+                    the supplied engineering drawings and
+                    process router to guide the fabrication.
+
+                </p>
+
+                <div class="mp-details-list">
+
+
+                    <!-- HAMMER HEAD -->
+
+                    <details class="mp-details">
+
+                        <summary>
+                            01 — Machining the hammer head
+                        </summary>
+
+                        <div class="mp-details-body">
+
+                            <p>
+
+                                I manufactured the steel head
+                                using a combination of manual
+                                lathe and milling operations.
+
+                            </p>
+
+                            <ul>
+
+                                <li>Facing and diameter reduction</li>
+
+                                <li>Drilling and countersinking</li>
+
+                                <li>Internal threading and reaming</li>
+
+                                <li>Milling flat surfaces</li>
+
+                                <li>Milling the handle slot</li>
+
+                                <li>Deburring and dimensional inspection</li>
+
+                            </ul>
+
+                            <p>
+
+                                These operations required careful
+                                workpiece positioning, measurement
+                                between operations and an understanding
+                                of how individual features fit
+                                together during assembly.
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- HARD FACE -->
+
+                    <details class="mp-details">
+
+                        <summary>
+                            02 — Machining the hard face
+                        </summary>
+
+                        <div class="mp-details-body">
+
+                            <p>
+
+                                The hard face was fabricated from
+                                alloy steel using manual lathe
+                                operations and surface finishing.
+
+                            </p>
+
+                            <ul>
+
+                                <li>Facing and turning</li>
+
+                                <li>Diameter reduction</li>
+
+                                <li>Chamfering</li>
+
+                                <li>Forming the rounded striking surface</li>
+
+                                <li>Polishing</li>
+
+                                <li>Heat treatment and tempering</li>
+
+                                <li>Sandblasting and press-fit assembly</li>
+
+                            </ul>
+
+                            <p>
+
+                                Dimensional accuracy was especially
+                                important at the interface between
+                                the hard face and hammer head because
+                                the components were assembled
+                                using a press fit.
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- SOFT FACE -->
+
+                    <details class="mp-details">
+
+                        <summary>
+                            03 — Machining the soft face
+                        </summary>
+
+                        <div class="mp-details-body">
+
+                            <p>
+
+                                The nylon soft face required
+                                manufacturing operations that
+                                produced its cylindrical geometry
+                                and threaded attachment interface.
+
+                            </p>
+
+                            <ul>
+
+                                <li>Facing and turning</li>
+
+                                <li>Drilling and tapping</li>
+
+                                <li>Parting from stock</li>
+
+                                <li>Chamfering and finishing</li>
+
+                            </ul>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- HANDLE -->
+
+                    <details class="mp-details">
+
+                        <summary>
+                            04 — Fabricating the wooden handle
+                        </summary>
+
+                        <div class="mp-details-body">
+
+                            <p>
+
+                                I fabricated the wooden handle
+                                using woodworking equipment
+                                and hand-finishing techniques.
+
+                            </p>
+
+                            <ul>
+
+                                <li>Laser marking the handle contour</li>
+
+                                <li>Bandsaw cutting</li>
+
+                                <li>Routing rounded edges</li>
+
+                                <li>Shaping and sanding</li>
+
+                                <li>Preparing the handle for assembly</li>
+
+                            </ul>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- ASSEMBLY -->
+
+                    <details class="mp-details">
+
+                        <summary>
+                            05 — Final assembly
+                        </summary>
+
+                        <div class="mp-details-body">
+
+                            <p>
+
+                                After manufacturing the individual
+                                components, I completed the
+                                attachment of the striking faces
+                                and wooden handle to produce
+                                the finished hammer.
+
+                            </p>
+
+                            <p>
+
+                                Final assembly demonstrated the
+                                importance of dimensional compatibility
+                                and the relationship between
+                                independently manufactured components.
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </section>
+
+
+            <!-- HEAT TREATMENT -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+                    MATERIALS PROCESSING
+                </p>
+
+                <h2>Engineering material properties.</h2>
+
+                <p class="mp-description">
+
+                    The hard striking face underwent heat
+                    treatment and tempering to develop a
+                    suitable combination of hardness,
+                    strength and toughness.
+
+                </p>
+
+                <div class="mp-card-grid">
+
+                    <article class="mp-card">
+
+                        <h3>Austenitization</h3>
+
+                        <p>
+
+                            Heating changes the steel's
+                            microstructure to austenite,
+                            preparing it for hardening.
+
+                        </p>
+
+                    </article>
+
+                    <article class="mp-card">
+
+                        <h3>Quenching</h3>
+
+                        <p>
+
+                            Rapid cooling promotes the formation
+                            of hard martensite, increasing
+                            hardness while introducing brittleness
+                            and internal stresses.
+
+                        </p>
+
+                    </article>
+
+                    <article class="mp-card">
+
+                        <h3>Tempering</h3>
+
+                        <p>
+
+                            Controlled reheating reduces
+                            brittleness and internal stresses,
+                            improving toughness while retaining
+                            useful hardness.
+
+                        </p>
+
+                    </article>
+
+                    <article class="mp-card">
+
+                        <h3>Surface finishing</h3>
+
+                        <p>
+
+                            Sandblasting removes surface
+                            residue and produces a uniform
+                            finish before final assembly.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- DIMENSIONAL ACCURACY -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+                    DIMENSIONAL ACCURACY
+                </p>
+
+                <h2>Manufacturing to specifications.</h2>
+
+                <div>
+
+                    <div class="mp-copy">
+
+                        <p>
+
+                            Throughout the fabrication process,
+                            I interpreted engineering drawings
+                            and used calipers and micrometers
+                            to verify component dimensions.
+
+                        </p>
+
+                        <p>
+
+                            Working with dimensional tolerances
+                            and component interfaces highlighted
+                            the importance of measurement,
+                            accuracy and manufacturing
+                            repeatability.
+
+                        </p>
+
+                    </div>
+
+
+
+                </div>
+
+                <div class="mp-card-grid"
+                     style="margin-top: 25px;">
+
+                    <article class="mp-card">
+
+                        <h3>Calipers</h3>
+
+                        <p>
+
+                            Used to inspect component dimensions
+                            during the manufacturing process.
+
+                        </p>
+
+                    </article>
+
+                    <article class="mp-card">
+
+                        <h3>Micrometers</h3>
+
+                        <p>
+
+                            Used for more precise dimensional
+                            measurements, particularly when
+                            verifying machined diameters.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ENGINEERING CHALLENGE -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+                    ENGINEERING CHALLENGE
+                </p>
+
+                <h2>Learning through fabrication.</h2>
+
+                <p>
+
+                    During the manufacturing of the hammer
+                    head, I machined its diameter below
+                    the required specification and had
+                    to restart the component.
+
+                </p>
+
+                <p>
+
+                    This experience reinforced the importance
+                    of dimensional verification throughout
+                    machining, particularly when removing
+                    material in operations where errors
+                    cannot easily be reversed.
+
+                </p>
+
+
+                <!-- CONCEPTUAL DIMENSIONAL DIAGRAM -->
+
+                <figure class="mp-image-frame">
+
+                    <svg viewBox="0 0 500 230"
+                         style="max-width: 720px;
+                                margin: 0 auto;"
+                         role="img"
+                         aria-label="Conceptual comparison of an undersized and target diameter">
+
+                        <!-- CONSTRUCTION CIRCLES -->
+
+                        <g class="mp-guide">
+
+                            <circle cx="125" cy="100" r="65"/>
+
+                            <circle cx="375" cy="100" r="65"/>
+
+                            <path d="M40 100H210
+                                     M125 15V185
+                                     M290 100H460
+                                     M375 15V185"/>
+
+                        </g>
+
+
+                        <!-- UNDERSIZED COMPONENT -->
+
+                        <circle cx="125"
+                                cy="100"
+                                r="47"
+                                class="mp-drawing-fill"/>
+
+
+                        <!-- TARGET COMPONENT -->
+
+                        <circle cx="375"
+                                cy="100"
+                                r="65"
+                                class="mp-drawing-fill"/>
+
+
+                        <!-- DIAMETER LINES -->
+
+                        <g class="mp-drawing">
+
+                            <path d="M78 100H172"/>
+
+                            <path d="M310 100H440"/>
+
+                            <path d="M84 95L78 100L84 105
+                                     M166 95L172 100L166 105"/>
+
+                            <path d="M316 95L310 100L316 105
+                                     M434 95L440 100L434 105"/>
+
+                            <path d="M218 100H282
+                                     M274 94L282 100L274 106"/>
+
+                        </g>
+
+
+                        <!-- LABELS -->
+
+                        <g class="mp-drawing-text"
+                           style="font-size: 12px;">
+
+                            <text x="125" y="95">
+                                Ø
+                            </text>
+
+                            <text x="375" y="95">
+                                Ø
+                            </text>
+
+                            <text x="125" y="205">
+                                Undersized diameter
+                            </text>
+
+                            <text x="375" y="205">
+                                Target diameter
+                            </text>
+
+                            <text x="250" y="85">
+                                Restart
+                            </text>
+
+                        </g>
+
+                    </svg>
+
+                    <figcaption>
+
+                        Conceptual illustration of dimensional
+                        error. Not based on recorded measurements.
+
+                    </figcaption>
+
+                </figure>
+
+
+                <div class="mp-card-grid"
+                     style="margin-top: 25px;">
+
+                    <article class="mp-card">
+
+                        <h3>The challenge</h3>
+
+                        <p>
+
+                            Material was removed beyond the
+                            required diameter, making the
+                            original head unsuitable
+                            for the specified geometry.
+
+                        </p>
+
+                    </article>
+
+                    <article class="mp-card">
+
+                        <h3>The takeaway</h3>
+
+                        <p>
+
+                            Intermediate dimensional checks
+                            and careful planning of material
+                            removal are essential for
+                            accurate manufacturing.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- FINAL ASSEMBLY -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+                    FINAL ASSEMBLY
+                </p>
+
+                <h2>Finished hardware.</h2>
+
+                <p class="mp-description">
+
+                    I successfully completed the fabrication
+                    and assembly of the entire hammer,
+                    integrating the machined metal components,
+                    nylon striking face and wooden handle
+                    into a finished mechanical assembly.
+
+                </p>
+
+            </section>
+
+
+            <!-- TECHNICAL TOOLKIT -->
+
+            <section class="mp-section">
+
+                <p class="mp-eyebrow">
+                    TECHNICAL EXPERIENCE
+                </p>
+
+                <h2>Manufacturing toolkit.</h2>
+
+                <div class="mp-skills">
+
+                    <span>Manual Lathe</span>
+                    <span>Manual Mill</span>
+                    <span>Turning</span>
+                    <span>Facing</span>
+                    <span>Drilling</span>
+                    <span>Threading</span>
+                    <span>Reaming</span>
+                    <span>Heat Treatment</span>
+                    <span>Woodworking</span>
+                    <span>Calipers</span>
+                    <span>Micrometers</span>
+                    <span>Engineering Drawings</span>
+                    <span>GD&amp;T</span>
+                    <span>Mechanical Assembly</span>
+
+                </div>
+
+            </section>
+
+
+            <!-- REFLECTION -->
+
+            <section class="mp-reflection">
+
+                <p class="mp-eyebrow">
+                    REFLECTION
+                </p>
+
+                <h2>Learning by building.</h2>
+
+                <p>
+
+                    Manufacturing the hammer independently
+                    gave me a greater appreciation for the
+                    relationship between engineering design
+                    and fabrication. Working through mistakes,
+                    inspecting components and completing the
+                    final assembly strengthened my understanding
+                    of how precision and attention to detail
+                    influence the functionality of physical hardware.
+
+                </p>
+
+            </section>
+
+
+            <!-- RETURN TO PROJECTS -->
+
+            <div class="mp-ending">
+
+                <a href="projects.html" class="mp-back">
+                    ← Back to all projects
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        const hammerPins = document.querySelectorAll(".hammer-page .hammer-pin");
+        const hammerParts = document.querySelectorAll(".hammer-page [data-component]");
+        hammerPins.forEach(pin => {
+            pin.addEventListener("click", () => {
+                const selected = pin.dataset.part;
+                hammerPins.forEach(item => item.setAttribute("aria-pressed", String(item === pin)));
+                hammerParts.forEach(part => {
+                    part.hidden = part.dataset.component !== selected;
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

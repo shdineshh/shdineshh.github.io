@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <script>
+        (function () {
+
+            let theme = "light";
+
+            try {
+
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+
+            } catch (error) {}
+
+            document.documentElement.setAttribute("data-theme", theme);
+
+        })();
+    </script>
+
+    <style>
+
+        html {
+            background-color: #DDE5DA;
+            color-scheme: light;
+        }
+
+        html[data-theme="dark"] {
+            background-color: #244562;
+            color-scheme: dark;
+        }
+
+    </style>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume | Shifali Dinesh</title>
+    <meta name="description"
+      content="View and download Shifali Dinesh's engineering resume, including her education, technical skills, research experience, and engineering projects.">
+    <link rel="icon"
+          type="image/svg+xml"
+          href="favicon.svg">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="resume.css">
+    <link rel="stylesheet" href="page-loader.css">
+
+    <script src="page-loader.js"></script>
+    <script src="script.js" defer></script>
+
+</head>
+
+
+<body class="resume-page">
+
+
+    <!-- SIDEBAR NAVIGATION -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="wordmark">
+            Shifali Dinesh
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="about.html" class="nav-link">About Me</a>
+
+            <a href="projects.html" class="nav-link">Projects</a>
+
+            <a href="research.html" class="nav-link">Research</a>
+
+            <a href="resume.html" class="nav-link active" aria-current="page">Resume</a>
+
+        </nav>
+
+
+        <!-- SIDEBAR QUICK LINKS -->
+
+        <div class="sidebar-footer">
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+
+
+            <!-- THEME TOGGLE -->
+
+            <button class="theme-toggle"
+                    id="theme-toggle"
+                    type="button">
+
+                <svg class="moon-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1
+                             A7 7 0 0 0 20.9 13.35Z"/>
+
+                </svg>
+
+                <svg class="sun-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true"
+                     hidden>
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2V5 M12 19V22
+                             M2 12H5 M19 12H22
+                             M5 5L7 7 M17 17L19 19
+                             M5 19L7 17 M17 7L19 5"/>
+
+                </svg>
+
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <section class="resume-content">
+
+
+            <!-- PAGE HEADER -->
+
+            <header class="page-header">
+
+                <h1 class="page-title">
+                    Resume.
+                </h1>
+
+                <p class="page-intro">
+                    Engineering / Harvey Mudd College / Class of 2029
+                </p>
+
+            </header>
+
+
+            <!-- RESUME DOCUMENT -->
+
+            <div class="resume-document">
+
+
+                <!-- DOCUMENT TOOLBAR -->
+
+                <div class="resume-toolbar">
+
+                    <div class="resume-document-info">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <path d="M6 2H14L20 8V22H6Z"/>
+
+                            <path d="M14 2V8H20"/>
+
+                            <path d="M9 12H17 M9 16H17"/>
+
+                        </svg>
+
+                        <div>
+
+                            <h2>Shifali Dinesh</h2>
+
+                            <p>Resume · PDF</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DOCUMENT BUTTONS -->
+
+                    <div class="resume-actions">
+
+
+                        <a href="assets/documents/Resume.pdf"
+                           class="resume-button resume-open"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Open PDF
+
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+
+                        <a href="assets/documents/Resume.pdf"
+                           class="resume-button resume-download"
+                           download="Shifali_Dinesh_Resume.pdf">
+
+                            Download PDF
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <path d="M12 3V16
+                                         M7 11L12 16L17 11
+                                         M4 17V21H20V17"/>
+
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PDF PREVIEW -->
+
+                <div class="resume-preview">
+
+                    <object
+                        data="assets/documents/Resume.pdf#toolbar=0&navpanes=0"
+                        type="application/pdf"
+                        aria-label="Shifali Dinesh's engineering resume">
+
+                        <div class="resume-fallback">
+
+                            <p>
+                                Your browser does not support
+                                an embedded PDF preview.
+                            </p>
+
+                            <a href="assets/documents/Resume.pdf"
+                               class="resume-button resume-download"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                View resume ↗
+
+                            </a>
+
+                        </div>
+
+                    </object>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="820" viewBox="0 0 720 820" role="img" aria-labelledby="title desc">
+<title id="title">Celestial engineering illustration</title><desc id="desc">A burgundy four-point star with fine orbital rings, construction lines, and a single slowly moving point.</desc>
+<defs>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#a1b2a4" stroke-width=".7" fill="none" opacity=".35"/></pattern>
+ <pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="url(#grid)"/><path d="M120 0H0V120" stroke="#98aa9a" stroke-width=".9" fill="none" opacity=".45"/></pattern>
+ <radialGradient id="paper"><stop stop-color="#f3f4ec"/><stop offset="1" stop-color="#e0e8dd"/></radialGradient>
+ <path id="star" d="M0 -64Q0 0 64 0Q0 0 0 64Q0 0 -64 0Q0 0 0 -64Z"/>
+</defs>
+<style>
+ .static-point{display:none}
+ @media(prefers-reduced-motion:reduce){.orbit-point{display:none}.static-point{display:inline}}
+</style>
+<rect x="25" y="25" width="670" height="770" rx="6" fill="url(#paper)" stroke="#98ab9b" stroke-width="1"/>
+<rect x="36" y="36" width="648" height="748" fill="url(#major)"/>
+<g fill="none" stroke="#829989" stroke-width="1.2">
+ <path d="M45 82V45H82M638 45H675V82M45 738V775H82M638 775H675V738" stroke="#805361" stroke-width="1.7"/>
+ <path d="M360 77V743M54 410H666" stroke-dasharray="3 7" opacity=".65"/>
+ <circle cx="360" cy="410" r="240" stroke-dasharray="3 8" opacity=".55"/>
+ <circle cx="360" cy="410" r="173" opacity=".4"/>
+ <circle cx="360" cy="410" r="118" stroke-dasharray="2 6" opacity=".6"/>
+ <path d="M174 410h14M532 410h14M360 224v14M360 582v14" stroke="#738d7a" stroke-width="1.6"/>
+ <ellipse cx="360" cy="410" rx="271" ry="98" transform="rotate(36 360 410)" opacity=".6"/>
+ <ellipse cx="360" cy="410" rx="279" ry="103" transform="rotate(-36 360 410)" stroke="#708b79" stroke-width="1.8"/>
+ <ellipse cx="360" cy="410" rx="224" ry="85" transform="rotate(-36 360 410)" opacity=".33" stroke-dasharray="5 7"/>
+</g>
+<g fill="#829989">
+ <circle cx="360" cy="170" r="4"/><circle cx="360" cy="650" r="4"/>
+ <circle cx="120" cy="410" r="3"/><circle cx="600" cy="410" r="3"/>
+</g>
+<g transform="translate(360 410)">
+ <use href="#star" transform="scale(1.85)" fill="#744653" stroke="#744653" stroke-width=".6"/>
+ <use href="#star" transform="scale(2.1)" fill="none" stroke="#996b77" stroke-width=".6" opacity=".55"/>
+</g>
+<g transform="rotate(-36 360 410)" fill="#805361">
+ <circle class="orbit-point" r="7" stroke="#f1f3eb" stroke-width="2">
+   <animateMotion dur="20s" repeatCount="indefinite" path="M639 410 A279 103 0 1 1 81 410 A279 103 0 1 1 639 410"/>
+ </circle>
+ <circle class="static-point" cx="639" cy="410" r="7" stroke="#f1f3eb" stroke-width="2"/>
+</g>
+<g fill="#805361">
+ <use href="#star" transform="translate(157 212) scale(.32)"/>
+ <use href="#star" transform="translate(557 606) scale(.22)"/>
+ <use href="#star" transform="translate(584 265) scale(.12)" opacity=".65"/>
+ <use href="#star" transform="translate(124 568) scale(.13)" opacity=".6"/>
+</g>
+<g fill="#819889" opacity=".8">
+ <circle cx="205" cy="126" r="2.5"/><circle cx="250" cy="146" r="2"/><circle cx="278" cy="110" r="2.5"/>
+ <circle cx="479" cy="708" r="2"/><circle cx="521" cy="680" r="2.5"/><circle cx="580" cy="702" r="2.5"/>
+</g>
+<g stroke="#819889" stroke-width="1" fill="none" opacity=".5" stroke-dasharray="3 5">
+ <path d="M205 126L250 146L278 110M479 708L521 680L580 702"/>
+</g>
+</svg>

@@ -1,0 +1,1103 @@
+/* ========================================
+   PLANETARY EXPLORATION ROVER
+   ENGINEERING DEVELOPMENT JOURNAL
+   ======================================== */
+
+
+/* COLOR PALETTE */
+
+.rover-page {
+    --rover-panel: #edf0e9;
+    --rover-accent: #633640;
+    --rover-secondary: #52685e;
+    --rover-text: #34413b;
+    --rover-muted: #607069;
+    --rover-border: #aebbb0;
+    --rover-highlight: #d5ded5;
+    --rover-contrast: #2d3d46;
+    --rover-contrast-text: #edf0e9;
+    --rover-mono: "Share Tech Mono", monospace;
+
+    color: var(--rover-text);
+}
+
+[data-theme="dark"] .rover-page {
+    --rover-panel: #25343e;
+    --rover-accent: #d9b3a1;
+    --rover-secondary: #a5c3b7;
+    --rover-text: #e1e7e4;
+    --rover-muted: #aabbb5;
+    --rover-border: #52676c;
+    --rover-highlight: #344953;
+    --rover-contrast: #354955;
+    --rover-contrast-text: #edf0e9;
+}
+
+
+/* PAGE WRAPPER */
+
+.rover-wrapper {
+    width: 100%;
+    max-width: 1250px;
+    min-width: 0;
+    margin: 0 auto;
+    position: relative;
+}
+
+.rover-wrapper,
+.rover-wrapper * {
+    box-sizing: border-box;
+}
+
+.rover-wrapper p {
+    line-height: 1.8;
+}
+
+.rover-wrapper a {
+    color: var(--rover-accent);
+    text-decoration: none;
+}
+
+.rover-wrapper a:focus-visible,
+.rover-wrapper summary:focus-visible {
+    outline: 2px solid var(--rover-accent);
+    outline-offset: 4px;
+}
+
+.rover-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* SHARED TYPOGRAPHY */
+
+.rover-eyebrow {
+    font-family: var(--rover-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.13em;
+    color: var(--rover-secondary);
+}
+
+.rover-wrapper h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    color: var(--rover-accent);
+    margin: 12px 0 24px;
+}
+
+.rover-wrapper h3 {
+    color: var(--rover-accent);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.rover-section-description {
+    max-width: 750px;
+    margin-bottom: 32px;
+    color: var(--rover-muted);
+}
+
+
+/* PROJECT HERO */
+
+.rover-hero {
+    padding-top: 25px;
+}
+
+.rover-back {
+    display: inline-block;
+    font-family: var(--rover-mono);
+    font-size: 0.9rem;
+    transition: transform 0.25s ease;
+}
+
+.rover-back:hover {
+    transform: translateX(-4px);
+}
+
+.rover-hero-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 55px;
+}
+
+.rover-hero-meta p {
+    margin: 0;
+}
+
+.rover-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 7px 12px;
+
+    border: 1px solid var(--rover-border);
+    border-radius: 4px;
+
+    font-family: var(--rover-mono);
+    font-size: 0.75rem;
+    color: var(--rover-secondary);
+}
+
+.rover-status-dot {
+    height: 7px;
+    width: 7px;
+    background: var(--rover-secondary);
+    border-radius: 50%;
+    animation: rover-status-pulse 2.8s infinite;
+}
+
+@keyframes rover-status-pulse {
+
+    0%, 100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px var(--rover-border);
+    }
+
+}
+
+.rover-hero h1 {
+    font-size: clamp(2.5rem, 5.3vw, 4.8rem);
+    font-weight: 500;
+    color: var(--rover-accent);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    margin: 25px 0;
+}
+
+.rover-intro {
+    max-width: 720px;
+    color: var(--rover-muted);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+
+/* ROVER BLUEPRINT */
+
+.rover-blueprint {
+    position: relative;
+
+    margin: 45px 0 35px;
+    padding: 25px;
+
+    background: var(--rover-panel);
+    border: 1px solid var(--rover-border);
+    border-radius: 5px;
+}
+
+.rover-blueprint svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.rover-blueprint figcaption {
+    text-align: center;
+    font-family: var(--rover-mono);
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--rover-muted);
+    margin-top: 18px;
+}
+
+.blueprint-grid-line {
+    fill: none;
+    stroke: var(--rover-border);
+    stroke-width: 0.6;
+    opacity: 0.55;
+}
+
+.blueprint-guides {
+    fill: none;
+    stroke: var(--rover-secondary);
+    stroke-width: 0.8;
+    stroke-dasharray: 6 6;
+    opacity: 0.65;
+}
+
+.blueprint-main {
+    fill: var(--rover-panel);
+    stroke: var(--rover-accent);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+
+.blueprint-wheels {
+    fill: var(--rover-panel);
+    stroke: var(--rover-accent);
+    stroke-width: 1.8;
+}
+
+.blueprint-far-wheels {
+    fill: var(--rover-panel);
+    stroke: var(--rover-secondary);
+    stroke-width: 1.4;
+    stroke-dasharray: 5 4;
+    opacity: 0.7;
+}
+
+.blueprint-callout-lines {
+    stroke: var(--rover-secondary);
+    stroke-width: 1;
+    fill: none;
+}
+
+.blueprint-labels {
+    fill: var(--rover-secondary);
+    font-family: var(--rover-mono);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.blueprint-star {
+    fill: var(--rover-accent);
+}
+
+
+/* PROJECT METADATA */
+
+.rover-metadata {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    border-top: 1px solid var(--rover-border);
+    border-bottom: 1px solid var(--rover-border);
+}
+
+.rover-meta-item {
+    padding: 25px 20px;
+    border-right: 1px solid var(--rover-border);
+}
+
+.rover-meta-item:last-child {
+    border-right: none;
+}
+
+.rover-meta-item span {
+    font-family: var(--rover-mono);
+    font-size: 0.72rem;
+    color: var(--rover-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.rover-meta-item p {
+    margin: 8px 0 0;
+    font-size: 0.95rem;
+}
+
+
+/* STICKY CONTENT NAVIGATION */
+
+.rover-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    padding: 17px 10px;
+
+    background: var(--rover-panel);
+    border-bottom: 1px solid var(--rover-border);
+
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+}
+
+.rover-navigation a {
+    font-family: var(--rover-mono);
+    font-size: 0.82rem;
+    color: var(--rover-secondary);
+    transition: color 0.2s ease;
+}
+
+.rover-navigation a:hover {
+    color: var(--rover-accent);
+}
+
+
+/* CONTENT SECTIONS */
+
+.rover-section {
+    padding: 65px 0;
+    scroll-margin-top: 85px;
+}
+
+.rover-overview-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    align-items: start;
+    gap: 40px;
+}
+
+.rover-copy p {
+    margin: 0 0 20px;
+}
+
+.rover-objective {
+    background: var(--rover-panel);
+    border: 1px solid var(--rover-border);
+    border-left: 3px solid var(--rover-accent);
+    border-radius: 4px;
+    padding: 28px;
+}
+
+.rover-objective h3 {
+    margin: 15px 0 0;
+    font-size: 1.2rem;
+}
+
+
+/* SYSTEM ARCHITECTURE MAP */
+
+.rover-system-map {
+    position: relative;
+    padding: 30px;
+    margin: 0;
+    min-width: 0;
+
+    background: var(--rover-panel);
+    border: 1px solid var(--rover-border);
+    border-radius: 5px;
+}
+
+
+/* Radio controls remain keyboard accessible */
+
+.rover-system-map > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.rover-map-nodes {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+
+    gap: 35px;
+    min-height: 270px;
+    max-width: 900px;
+    margin: 0 auto 35px;
+    align-items: center;
+}
+
+.rover-map-connections {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.rover-map-connections path {
+    fill: none;
+    stroke: var(--rover-secondary);
+    stroke-width: 1.2;
+    stroke-dasharray: 5 5;
+}
+
+.rover-map-core {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    grid-column: 2;
+    grid-row: 1 / 3;
+
+    width: 125px;
+    max-width: 100%;
+    aspect-ratio: 1;
+
+    margin: auto;
+    background: var(--rover-panel);
+
+    border: 1px solid var(--rover-accent);
+    outline: 1px dashed var(--rover-border);
+    outline-offset: 8px;
+    border-radius: 50%;
+
+    font-family: var(--rover-mono);
+    color: var(--rover-accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+}
+
+.rover-map-core svg {
+    width: 55px;
+    height: 55px;
+    fill: none;
+    stroke: var(--rover-accent);
+    stroke-width: 1.4;
+}
+
+.rover-system-node {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 85px;
+    padding: 15px;
+
+    background: var(--rover-panel);
+    border: 1px solid var(--rover-border);
+    border-radius: 4px;
+
+    font-family: var(--rover-mono);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--rover-secondary);
+
+    transition:
+        transform 0.25s ease,
+        color 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.rover-system-node:hover {
+    transform: translateY(-3px);
+    border-color: var(--rover-accent);
+    color: var(--rover-accent);
+}
+
+.node-mechanical {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.node-electronics {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.node-autonomy {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.node-payload {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+
+/* Active subsystem */
+
+#system-mechanical:checked
+~ .rover-map-nodes .node-mechanical,
+
+#system-electronics:checked
+~ .rover-map-nodes .node-electronics,
+
+#system-autonomy:checked
+~ .rover-map-nodes .node-autonomy,
+
+#system-payload:checked
+~ .rover-map-nodes .node-payload {
+    background: var(--rover-highlight);
+    border-color: var(--rover-accent);
+    color: var(--rover-accent);
+}
+
+
+/* Keyboard focus */
+
+#system-mechanical:focus-visible
+~ .rover-map-nodes .node-mechanical,
+
+#system-electronics:focus-visible
+~ .rover-map-nodes .node-electronics,
+
+#system-autonomy:focus-visible
+~ .rover-map-nodes .node-autonomy,
+
+#system-payload:focus-visible
+~ .rover-map-nodes .node-payload {
+    outline: 2px solid var(--rover-accent);
+    outline-offset: 4px;
+}
+
+
+/* Information panels */
+
+.rover-system-panels {
+    border-top: 1px solid var(--rover-border);
+    padding-top: 30px;
+}
+
+.rover-system-panel {
+    display: none;
+}
+
+#system-mechanical:checked
+~ .rover-system-panels .panel-mechanical,
+
+#system-electronics:checked
+~ .rover-system-panels .panel-electronics,
+
+#system-autonomy:checked
+~ .rover-system-panels .panel-autonomy,
+
+#system-payload:checked
+~ .rover-system-panels .panel-payload {
+    display: block;
+    animation: rover-panel-entrance 0.35s ease;
+}
+
+@keyframes rover-panel-entrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.rover-system-panel h3 {
+    font-size: 1.65rem;
+    margin: 10px 0;
+}
+
+.rover-system-panel p {
+    max-width: 750px;
+}
+
+.rover-system-panel ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    list-style: none;
+    padding: 0;
+    margin: 25px 0 0;
+}
+
+.rover-system-panel li {
+    padding: 13px 16px;
+    border: 1px solid var(--rover-border);
+    border-radius: 3px;
+
+    font-family: var(--rover-mono);
+    font-size: 0.83rem;
+    color: var(--rover-secondary);
+}
+
+
+/* VERTICAL DEVELOPMENT TIMELINE */
+
+.rover-timeline {
+    position: relative;
+    margin: 45px 0 0 13px;
+    padding-left: 35px;
+    border-left: 1px solid var(--rover-border);
+}
+
+.rover-timeline-item {
+    position: relative;
+    padding: 0 0 45px 0;
+}
+
+.rover-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.rover-timeline-marker {
+    position: absolute;
+    top: 6px;
+    left: -42px;
+
+    width: 13px;
+    height: 13px;
+
+    background: var(--rover-panel);
+    border: 1px solid var(--rover-secondary);
+    transform: rotate(45deg);
+}
+
+.rover-timeline-item.current
+.rover-timeline-marker {
+    background: var(--rover-accent);
+    border-color: var(--rover-accent);
+    outline: 1px solid var(--rover-accent);
+    outline-offset: 4px;
+}
+
+.rover-timeline-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.rover-phase {
+    font-family: var(--rover-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--rover-secondary);
+}
+
+.rover-phase-status {
+    font-family: var(--rover-mono);
+    font-size: 0.72rem;
+    color: var(--rover-muted);
+
+    padding: 4px 8px;
+    border: 1px solid var(--rover-border);
+    border-radius: 3px;
+}
+
+.rover-timeline-item.current
+.rover-phase-status {
+    color: var(--rover-accent);
+    border-color: var(--rover-accent);
+}
+
+.rover-timeline-item h3 {
+    margin: 12px 0 8px;
+    font-size: 1.45rem;
+}
+
+.rover-timeline-item p {
+    max-width: 750px;
+    margin: 0;
+    color: var(--rover-muted);
+}
+
+
+/* ENGINEERING DECISION LOGS */
+
+.rover-decision-list {
+    display: grid;
+    gap: 15px;
+}
+
+.rover-decision {
+    background: var(--rover-panel);
+    border: 1px solid var(--rover-border);
+    border-radius: 4px;
+    transition: border-color 0.25s ease;
+}
+
+.rover-decision:hover,
+.rover-decision[open] {
+    border-color: var(--rover-accent);
+}
+
+.rover-decision summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    list-style: none;
+    padding: 23px 25px;
+}
+
+.rover-decision summary::-webkit-details-marker {
+    display: none;
+}
+
+.rover-decision-title {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.rover-decision-title span {
+    font-family: var(--rover-mono);
+    font-size: 0.85rem;
+    color: var(--rover-secondary);
+}
+
+.rover-decision-title h3 {
+    margin: 0;
+    font-size: 1.12rem;
+}
+
+
+/* Plus and minus indicators */
+
+.rover-expand {
+    position: relative;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.rover-expand::before,
+.rover-expand::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: var(--rover-secondary);
+    transform: translate(-50%, -50%);
+}
+
+.rover-expand::before {
+    width: 15px;
+    height: 1px;
+}
+
+.rover-expand::after {
+    width: 1px;
+    height: 15px;
+    transition: opacity 0.2s ease;
+}
+
+.rover-decision[open] .rover-expand::after {
+    opacity: 0;
+}
+
+
+/* Expanded decision contents */
+
+.rover-decision-content {
+    padding: 0 28px 30px 60px;
+}
+
+.rover-decision-status {
+    font-family: var(--rover-mono);
+    color: var(--rover-secondary);
+    font-size: 0.73rem;
+    letter-spacing: 0.1em;
+}
+
+.rover-decision-content h4 {
+    color: var(--rover-accent);
+    font-size: 1rem;
+    margin: 25px 0 8px;
+    font-weight: 500;
+}
+
+.rover-decision-content p,
+.rover-decision-content ul {
+    color: var(--rover-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.rover-decision-content ul {
+    padding-left: 20px;
+}
+
+
+/* DEVELOPMENT JOURNAL */
+
+.rover-journal-list {
+    border-top: 1px solid var(--rover-border);
+}
+
+.rover-journal-entry {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 35px;
+
+    padding: 35px 0;
+    border-bottom: 1px solid var(--rover-border);
+}
+
+.rover-journal-date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    font-family: var(--rover-mono);
+    color: var(--rover-secondary);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+}
+
+.rover-journal-star {
+    font-size: 2rem;
+    color: var(--rover-accent);
+    line-height: 1;
+}
+
+.rover-journal-category {
+    font-family: var(--rover-mono);
+    font-size: 0.72rem;
+    color: var(--rover-secondary);
+    letter-spacing: 0.12em;
+}
+
+.rover-journal-content h3 {
+    margin: 12px 0;
+    font-size: 1.4rem;
+}
+
+.rover-journal-content p {
+    color: var(--rover-muted);
+    margin: 0;
+}
+
+
+/* CURRENT PROJECT STATUS */
+
+.rover-current-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+
+    padding: 45px;
+    margin-top: 20px;
+
+    background: var(--rover-contrast);
+    color: var(--rover-contrast-text);
+    border-radius: 5px;
+}
+
+.rover-current-status h2,
+.rover-current-status .rover-eyebrow {
+    color: var(--rover-contrast-text);
+}
+
+.rover-current-status p:last-child {
+    max-width: 700px;
+    margin-bottom: 0;
+}
+
+.rover-ending-star {
+    font-size: 4rem;
+    flex-shrink: 0;
+    opacity: 0.7;
+}
+
+
+/* BOTTOM RETURN LINK */
+
+.rover-ending {
+    padding: 45px 0 65px;
+    text-align: center;
+}
+
+
+/* THEME TRANSITIONS */
+
+.rover-blueprint,
+.rover-objective,
+.rover-navigation,
+.rover-system-map,
+.rover-system-node,
+.rover-decision,
+.rover-current-status {
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    .rover-metadata {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rover-meta-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .rover-meta-item:nth-child(-n+2) {
+        border-bottom: 1px solid var(--rover-border);
+    }
+
+    .rover-map-nodes {
+        gap: 20px;
+    }
+
+    .rover-map-core {
+        width: 100px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .rover-hero-meta {
+        margin-top: 35px;
+    }
+
+    .rover-blueprint {
+        padding: 12px;
+    }
+
+    .rover-hero h1 {
+        font-size: clamp(2.3rem, 7vw, 3.4rem);
+    }
+
+    .rover-meta-item {
+        padding: 18px 12px;
+    }
+
+    .rover-navigation {
+        gap: 20px;
+    }
+
+    .rover-section {
+        padding: 45px 0;
+    }
+
+    .rover-overview-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .rover-system-map {
+        padding: 20px 15px;
+    }
+
+    .rover-map-nodes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto auto auto;
+        gap: 15px;
+    }
+
+    .rover-map-connections {
+        display: none;
+    }
+
+    .rover-map-core {
+        grid-column: 1 / 3;
+        grid-row: 1;
+        margin: 10px auto 15px;
+    }
+
+    .node-mechanical {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .node-electronics {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .node-autonomy {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .node-payload {
+        grid-column: 2;
+        grid-row: 3;
+    }
+
+    .rover-system-node {
+        font-size: 0.8rem;
+        min-height: 75px;
+        padding: 8px;
+    }
+
+    .rover-system-panel ul {
+        grid-template-columns: 1fr;
+    }
+
+    .rover-decision summary {
+        padding: 20px 15px;
+    }
+
+    .rover-decision-title {
+        gap: 12px;
+    }
+
+    .rover-decision-title h3 {
+        font-size: 1rem;
+    }
+
+    .rover-decision-content {
+        padding: 0 20px 25px;
+    }
+
+    .rover-journal-entry {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .rover-journal-date {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .rover-current-status {
+        padding: 28px;
+    }
+
+    .rover-ending-star {
+        display: none;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rover-wrapper *,
+    .rover-wrapper *::before,
+    .rover-wrapper *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+.rover-blueprint-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+    transition: transform 0.3s ease;
+}
+
+.rover-blueprint-image:hover {
+    transform: scale(1.015);
+}

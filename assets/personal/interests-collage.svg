@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="880" viewBox="0 0 720 880" role="img" aria-labelledby="title desc">
+<title id="title">A collection of Shifali's interests</title><desc id="desc">Six technical line drawings depicting engineering, space, competitive tennis, philosophy, digital art and coffee shops.</desc>
+<defs>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#a1b2a4" stroke-width=".7" fill="none" opacity=".35"/></pattern>
+ <g id="tile">
+  <rect width="310" height="248" rx="5" fill="#eef1e8" stroke="#a5b5a7"/>
+  <path d="M-5 17V-5H17M293-5H315V17M-5 231V253H17M293 253H315V231" fill="none" stroke="#805361" stroke-width="1.1"/>
+  <path d="M155 18V197M35 110H275" stroke="#a6b7a8" stroke-width=".7" stroke-dasharray="3 6" opacity=".65"/>
+  <path d="M22 200H288" stroke="#a7b9a8" stroke-width=".8"/>
+ </g>
+ <g id="small-star"><path d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z" fill="#805361"/></g>
+</defs>
+<rect x="15" y="15" width="690" height="850" rx="5" fill="#e1e8dd" stroke="#9dad9f"/>
+<rect x="25" y="25" width="670" height="830" fill="url(#grid)"/>
+<!-- ENGINEERING / a generic caliper and component -->
+<g transform="translate(35 35)">
+ <use href="#tile"/>
+ <g stroke="#536e60" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M54 69H251V84H54Z" fill="#d7e1d5"/>
+  <path d="M54 69V48H78V69M54 84V155L78 135V84"/>
+  <path d="M167 57H190V137L168 155V90"/>
+  <rect x="144" y="64" width="65" height="27" rx="2" fill="#b9cbb9"/>
+  <path d="M91 69V78M104 69V75M117 69V78M130 69V75M219 69V78M233 69V75M246 69V78" stroke-width="1.2"/>
+  <rect x="90" y="103" width="72" height="40" rx="9" fill="#c3d2c2"/>
+  <ellipse cx="154" cy="123" rx="8" ry="20" fill="#e5ebe1"/>
+  <path d="M90 110H154M90 136H154" stroke-width="1"/>
+  <path d="M90 158V177M162 153V177M90 169H162" stroke="#805361" stroke-width="1.2"/>
+  <path d="M90 169l7-3v6zM162 169l-7-3v6z" fill="#805361" stroke="none"/>
+ </g>
+ <text x="155" y="230" font-size="18" font-family="monospace" text-anchor="middle" fill="#70434d">ENGINEERING</text>
+</g>
+<!-- SPACE -->
+<g transform="translate(375 35)">
+ <use href="#tile"/>
+ <g stroke="#536e60" stroke-width="2" fill="none">
+  <circle cx="155" cy="109" r="58" fill="#d1ded0"/>
+  <path d="M100 96Q150 118 211 88M98 119Q148 145 208 116M117 151Q147 165 182 152" stroke="#91a896" stroke-width="1.5"/>
+  <ellipse cx="155" cy="109" rx="101" ry="33" transform="rotate(-27 155 109)" stroke="#805361" stroke-width="1.7"/>
+  <path d="M155 32V186M79 109H231" stroke-dasharray="4 5" opacity=".5" stroke-width=".9"/>
+  <circle cx="245" cy="63" r="4" fill="#805361" stroke="none"/>
+ </g>
+ <use href="#small-star" transform="translate(71 51)"/>
+ <use href="#small-star" transform="translate(239 153) scale(.65)"/>
+ <text x="155" y="230" font-size="18" font-family="monospace" text-anchor="middle" fill="#70434d">SPACE</text>
+</g>
+<!-- TENNIS -->
+<g transform="translate(35 311)">
+ <use href="#tile"/>
+ <g transform="rotate(-32 148 109)" stroke="#536e60" fill="none" stroke-linejoin="round">
+  <ellipse cx="148" cy="79" rx="44" ry="54" fill="#e1e8dc" stroke-width="2.6"/>
+  <ellipse cx="148" cy="79" rx="37" ry="46" stroke-width="1.2"/>
+  <path d="M119 51V107M133 37V121M148 33V125M163 37V121M177 51V107M116 56H180M110 71H186M110 86H186M116 101H180M130 116H166" stroke="#829b85" stroke-width="1"/>
+  <path d="M122 122L143 148H153L174 122M143 148V184H153V148" stroke-width="2.3"/>
+  <rect x="138" y="160" width="20" height="34" rx="3" fill="#b9cbb9" stroke-width="2"/>
+  <path d="M139 168H157M139 176H157M139 184H157" stroke-width="1"/>
+ </g>
+ <circle cx="237" cy="141" r="18" fill="#d4dbb6" stroke="#536e60" stroke-width="1.5"/>
+ <path d="M224 128Q242 143 224 154M250 128Q233 143 250 154" stroke="#f4f5ec" stroke-width="2" fill="none"/>
+ <text x="155" y="230" font-size="18" font-family="monospace" text-anchor="middle" fill="#70434d">TENNIS</text>
+</g>
+<!-- PHILOSOPHY -->
+<g transform="translate(375 311)">
+ <use href="#tile"/>
+ <g stroke="#536e60" stroke-linejoin="round" fill="none" stroke-width="2">
+  <path d="M155 70Q118 43 64 58V145Q116 137 155 165Q194 137 246 145V58Q192 43 155 70Z" fill="#e8ede2"/>
+  <path d="M155 70V165M64 145V153Q118 146 155 173Q192 146 246 153V145"/>
+  <path d="M80 74Q116 67 140 82M80 88Q116 81 140 96M80 102Q116 95 140 110M80 116Q116 109 140 124M170 82Q195 67 231 74M170 96Q195 81 231 88M170 110Q195 95 231 102M170 124Q195 109 231 116" stroke="#859c89" stroke-width="1.2"/>
+  <path d="M189 105L195 112L223 72L215 67Z" fill="#805361" stroke="#805361" stroke-width="1.4"/>
+ </g>
+ <use href="#small-star" transform="translate(251 39) scale(.7)"/>
+ <text x="155" y="230" font-size="18" font-family="monospace" text-anchor="middle" fill="#70434d">PHILOSOPHY</text>
+</g>
+<!-- DIGITAL ART -->
+<g transform="translate(35 587)">
+ <use href="#tile"/>
+ <g stroke="#536e60" stroke-width="2" stroke-linejoin="round" fill="none">
+  <rect x="64" y="49" width="182" height="127" rx="9" fill="#c0d0c0"/>
+  <rect x="77" y="61" width="156" height="98" rx="3" fill="#f3f4ec"/>
+  <circle cx="155" cy="168" r="3" fill="#536e60"/>
+  <path d="M91 143L121 103L141 125L167 88L219 144Z" fill="#a8c0aa" stroke="#78957e" stroke-width="1.4"/>
+  <circle cx="116" cy="86" r="11" fill="#c9b788" stroke="none"/>
+  <path d="M185 114L207 70" stroke="#805361" stroke-width="2.5" stroke-dasharray="3 4"/>
+  <path d="M183 122L227 53L234 58L191 127L178 137Z" fill="#805361" stroke="#70434d" stroke-width="1"/>
+ </g>
+ <use href="#small-star" transform="translate(257 39) scale(.65)"/>
+ <text x="155" y="230" font-size="18" font-family="monospace" text-anchor="middle" fill="#70434d">DIGITAL ART</text>
+</g>
+<!-- COFFEE -->
+<g transform="translate(375 587)">
+ <use href="#tile"/>
+ <g stroke="#536e60" stroke-width="2" stroke-linejoin="round" fill="none">
+  <ellipse cx="153" cy="166" rx="98" ry="15" fill="#c9d8c8"/>
+  <ellipse cx="153" cy="166" rx="78" ry="9" stroke="#96ab98" stroke-width="1.2"/>
+  <path d="M91 87H207L198 143Q192 160 149 160Q105 160 100 143Z" fill="#dce5d8"/>
+  <ellipse cx="149" cy="87" rx="58" ry="17" fill="#e9ede2"/>
+  <ellipse cx="149" cy="87" rx="46" ry="10" fill="#9c7765" stroke="#805361" stroke-width="1.2"/>
+  <path d="M203 102Q241 89 245 118Q245 138 198 139M208 110Q231 105 233 119Q232 129 201 130" fill="#c9d8c8"/>
+  <path d="M128 57Q139 48 128 35M151 57Q162 48 151 35M174 57Q185 48 174 35" stroke="#805361" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M133 87Q149 78 165 87Q149 94 133 87Z" fill="#efeee2" stroke="none"/>
+ </g>
+ <text x="155" y="230" font-size="18" font-family="monospace" text-anchor="middle" fill="#70434d">COFFEE SHOPS</text>
+</g>
+</svg>

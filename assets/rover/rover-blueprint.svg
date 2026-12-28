@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="880" viewBox="0 0 1320 880" role="img" aria-labelledby="title desc">
+<title id="title">Planetary exploration rover concept blueprint</title>
+<desc id="desc">Conceptual side and top elevations of a six wheel rover, with modular payload bay, proposed sensor mast, chassis electronics and articulated suspension concept. Not to scale or a fabrication drawing.</desc>
+<defs>
+ <pattern id="small" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#a4b2a6" stroke-width=".7" opacity=".36"/></pattern>
+ <pattern id="large" width="110" height="110" patternUnits="userSpaceOnUse"><rect width="110" height="110" fill="url(#small)"/><path d="M110 0H0V110" fill="none" stroke="#a4b2a6" stroke-width="1.15" opacity=".43"/></pattern>
+ <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#879d8d" stroke-width="1" opacity=".65"/></pattern>
+ <g id="wheel">
+  <circle r="45" fill="#c2cfc2" stroke="#536d61" stroke-width="2.4"/>
+  <circle r="34" fill="#e4e9df" stroke="#536d61" stroke-width="1.2"/>
+  <path d="M34.00 0.00L43.00 0.00" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M31.95 11.63L40.41 14.71" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M26.05 21.85L32.94 27.64" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M17.00 29.44L21.50 37.24" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M5.90 33.48L7.47 42.35" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M-5.90 33.48L-7.47 42.35" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M-17.00 29.44L-21.50 37.24" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M-26.05 21.85L-32.94 27.64" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M-31.95 11.63L-40.41 14.71" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M-34.00 0.00L-43.00 0.00" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M-31.95 -11.63L-40.41 -14.71" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M-26.05 -21.85L-32.94 -27.64" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M-17.00 -29.44L-21.50 -37.24" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M-5.90 -33.48L-7.47 -42.35" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M5.90 -33.48L7.47 -42.35" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M17.00 -29.44L21.50 -37.24" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M26.05 -21.85L32.94 -27.64" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/><path d="M31.95 -11.63L40.41 -14.71" stroke="#536d61" stroke-width="2.7" stroke-linecap="round"/>
+  <circle r="23" fill="#9db2a2" stroke="#536d61" stroke-width="1.4"/>
+  <path d="M0 -23V23M-23 0H23M-16 -16L16 16M-16 16L16 -16" stroke="#536d61" stroke-width="1.35"/>
+  <circle r="10" fill="#e8eee4" stroke="#536d61" stroke-width="2"/>
+  <circle r="3" fill="#805361"/>
+ </g>
+ <g id="tire">
+  <rect x="-39" y="-25" width="78" height="50" rx="12" fill="#c2cfc2" stroke="#536d61" stroke-width="2"/>
+  <path d="M-26 -23V23M-13 -24V24M0 -24V24M13 -24V24M26 -23V23" stroke="#536d61" stroke-width="1.3"/>
+  <rect x="-34" y="-9" width="68" height="18" fill="#e4e9df" stroke="#536d61" stroke-width=".9"/>
+ </g>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#805361"/></marker>
+</defs>
+<rect width="1320" height="880" rx="10" fill="#e9eee4"/>
+<rect x="20" y="20" width="1280" height="840" fill="url(#large)" stroke="#8fa293" stroke-width="1"/>
+<g fill="#536d61" font-family="monospace">
+ <text x="54" y="67" font-size="17" letter-spacing="2.7">PLANETARY EXPLORATION ROVER / CONCEPT STUDY</text>
+ <text x="54" y="106" font-size="33" font-family="sans-serif" font-weight="500" fill="#70434d">Modular six-wheel architecture</text>
+ <text x="1266" y="64" font-size="14" text-anchor="end">DEVELOPMENT JOURNAL</text>
+ <text x="1266" y="91" font-size="14" text-anchor="end">REV. CONCEPT · NTS</text>
+</g>
+<path d="M54 126H1266M54 493H1266" stroke="#85998a" stroke-width="1.1"/>
+<g font-family="monospace" font-size="15" letter-spacing="2" fill="#536d61"><text x="54" y="152">SIDE ELEVATION</text><text x="54" y="522">TOP ELEVATION</text></g>
+<!-- side view: proposed six wheel arrangement -->
+<g stroke="#536d61" stroke-linejoin="round">
+ <path d="M208 431H892" stroke="#829889" stroke-width="1" stroke-dasharray="8 6"/>
+ <path d="M309 276L425 293L491 339L638 326L753 291L812 301" fill="none" stroke="#9aafa0" stroke-width="17" stroke-linecap="round"/>
+ <path d="M313 350L425 290L515 350M515 350L634 326L724 350M634 326L799 281" fill="none" stroke="#536d61" stroke-width="12" stroke-linecap="round"/>
+ <path d="M313 350L425 290L515 350M515 350L634 326L724 350M634 326L799 281" fill="none" stroke="#b4c5b5" stroke-width="7" stroke-linecap="round"/>
+ <path d="M242 252L299 231H761L826 256L802 293H267Z" fill="#b4c5b5" stroke-width="2.5"/>
+ <path d="M247 253H824M266 280H803" fill="none" stroke-width="1.15"/>
+ <path d="M290 238V281M758 239V280" stroke-width="1.3"/>
+ <rect x="329" y="185" width="252" height="62" rx="4" fill="#d8dfd1" stroke-width="2"/>
+ <path d="M329 202H581M348 185V247M562 185V247" fill="none" stroke-width="1.2"/>
+ <path d="M383 209H529V238H383Z" fill="url(#hatch)" stroke-width=".8"/>
+ <rect x="604" y="207" width="126" height="35" rx="4" fill="#a9bbaa" stroke-width="1.5"/>
+ <path d="M618 214V234M632 214V234M646 214V234M660 214V234M674 214V234M688 214V234M702 214V234" stroke-width="1"/>
+ <path d="M681 208V158H696V208" fill="#b4c5b5" stroke-width="2"/>
+ <rect x="655" y="143" width="66" height="26" rx="4" fill="#d8dfd1" stroke-width="2"/>
+ <circle cx="708" cy="156" r="7" fill="#805361" stroke-width="1.4"/>
+ <path d="M657 170L630 207M722 170L741 207" fill="none" stroke-width="1.1"/>
+ <circle cx="425" cy="290" r="9" fill="#e9eee4" stroke-width="2"/>
+ <circle cx="634" cy="326" r="9" fill="#e9eee4" stroke-width="2"/>
+ <use href="#wheel" transform="translate(313 350)"/>
+ <use href="#wheel" transform="translate(515 350)"/>
+ <use href="#wheel" transform="translate(724 350)"/>
+</g>
+<!-- side callouts -->
+<g fill="none" stroke="#805361" stroke-width="1.5" marker-end="url(#arrow)">
+ <path d="M943 176H860L712 156"/>
+ <path d="M943 232H854L705 223"/>
+ <path d="M943 290H865L788 277"/>
+ <path d="M943 367H831L640 326"/>
+ <path d="M191 212H245L329 205"/>
+</g>
+<g font-family="monospace" font-size="17" fill="#70434d">
+ <text x="954" y="173">Sensor mast</text><text x="954" y="196" font-size="13" fill="#536d61">candidate perception hardware</text>
+ <text x="954" y="230">Electronics enclosure</text><text x="954" y="253" font-size="13" fill="#536d61">onboard compute &amp; control</text>
+ <text x="954" y="288">Modular chassis</text><text x="954" y="311" font-size="13" fill="#536d61">candidate structure</text>
+ <text x="954" y="365">Suspension concept</text><text x="954" y="388" font-size="13" fill="#536d61">geometry to be developed</text>
+ <text x="55" y="185">Payload bay</text><text x="55" y="207" font-size="13" fill="#536d61">interchangeable module</text>
+</g>
+<path d="M313 413V446M724 413V446M313 438H724" stroke="#805361" stroke-width="1.1" fill="none"/>
+<path d="M313 438l11 -5v10zM724 438l-11 -5v10z" fill="#805361"/>
+<text x="518.5" y="462" text-anchor="middle" font-family="monospace" font-size="14" fill="#70434d">WHEELBASE · TBD</text>
+<!-- top view -->
+<g stroke="#536d61" stroke-linejoin="round">
+ <path d="M262 642H831M262 753H831" stroke="#9eb0a0" stroke-width="10" fill="none"/>
+ <rect x="282" y="648" width="527" height="98" rx="8" fill="#bccabd" stroke-width="2.4"/>
+ <rect x="323" y="659" width="248" height="76" rx="5" fill="#dbe3d6" stroke-width="1.6"/>
+ <path d="M340 669H554V726H340Z" fill="url(#hatch)" stroke-width="1"/>
+ <rect x="600" y="663" width="132" height="67" rx="5" fill="#a9bbaa" stroke-width="1.5"/>
+ <path d="M614 671V721M628 671V721M642 671V721M656 671V721M670 671V721M684 671V721M698 671V721M712 671V721" stroke-width=".9"/>
+ <rect x="752" y="678" width="39" height="36" rx="6" fill="#d8dfd1" stroke-width="1.5"/>
+ <circle cx="773" cy="696" r="9" fill="#805361"/>
+ <path d="M313 614V648M515 614V648M724 614V648M313 746V780M515 746V780M724 746V780" stroke-width="7"/>
+ <use href="#tire" transform="translate(313 611)"/><use href="#tire" transform="translate(515 611)"/><use href="#tire" transform="translate(724 611)"/>
+ <use href="#tire" transform="translate(313 783)"/><use href="#tire" transform="translate(515 783)"/><use href="#tire" transform="translate(724 783)"/>
+</g>
+<g fill="none" stroke="#805361" stroke-width="1.5" marker-end="url(#arrow)">
+ <path d="M963 593H863L761 611"/>
+ <path d="M963 692H899L795 696"/>
+</g>
+<g font-family="monospace" font-size="17" fill="#70434d">
+ <text x="974" y="590">Six-wheel layout</text><text x="974" y="613" font-size="13" fill="#536d61">three pairs of wheels</text>
+ <text x="974" y="689">Sensor location</text><text x="974" y="712" font-size="13" fill="#536d61">forward-facing concept</text>
+</g>
+<path d="M834 741V650M825 741H846M825 650H846" fill="none" stroke="#805361" stroke-width="1"/>
+<path d="M834 650l-5 10h10zM834 741l-5 -10h10z" fill="#805361"/>
+<text x="859" y="697" transform="rotate(-90 859 697)" text-anchor="middle" font-family="monospace" font-size="12" fill="#70434d">WIDTH · TBD</text>
+<text x="54" y="840" font-family="monospace" font-size="14" fill="#536d61">ILLUSTRATIVE GEOMETRY · NOT TO SCALE · DIMENSIONS AND COMPONENTS SUBJECT TO DESIGN REVIEW</text>
+</svg>

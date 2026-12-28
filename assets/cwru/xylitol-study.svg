@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="title desc">
+<title id="title">Xylitol clinical study concept</title><desc id="desc">Two groups of gummies, xylitol and placebo, compared for dental caries outcomes. Conceptual illustration, not trial products.</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#9aaea2" stroke-width=".65" fill="none" opacity=".5"/></pattern>
+<linearGradient id="burg" x2=".8" y2="1"><stop stop-color="#b68187"/><stop offset="1" stop-color="#70434d"/></linearGradient><linearGradient id="sage" x2=".8" y2="1"><stop stop-color="#b5c9b4"/><stop offset="1" stop-color="#647e70"/></linearGradient>
+<g id="bear"><path d="M-39 -74 C-65 -101 -86 -75 -71 -50 C-91 -27 -71 -4 -52 4 C-83 18 -86 53 -62 59 C-50 64 -36 50 -30 39 L-30 61 C-53 83 -36 105 -13 97 L0 87 L13 97 C36 105 53 83 30 61 L30 39 C36 50 50 64 62 59 C86 53 83 18 52 4 C71 -4 91 -27 71 -50 C86 -75 65 -101 39 -74 C17 -85 -17 -85 -39 -74Z" stroke="#f2f4ea" stroke-width="2.5"/><path d="M-28 -39 Q0 -55 28 -39 M-12 -14 Q0 -4 12 -14 M-24 19 Q0 3 24 19" stroke="#fff" stroke-opacity=".46" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-20" cy="-31" r="3.5" fill="#273e43" stroke="none" opacity=".65"/><circle cx="20" cy="-31" r="3.5" fill="#273e43" stroke="none" opacity=".65"/></g>
+</defs>
+<rect width="900" height="640" rx="12" fill="#edf0e8"/><rect x="16" y="16" width="868" height="608" fill="url(#grid)" stroke="#a3b0a5"/>
+<g font-family="monospace" fill="#52695e"><text x="48" y="55" font-size="17" letter-spacing="2">CLINICAL STUDY / TWO-GROUP COMPARISON</text></g>
+<g fill="none" stroke="#7d9387" stroke-width="1.5"><path d="M450 78V110 M450 110H245V144 M450 110H655V144"/><path d="M245 376V412H450 M655 376V412H450V445"/><circle cx="450" cy="110" r="4" fill="#7d9387"/></g>
+<rect x="71" y="144" width="348" height="232" rx="8" fill="#e9e6e1" stroke="#a17a81"/><rect x="481" y="144" width="348" height="232" rx="8" fill="#e1e8df" stroke="#89a193"/>
+<g transform="translate(218 244) rotate(-12) scale(.83)" fill="url(#burg)"><use href="#bear"/></g><g transform="translate(286 257) rotate(12) scale(.72)" fill="url(#burg)"><use href="#bear"/></g>
+<g transform="translate(628 244) rotate(-12) scale(.83)" fill="url(#sage)"><use href="#bear"/></g><g transform="translate(696 257) rotate(12) scale(.72)" fill="url(#sage)"><use href="#bear"/></g>
+<g font-family="sans-serif" text-anchor="middle" font-weight="600" font-size="25"><text x="245" y="351" fill="#70434d">Xylitol</text><text x="655" y="351" fill="#52695e">Placebo</text></g>
+<rect x="255" y="445" width="390" height="117" rx="8" fill="#f6f5ef" stroke="#81968a"/>
+<g transform="translate(311 504) scale(.65)"><path d="M-26 -37 Q-8 -45 0 -36 Q8 -45 26 -37 C50 -27 30 4 24 18 C20 31 13 47 7 29 L0 12 L-7 29 C-13 47 -20 31 -24 18 C-30 4 -50 -27 -26 -37Z" fill="#fafaf6" stroke="#70434d" stroke-width="3"/></g>
+<g font-family="sans-serif" fill="#293f49"><text x="358" y="491" font-size="22" font-weight="600">Dental caries outcomes</text><text x="358" y="520" font-size="16">Compare progression over time</text></g>
+<text x="450" y="602" text-anchor="middle" font-family="monospace" fill="#52695e" font-size="15">CONCEPTUAL ILLUSTRATION · NOT ACTUAL TRIAL PRODUCTS</text>
+</svg>

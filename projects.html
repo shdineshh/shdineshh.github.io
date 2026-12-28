@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- INSTANT THEME INITIALIZATION -->
+    <script>
+        (function () {
+            let theme = "light";
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+            } catch (error) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        html { background-color: #DDE5DA; color-scheme: light; }
+        html[data-theme="dark"] { background-color: #244562; color-scheme: dark; }
+    </style>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | Shifali Dinesh</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details.css">
+
+    <script src="script.js" defer></script>
+
+    <link rel="stylesheet" href="page-loader.css">
+    <script src="page-loader.js"></script>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+
+
+    <!-- SIDEBAR NAVIGATION -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="wordmark">
+            Shifali Dinesh
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="about.html" class="nav-link">About Me</a>
+
+            <a href="projects.html" class="nav-link active" aria-current="page">Projects</a>
+
+            <a href="research.html" class="nav-link">Research</a>
+
+            <a href="resume.html" class="nav-link">Resume</a>
+
+        </nav>
+
+
+        <!-- SIDEBAR QUICK LINKS -->
+
+        <div class="sidebar-footer">
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+
+            <button class="theme-toggle"
+                    id="theme-toggle"
+                    type="button">
+
+                <svg class="moon-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1
+                             A7 7 0 0 0 20.9 13.35Z"/>
+
+                </svg>
+
+                <svg class="sun-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true"
+                     hidden>
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2V5 M12 19V22
+                             M2 12H5 M19 12H22
+                             M5 5L7 7 M17 17L19 19
+                             M5 19L7 17 M17 7L19 5"/>
+
+                </svg>
+
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN PROJECTS PAGE -->
+
+    <main class="main-content">
+
+        <section class="projects-page">
+
+            <header class="page-header">
+
+                <h1 class="page-title">
+                    Projects.
+                </h1>
+
+                <p class="page-intro">
+                    Mechanical Design / Robotics / Manufacturing
+                </p>
+
+            </header>
+
+
+            <!-- FLAGSHIP PROJECTS -->
+
+            <div class="flagship-projects">
+
+
+                <!-- STOKE SPACE -->
+
+                <article class="project-card flagship-card">
+
+                    <div class="project-image-placeholder overview-media overview-assembly">
+                        <picture>
+                            <source media="(prefers-reduced-motion: reduce)" srcset="assets/flexline/convolutes.jpg">
+                            <img src="assets/flexline/final-assembly.gif"
+                             alt="Full CAD assembly animation of the flexline cleaning prototype"
+                             loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+
+                    <div class="project-info">
+
+                        <p class="project-category">
+                            STOKE SPACE / DESIGN &amp; MANUFACTURING
+                        </p>
+
+                        <h2 class="project-title">
+
+                            Stoke Space — Flexline Convolute
+                            Cleaning Prototype
+
+                        </h2>
+
+                        <p class="project-description">
+
+                            Developed a water-free cleaning prototype
+                            for Stoke Space's rocket test stand
+                            flexlines. Through iterative mechanical
+                            design, prototyping and experimental testing,
+                            our team achieved an average debris removal
+                            of 86%, with an average cleaning time of
+                            approximately 104 seconds per 22-inch test section.
+
+                        </p>
+
+                        <div class="project-tags">
+
+                            <span>Mechanical Design</span>
+                            <span>Prototyping</span>
+                            <span>Manufacturing</span>
+                            <span>Experimental Testing</span>
+
+                        </div>
+
+                        <a href="flexline-cleaning.html"
+                           class="project-link">
+
+                            View case study
+
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PLANETARY EXPLORATION ROVER -->
+
+                <article class="project-card flagship-card project-card-reverse">
+
+                    <div class="project-image-placeholder overview-media overview-contain">
+                        <img src="assets/rover/rover-blueprint.svg"
+                             alt="Conceptual six-wheel planetary rover blueprint"
+                             loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="project-info">
+
+                        <p class="project-category">
+                            INDEPENDENT PROJECT
+                        </p>
+
+                        <div class="project-status">
+
+                            <span class="status-dot"></span>
+
+                            In development
+
+                        </div>
+
+                        <h2 class="project-title">
+                            Planetary Exploration Rover
+                        </h2>
+
+                        <p class="project-description">
+
+                            An ongoing independent project focused
+                            on developing a modular planetary
+                            exploration rover. The project aims
+                            to integrate mechanical design,
+                            suspension systems, electronics and
+                            autonomous navigation through hands-on
+                            experimentation and iterative development.
+
+                        </p>
+
+                        <div class="project-tags">
+
+                            <span>Robotics</span>
+                            <span>Mechanical Systems</span>
+                            <span>Autonomy</span>
+                            <span>Systems Integration</span>
+
+                        </div>
+
+                        <a href="rover.html"
+                           class="project-link">
+
+                            View case study
+
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- STAR DIVIDER -->
+
+            <div class="section-divider" aria-hidden="true">
+
+                <span></span>
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M12 0
+                             Q12 12 24 12
+                             Q12 12 12 24
+                             Q12 12 0 12
+                             Q12 12 12 0Z"/>
+
+                </svg>
+
+                <span></span>
+
+            </div>
+
+
+            <!-- ADDITIONAL PROJECTS -->
+
+            <section class="additional-projects">
+
+                <h2 class="section-title">
+                    Additional projects.
+                </h2>
+
+                <div class="technical-project-grid">
+
+
+                    <!-- UNDERWATER ROV -->
+
+                    <article class="technical-project-card">
+
+                        <div class="technical-card-image overview-media overview-contain">
+                        <img src="assets/underwater/hero-rov.jpg"
+                             alt="Reference photograph of the Harvey Mudd underwater ROV"
+                             loading="lazy" decoding="async">
+                    </div>
+
+                        <div class="technical-card-content">
+
+                            <p class="project-category">
+                                ROBOTICS / SYSTEMS &amp; CONTROLS
+                            </p>
+
+                            <h3 class="project-title">
+                                Underwater ROV
+                            </h3>
+
+                            <p class="project-description">
+
+                                Developing and experimentally evaluating an underwater robotic system through sensor integration, mathematical modeling, electronics and feedback control.
+
+                            </p>
+
+                            <a href="underwater-rov.html"
+                               class="project-link">
+
+                                View case study ↗
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- MACHINED HAMMER -->
+
+                    <article class="technical-project-card">
+
+                        <div class="technical-card-image overview-media overview-hammer">
+                        <img src="assets/hammer/hammer-exploded.jpeg"
+                             alt="Precision machined hammer project image"
+                             loading="lazy" decoding="async">
+                    </div>
+
+                        <div class="technical-card-content">
+
+                            <p class="project-category">
+                                MANUFACTURING / MACHINING
+                            </p>
+
+                            <h3 class="project-title">
+                                Precision Machined Hammer
+                            </h3>
+
+                            <p class="project-description">
+
+                                Independently manufacturing a dual-faced hammer through precision machining, dimensional inspection, material processing and mechanical assembly.
+
+                            </p>
+
+                            <a href="machined-hammer.html"
+                               class="project-link">
+
+                                View case study ↗
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- DFA SOLAR-POWERED OUTLETS -->
+
+                    <article class="technical-project-card">
+
+                        <div class="technical-card-image overview-media overview-contain">
+                        <img src="assets/solar-outlets/dfa-solar-concept.svg"
+                             alt="Conceptual outdoor solar charging illustration"
+                             loading="lazy" decoding="async">
+                    </div>
+
+                        <div class="technical-card-content">
+
+                            <p class="project-category">
+                                DFA / SUSTAINABLE DESIGN
+                            </p>
+
+                            <div class="project-status">
+
+                                <span class="status-dot"></span>
+
+                                In development
+
+                            </div>
+
+                            <h3 class="project-title">
+                                Portable Solar-Powered Outlets
+                            </h3>
+
+                            <p class="project-description">
+
+                                Exploring portable, sustainable
+                                charging solutions that allow students
+                                to study outdoors without being limited
+                                by device battery life.
+
+                            </p>
+
+                            <a href="solar-outlets.html"
+                               class="project-link">
+
+                                View case study ↗
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

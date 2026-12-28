@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="670" viewBox="0 0 1000 670" role="img" aria-labelledby="title desc">
+<title id="title">E4 machined hammer components</title>
+<desc id="desc">Conceptual exploded view of a hammer with a nylon face to the left, central steel head, steel hard face to the right, and wooden handle below. Illustration is not to scale.</desc>
+<defs>
+ <pattern id="small" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#81988e" stroke-opacity=".15" stroke-width="1"/></pattern>
+ <pattern id="large" width="125" height="125" patternUnits="userSpaceOnUse"><rect width="125" height="125" fill="url(#small)"/><path d="M125 0H0V125" fill="none" stroke="#81988e" stroke-opacity=".30"/></pattern>
+ <linearGradient id="steel" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#bcc3c2"/><stop offset=".32" stop-color="#e0e4df"/><stop offset=".58" stop-color="#8d9a98"/><stop offset="1" stop-color="#5f6a6a"/></linearGradient>
+ <linearGradient id="flat" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#aab3af"/><stop offset=".5" stop-color="#828c8a"/><stop offset="1" stop-color="#697572"/></linearGradient>
+ <linearGradient id="nylon" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f8f7ed"/><stop offset=".5" stop-color="#e9e8d9"/><stop offset="1" stop-color="#bfc5b8"/></linearGradient>
+ <linearGradient id="wood"><stop stop-color="#bb9666"/><stop offset=".25" stop-color="#e6c99d"/><stop offset=".62" stop-color="#f0d5ac"/><stop offset="1" stop-color="#b99467"/></linearGradient>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7" fill="none" stroke="#657e73" stroke-width="1"/></marker>
+</defs>
+<rect width="1000" height="670" rx="8" fill="#edf0e8"/>
+<rect x="18" y="18" width="964" height="634" rx="4" fill="url(#large)" stroke="#9caea4" stroke-width="1"/>
+<g font-family="Share Tech Mono, DejaVu Sans Mono, monospace" fill="#4a655b">
+ <text x="43" y="56" font-size="15" letter-spacing="2">E4 / MACHINED HAMMER</text>
+ <text x="43" y="83" font-size="12">COMPONENT ASSEMBLY</text>
+</g>
+<!-- Alignment axes -->
+<g fill="none" stroke="#6b8579" stroke-dasharray="7 6" stroke-width="1.4">
+ <path d="M89 218H911"/><path d="M500 114V590"/>
+ <path d="M274 218H341" marker-end="url(#arrow)"/><path d="M726 218H660" marker-end="url(#arrow)"/><path d="M500 355V299" marker-end="url(#arrow)"/>
+</g>
+<!-- Nylon soft face -->
+<g stroke="#6d8176" stroke-width="1.5" stroke-linejoin="round">
+ <path d="M132 178H238Q251 178 251 218T238 258H132Z" fill="url(#nylon)"/>
+ <ellipse cx="132" cy="218" rx="15" ry="40" fill="#f5f4e9"/>
+ <path d="M238 179Q226 218 238 257" fill="none" stroke-opacity=".35"/>
+</g>
+<!-- steel head: polygonal center and cylindrical ends -->
+<g stroke="#4a6059" stroke-width="1.7" stroke-linejoin="round">
+ <path d="M342 177H413V259H342Q329 218 342 177Z" fill="url(#steel)"/>
+ <ellipse cx="342" cy="218" rx="13" ry="41" fill="#909c98"/>
+ <path d="M400 175L422 157H578L600 175V258L578 277H422L400 258Z" fill="url(#flat)"/>
+ <path d="M400 175L422 157H578L600 175Z" fill="#bbc6bf"/>
+ <path d="M400 175H600V240H400Z" fill="url(#flat)"/>
+ <path d="M400 240H600V258L578 277H422L400 258Z" fill="#5b6b66"/>
+ <path d="M600 177H658Q671 177 671 218T658 259H600Z" fill="url(#steel)"/>
+ <ellipse cx="658" cy="218" rx="13" ry="41" fill="#778580"/>
+ <ellipse cx="500" cy="267" rx="31" ry="6" fill="#52655e"/>
+</g>
+<!-- steel hard face -->
+<g stroke="#4c625a" stroke-width="1.6">
+ <path d="M758 178H856Q869 178 869 218T856 258H758Z" fill="url(#steel)"/>
+ <ellipse cx="758" cy="218" rx="13" ry="40" fill="#87948f"/>
+ <ellipse cx="856" cy="218" rx="13" ry="40" fill="#b6bfba"/>
+ <path d="M850 182Q861 218 850 254" fill="none" stroke="#c4cbc2" opacity=".9"/>
+</g>
+<!-- shaped wood handle -->
+<g stroke="#8c765c" stroke-width="1.4">
+ <path d="M479 350Q500 344 521 350L521 377Q536 412 531 460L527 493Q529 537 531 589Q531 601 518 604H482Q469 601 469 589Q471 537 473 493L469 460Q464 412 479 377Z" fill="url(#wood)"/>
+ <g fill="none" stroke="#9e794f" stroke-opacity=".35" stroke-width="1">
+ <path d="M487 382Q477 430 484 476T481 589"/><path d="M500 374Q507 431 499 479T502 593"/><path d="M514 389Q521 434 514 484T517 589"/>
+ </g>
+</g>
+<!-- Labels -->
+<g stroke="#6f3c4e" fill="none" stroke-width="1.5">
+ <path d="M185 176V126H112"/><circle cx="185" cy="176" r="3" fill="#6f3c4e"/>
+ <path d="M500 156V112H565"/><circle cx="500" cy="156" r="3" fill="#6f3c4e"/>
+ <path d="M814 178V126H890"/><circle cx="814" cy="178" r="3" fill="#6f3c4e"/>
+ <path d="M530 471H665L697 439H792"/><circle cx="530" cy="471" r="3" fill="#6f3c4e"/>
+</g>
+<g font-family="Share Tech Mono, DejaVu Sans Mono, monospace" fill="#6f3c4e">
+ <text x="111" y="117" font-size="16">01 / SOFT FACE</text><text x="111" y="145" font-size="12" fill="#4a655b">NYLON</text>
+ <text x="570" y="105" font-size="16">02 / HEAD</text><text x="570" y="126" font-size="12" fill="#4a655b">AISI 1015 STEEL</text>
+ <text x="890" y="116" font-size="16" text-anchor="end">03 / HARD FACE</text><text x="890" y="145" font-size="12" text-anchor="end" fill="#4a655b">AISI 4340 STEEL</text>
+ <text x="700" y="431" font-size="16">04 / HANDLE</text><text x="700" y="460" font-size="12" fill="#4a655b">WOOD</text>
+</g>
+<g font-family="Share Tech Mono, DejaVu Sans Mono, monospace" fill="#4a655b" font-size="12">
+ <text x="43" y="631">SCHEMATIC BASED ON FINISHED HAMMER / NOT TO SCALE</text>
+</g>
+<path d="M948 613Q948 626 961 626Q948 626 948 639Q948 626 935 626Q948 626 948 613Z" fill="#6f3c4e"/>
+</svg>

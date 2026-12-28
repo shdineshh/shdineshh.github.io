@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- INSTANT THEME INITIALIZATION -->
+    <script>
+        (function () {
+            let theme = "light";
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+            } catch (error) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        html { background-color: #DDE5DA; color-scheme: light; }
+        html[data-theme="dark"] { background-color: #244562; color-scheme: dark; }
+    </style>
+
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Shifali Dinesh | Personal Portfolio</title>
+    <title>Shifali Dinesh | Personal Portfolio</title>
+
+    <meta name="description"
+        content="Engineering portfolio of Shifali Dinesh, a Harvey Mudd College student exploring mechanical design, robotics, manufacturing, and space exploration.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details.css">
+
+    <script src="script.js" defer></script>
+
+    <link rel="stylesheet" href="page-loader.css">
+    <script src="page-loader.js"></script>
+
+</head>
+
+<body>
+
+
+    <!-- SIDEBAR NAVIGATION -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="wordmark">
+            Shifali Dinesh
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+
+            <a href="about.html" class="nav-link">About Me</a>
+
+            <a href="projects.html" class="nav-link">Projects</a>
+
+            <a href="research.html" class="nav-link">Research</a>
+
+            <a href="resume.html" class="nav-link">Resume</a>
+
+        </nav>
+
+
+        <!-- SIDEBAR QUICK LINKS -->
+
+        <div class="sidebar-footer">
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+
+
+            <button class="theme-toggle"
+                    id="theme-toggle"
+                    type="button">
+
+                <svg class="moon-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1
+                             A7 7 0 0 0 20.9 13.35Z"/>
+
+                </svg>
+
+
+                <svg class="sun-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true"
+                     hidden>
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2V5 M12 19V22
+                             M2 12H5 M19 12H22
+                             M5 5L7 7 M17 17L19 19
+                             M5 19L7 17 M17 7L19 5"/>
+
+                </svg>
+
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN PAGE CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-text">
+
+                <p class="hero-eyebrow">
+
+                    HARVEY MUDD COLLEGE / ENGINEERING / 2029
+
+                </p>
+
+                <h1>Hi, I'm Shifali.</h1>
+
+                <h2 class="hero-subtitle">
+
+                    Personal Portfolio
+
+                </h2>
+
+                <p class="hero-description">
+
+                    I'm an engineering student at Harvey Mudd College interested in mechanical design, robotics, and space exploration. I enjoy turning ideas into physical systems through design, manufacturing, experimentation, and testing. I'm particularly interested in developing technology that enables exploration in challenging environments.
+
+                </p>
+
+                <a href="#featured-projects"
+                   class="hero-button">
+
+                    View projects
+
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- CELESTIAL HERO ILLUSTRATION -->
+
+            <div class="hero-visual celestial-hero">
+
+                <figure class="celestial-artwork">
+
+                    <img src="assets/personal/celestial-hero.svg"
+                         alt="Four-point star surrounded by animated orbital paths and engineering construction lines"
+                         class="celestial-hero-image">
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- STAR DIVIDER -->
+
+        <div class="section-divider" aria-hidden="true">
+
+            <span></span>
+
+            <svg viewBox="0 0 24 24">
+
+                <path d="M12 0
+                         Q12 12 24 12
+                         Q12 12 12 24
+                         Q12 12 0 12
+                         Q12 12 12 0Z"/>
+
+            </svg>
+
+            <span></span>
+
+        </div>
+
+
+
+        <!-- FEATURED PROJECTS -->
+
+        <section class="featured-projects"
+                 id="featured-projects">
+
+            <h2 class="section-title">
+
+                Featured projects.
+
+            </h2>
+
+            <div class="project-list">
+
+
+                <!-- FLEXLINE CLEANING PROTOTYPE -->
+
+                <article class="project-card">
+
+                    <div class="project-image-placeholder overview-media overview-assembly"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/flexline/convolutes.jpg"><img src="assets/flexline/final-assembly.gif" alt="Full assembly animation of the flexline cleaning prototype" loading="lazy"></picture></div>
+
+                    <div class="project-info">
+
+                        <p class="project-category">
+
+                            DESIGN &amp; MANUFACTURING
+
+                        </p>
+
+                        <h3 class="project-title">
+
+                            Flexline Convolute Cleaning Prototype
+
+                        </h3>
+
+                        <p class="project-description">
+
+                            A water-free cleaning prototype developed
+                            with Stoke Space to remove debris from
+                            the convolutes of flexible lines.
+
+                        </p>
+
+                        <div class="project-tags">
+
+                            <span>Mechanical Design</span>
+                            <span>Prototyping</span>
+                            <span>Testing</span>
+
+                        </div>
+
+
+                        <a href="flexline-cleaning.html"
+                           class="project-link">
+
+                            Open case study
+
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- PLANETARY EXPLORATION ROVER -->
+
+                <article class="project-card">
+
+                    <div class="project-image-placeholder overview-media overview-contain"><img src="assets/rover/rover-blueprint.svg" alt="Conceptual six-wheel planetary rover blueprint" loading="lazy"></div>
+
+                    <div class="project-info">
+
+                        <p class="project-category">
+
+                            INDEPENDENT PROJECT / IN DEVELOPMENT
+
+                        </p>
+
+                        <h3 class="project-title">
+
+                            Planetary Exploration Rover
+
+                        </h3>
+
+                        <p class="project-description">
+
+                            An independent rover project exploring
+                            modular mechanical design, mobility,
+                            and autonomous navigation.
+
+                        </p>
+
+                        <div class="project-tags">
+
+                            <span>Robotics</span>
+                            <span>Mechanical Systems</span>
+                            <span>Autonomy</span>
+
+                        </div>
+
+                        <a href="rover.html"
+                           class="project-link">
+
+                            View project
+
+                            <span aria-hidden="true">↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+
+            <!-- ALL PROJECTS LINK -->
+
+            <a href="projects.html"
+               class="all-projects-link">
+
+                View all projects
+
+                <span aria-hidden="true">↗</span>
+
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

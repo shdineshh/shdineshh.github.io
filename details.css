@@ -1,0 +1,926 @@
+
+/* ========================================
+   SHIFALI DINESH
+   PORTFOLIO VISUAL DETAILS
+======================================== */
+
+
+/* ========================================
+   01. STAR CURSOR
+======================================== */
+
+:root {
+
+    --star-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 1Q14 14 27 14Q14 14 14 27Q14 14 1 14Q14 14 14 1Z' fill='%23743044' stroke='%23EDF1E9' stroke-width='1'/%3E%3C/svg%3E") 14 14;
+
+    --star-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M15 1Q15 15 29 15Q15 15 15 29Q15 15 1 15Q15 15 15 1Z' fill='%2341645B' stroke='%23EDF1E9' stroke-width='1'/%3E%3C/svg%3E") 15 15;
+
+    --portfolio-dock-offset: 0px;
+
+}
+
+html[data-theme="dark"] {
+
+    --star-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 1Q14 14 27 14Q14 14 14 27Q14 14 1 14Q14 14 14 1Z' fill='%23F0E8DD' stroke='%23152D42' stroke-width='1'/%3E%3C/svg%3E") 14 14;
+
+    --star-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M15 1Q15 15 29 15Q15 15 15 29Q15 15 1 15Q15 15 15 1Z' fill='%23A8C8B7' stroke='%23152D42' stroke-width='1'/%3E%3C/svg%3E") 15 15;
+
+}
+
+/* Enable the custom cursor only on mouse-based devices */
+
+@media (hover: hover) and (pointer: fine) {
+
+    body {
+        cursor: var(--star-cursor), auto;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary,
+    [role="button"] {
+        cursor: var(--star-pointer), pointer;
+    }
+
+    input,
+    textarea,
+    [contenteditable="true"] {
+        cursor: text;
+    }
+
+    input[type="range"] {
+        cursor: ew-resize;
+    }
+
+    button:disabled,
+    [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+
+}
+
+
+/* ========================================
+   02. ANIMATED ORBITAL PATHS
+======================================== */
+
+.animated-orbital-marker {
+    fill: var(--color-accent);
+    stroke: var(--color-surface);
+    stroke-width: 1.5px;
+}
+
+.static-orbital-marker {
+    display: none;
+}
+
+
+/* ========================================
+   03. BACKGROUND CONSTELLATIONS
+======================================== */
+
+.main-content {
+    position: relative;
+    isolation: isolate;
+}
+
+.portfolio-sky {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+    color: var(--color-accent);
+}
+
+.sky-constellation {
+    position: absolute;
+    width: 220px;
+    height: auto;
+    opacity: 0.24;
+    pointer-events: none;
+}
+
+.sky-top-right {
+    top: 22px;
+    right: -28px;
+}
+
+.sky-bottom-left {
+    bottom: 120px;
+    left: -55px;
+    transform: rotate(38deg);
+    opacity: 0.18;
+}
+
+.sky-star {
+    position: absolute;
+    color: var(--color-heading);
+    opacity: 0.45;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.sky-star-one {
+    top: 28%;
+    right: 18px;
+}
+
+.sky-star-two {
+    top: 65%;
+    left: 16px;
+}
+
+.sky-star-three {
+    bottom: 55px;
+    right: 45px;
+}
+
+
+/* ========================================
+   04. SMOOTH THEME TRANSITION
+======================================== */
+
+body,
+.sidebar,
+.main-content,
+.portrait-frame,
+.portrait-placeholder,
+.project-card,
+.flagship-card,
+.technical-project-card,
+.research-card,
+.case-image,
+.case-result,
+.case-requirement,
+.case-callout,
+.toolkit-card,
+.skill-card,
+.portfolio-toolkit-button,
+.portfolio-toolkit-core,
+.portfolio-toolkit-map,
+.celestial-dialog,
+.celestial-scene {
+
+    transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease,
+        box-shadow 0.25s ease;
+
+}
+
+@keyframes theme-icon-rotate {
+
+    from {
+        transform: rotate(-90deg) scale(0.75);
+        opacity: 0;
+    }
+
+    to {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+
+}
+
+.theme-toggle.theme-rotating svg:not([hidden]) {
+    animation: theme-icon-rotate 0.4s ease both;
+}
+
+
+/* ========================================
+   05. PAGE ENTRANCE ANIMATION
+======================================== */
+
+@keyframes portfolio-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+.portfolio-enter {
+
+    animation:
+        portfolio-enter
+        0.55s
+        ease
+        var(--entrance-delay, 0ms)
+        both;
+
+}
+
+
+/* ========================================
+   06. ENGINEERING PROJECT HOVER EFFECTS
+======================================== */
+
+.portfolio-project-hover {
+    position: relative;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.35s ease;
+}
+
+.project-hover-corner {
+
+    position: absolute;
+
+    width: 17px;
+    height: 17px;
+
+    border-style: solid;
+    border-width: 0;
+    border-color: var(--color-heading);
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+
+}
+
+.project-hover-corner.corner-tl {
+    top: 9px;
+    left: 9px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+}
+
+.project-hover-corner.corner-tr {
+    top: 9px;
+    right: 9px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+}
+
+.project-hover-corner.corner-bl {
+    bottom: 9px;
+    left: 9px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+}
+
+.project-hover-corner.corner-br {
+    bottom: 9px;
+    right: 9px;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+}
+
+.portfolio-project-hover img {
+    transition: transform 0.5s ease;
+}
+
+@media (hover: hover) {
+
+    .portfolio-project-hover:hover {
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 1px var(--color-border);
+    }
+
+    .portfolio-project-hover:hover .project-hover-corner {
+        opacity: 0.8;
+    }
+
+    .portfolio-project-hover:hover .corner-tl {
+        transform: translate(-5px, -5px);
+    }
+
+    .portfolio-project-hover:hover .corner-tr {
+        transform: translate(5px, -5px);
+    }
+
+    .portfolio-project-hover:hover .corner-bl {
+        transform: translate(-5px, 5px);
+    }
+
+    .portfolio-project-hover:hover .corner-br {
+        transform: translate(5px, 5px);
+    }
+
+    .portfolio-project-hover:hover img {
+        transform: scale(1.025);
+    }
+
+}
+
+.portfolio-project-hover:focus-within {
+    border-color: var(--color-accent);
+}
+
+
+/* ========================================
+   07. CASE STUDY SCROLL PROGRESS
+======================================== */
+
+.portfolio-reading-progress {
+
+    position: absolute;
+
+    left: -14px;
+    top: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    border-radius: 3px;
+    background: var(--color-border);
+
+    pointer-events: none;
+
+}
+
+.portfolio-progress-fill {
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 2px;
+    height: var(--reading-progress, 0%);
+
+    background: var(--color-accent);
+
+}
+
+.portfolio-progress-star {
+
+    position: absolute;
+
+    top: var(--reading-progress, 0%);
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 17px;
+    height: 17px;
+
+    color: var(--color-heading);
+
+}
+
+.portfolio-progress-star svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+
+/* ========================================
+   08. CONSTELLATION SIGNATURE FOOTER
+======================================== */
+
+.portfolio-signature {
+
+    max-width: 1100px;
+
+    margin: 35px auto 0;
+    padding: 28px 15px 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    border-top: 1px solid var(--color-border);
+
+}
+
+.signature-constellation {
+
+    display: block;
+
+    width: 175px;
+    height: auto;
+
+    color: var(--color-accent);
+    opacity: 0.8;
+
+}
+
+.signature-constellation .signature-line {
+    stroke: currentColor;
+    stroke-width: 0.8;
+    stroke-dasharray: 3 4;
+    fill: none;
+}
+
+.signature-constellation .signature-point {
+    fill: currentColor;
+}
+
+.signature-constellation .signature-star {
+    fill: var(--color-heading);
+}
+
+
+/* Small clickable Easter egg star */
+
+.signature-secret {
+
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 28px;
+
+    padding: 5px;
+
+    color: var(--color-heading);
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 50%;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease;
+
+}
+
+.signature-secret svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.signature-secret:hover {
+    transform: rotate(45deg);
+    border-color: var(--color-border);
+}
+
+
+/* ========================================
+   09. CELESTIAL EASTER EGG
+======================================== */
+
+.celestial-dialog {
+
+    width: min(520px, calc(100% - 32px));
+    max-height: 90dvh;
+    overflow: auto;
+
+    padding: 25px;
+
+    color: var(--color-text);
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+}
+
+.celestial-dialog::backdrop {
+    background: rgba(12, 20, 30, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.celestial-dialog[open] {
+    animation: portfolio-enter 0.3s ease both;
+}
+
+.celestial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.celestial-header h2 {
+
+    margin: 0;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    font-weight: 500;
+
+    color: var(--color-heading);
+
+}
+
+.celestial-close {
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    color: var(--color-heading);
+    background: transparent;
+
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+
+    font-size: 20px;
+
+}
+
+.celestial-scene {
+
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+
+    padding: 8px;
+
+    background-image:
+        linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+
+    background-size: 36px 36px;
+
+}
+
+.celestial-scene svg {
+
+    display: block;
+    width: 100%;
+    height: auto;
+
+    color: var(--color-accent);
+
+}
+
+.celestial-controls {
+    margin-top: 22px;
+}
+
+.celestial-controls label {
+
+    display: block;
+
+    color: var(--color-accent);
+
+    font-family: "Share Tech Mono", monospace;
+    font-size: 13px;
+
+    margin-bottom: 10px;
+
+}
+
+.celestial-controls input {
+    width: 100%;
+    accent-color: var(--color-heading);
+}
+
+.celestial-controls button {
+
+    margin-top: 15px;
+    padding: 10px 15px;
+
+    color: var(--color-heading);
+
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+
+    font-family: "Share Tech Mono", monospace;
+    font-size: 12px;
+
+}
+
+.celestial-readout {
+
+    font-family: "Share Tech Mono", monospace;
+    color: var(--color-accent);
+    font-size: 12px;
+
+    margin-top: 12px;
+
+}
+
+
+/* ========================================
+   10. INTERACTIVE ENGINEERING TOOLKIT
+======================================== */
+
+.portfolio-toolkit-map {
+
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(75px, auto) 80px minmax(75px, auto);
+    align-items: center;
+    gap: 10px;
+
+    margin: 25px 0;
+    padding: 23px;
+
+    border: 1px solid var(--color-border);
+    background: var(--color-background);
+    border-radius: 6px;
+
+}
+
+.portfolio-toolkit-connections {
+
+    position: absolute;
+
+    left: 23px;
+    top: 23px;
+
+    width: calc(100% - 46px);
+    height: calc(100% - 46px);
+
+    color: var(--color-accent);
+
+    opacity: 0.6;
+    pointer-events: none;
+
+}
+
+.portfolio-toolkit-button {
+
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    min-height: 62px;
+
+    padding: 13px 8px;
+
+    font-family: "Share Tech Mono", monospace;
+    font-size: 13px;
+    line-height: 1.4;
+
+    color: var(--color-accent);
+
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+
+    background: var(--color-surface);
+
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+.portfolio-toolkit-button:hover {
+    border-color: var(--color-heading);
+    transform: translateY(-2px);
+}
+
+.portfolio-toolkit-button[aria-pressed="true"] {
+
+    color: var(--color-background);
+    background: var(--color-heading);
+    border-color: var(--color-heading);
+
+}
+
+.portfolio-toolkit-core {
+
+    grid-row: 2;
+    grid-column: 2;
+
+    position: relative;
+    z-index: 1;
+
+    justify-self: center;
+
+    display: grid;
+    place-items: center;
+
+    width: 72px;
+    height: 72px;
+
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+
+    background: var(--color-surface);
+    color: var(--color-heading);
+
+    font-family: "Share Tech Mono", monospace;
+    font-size: 11px;
+    text-align: center;
+
+}
+
+.portfolio-toolkit-core svg {
+    width: 29px;
+    height: 29px;
+    fill: currentColor;
+}
+
+.portfolio-toolkit-grid {
+    display: block !important;
+}
+
+.portfolio-toolkit-card[hidden] {
+    display: none !important;
+}
+
+.portfolio-toolkit-card:not([hidden]) {
+    max-width: 100%;
+    animation: portfolio-enter 0.3s ease both;
+}
+
+
+/* ========================================
+   11. STAR BACK-TO-TOP BUTTON
+======================================== */
+
+.portfolio-back-top {
+
+    position: fixed;
+    right: 25px;
+    bottom: calc(var(--portfolio-dock-offset) + 25px);
+
+    z-index: 100;
+
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 7px;
+
+    background: var(--color-surface);
+    color: var(--color-heading);
+
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease,
+        background-color 0.35s ease;
+
+}
+
+.portfolio-back-top.is-visible {
+
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+
+}
+
+.portfolio-back-top:hover {
+
+    background: var(--color-background);
+    transform: translateY(-3px);
+
+}
+
+.portfolio-back-top svg {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ========================================
+   12. KEYBOARD FOCUS
+======================================== */
+
+.signature-secret:focus-visible,
+.portfolio-back-top:focus-visible,
+.portfolio-toolkit-button:focus-visible,
+.celestial-dialog button:focus-visible {
+
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+
+}
+
+
+/* ========================================
+   13. MOBILE ADJUSTMENTS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .portfolio-reading-progress {
+        display: none;
+    }
+
+    .sky-constellation {
+        width: 145px;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .portfolio-signature {
+        margin-top: 25px;
+        padding-top: 20px;
+    }
+
+    .signature-constellation {
+        width: 145px;
+    }
+
+    .sky-top-right {
+        right: -60px;
+        opacity: 0.12;
+    }
+
+    .sky-bottom-left {
+        left: -70px;
+        opacity: 0.1;
+    }
+
+    .portfolio-back-top {
+        width: 40px;
+        height: 40px;
+        right: 15px;
+    }
+
+    .portfolio-toolkit-map {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .portfolio-toolkit-core {
+        grid-row: 1;
+        grid-column: 1 / -1;
+        margin-bottom: 8px;
+    }
+
+    .portfolio-toolkit-button {
+        grid-row: auto !important;
+        grid-column: auto !important;
+        font-size: 12px;
+        min-height: 60px;
+    }
+
+    .portfolio-toolkit-connections {
+        display: none;
+    }
+
+    .celestial-dialog {
+        padding: 18px;
+    }
+
+}
+
+
+/* ========================================
+   14. REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .animated-orbital-marker {
+        display: none;
+    }
+
+    .static-orbital-marker {
+        display: block;
+    }
+
+    .portfolio-enter,
+    .portfolio-toolkit-card,
+    .theme-toggle.theme-rotating svg,
+    .celestial-dialog[open] {
+        animation: none !important;
+    }
+
+    .portfolio-project-hover img,
+    .project-hover-corner,
+    .portfolio-toolkit-button,
+    .portfolio-back-top,
+    .signature-secret {
+        transform: none !important;
+    }
+
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    body * {
+        transition: none !important;
+    }
+
+}

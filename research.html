@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+
+    <!-- INSTANT THEME INITIALIZATION -->
+    <script>
+        (function () {
+            let theme = "light";
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+            } catch (error) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        html { background-color: #DDE5DA; color-scheme: light; }
+        html[data-theme="dark"] { background-color: #244562; color-scheme: dark; }
+    </style>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Research | Shifali Dinesh</title>
+    <meta name="description"
+      content="Explore Shifali Dinesh's research experiences in magnetic thin films, spintronics, experimental robophysics, clinical research, and data analysis.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="research.css">
+
+    <script src="script.js" defer></script>
+
+    <link rel="stylesheet" href="page-loader.css">
+    <script src="page-loader.js"></script>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body class="research-page">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="wordmark">
+            Shifali Dinesh
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="about.html" class="nav-link">About Me</a>
+
+            <a href="projects.html" class="nav-link">Projects</a>
+
+            <a href="research.html" class="nav-link active" aria-current="page">Research</a>
+
+            <a href="resume.html" class="nav-link">Resume</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+
+            <button class="theme-toggle"
+                    id="theme-toggle"
+                    type="button">
+
+                <svg class="moon-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1
+                             A7 7 0 0 0 20.9 13.35Z"/>
+
+                </svg>
+
+                <svg class="sun-icon"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true"
+                     hidden>
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2V5 M12 19V22
+                             M2 12H5 M19 12H22
+                             M5 5L7 7 M17 17L19 19
+                             M5 19L7 17 M17 7L19 5"/>
+
+                </svg>
+
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN PAGE -->
+
+    <main class="main-content">
+
+        <div class="research-content-wrapper">
+
+            <h1 class="about-page-title">
+
+                Research.
+
+            </h1>
+
+
+            <!-- =================================
+                 SPINTRONICS
+            ================================== -->
+
+            <article class="research-entry"
+                     id="spintronics">
+
+                <div class="research-visual">
+
+                    <figure class="research-image-frame overview-research-frame">
+
+                        <span class="frame-corner top-left"></span>
+                        <span class="frame-corner top-right"></span>
+                        <span class="frame-corner bottom-left"></span>
+                        <span class="frame-corner bottom-right"></span>
+
+                        <div class="research-image-placeholder overview-media overview-contain">
+                        <img src="assets/spintronics/oxide-bilayer.svg"
+                             alt="Conceptual LSMO and LSFO magnetic oxide bilayer"
+                             loading="lazy" decoding="async">
+                    </div>
+
+                    </figure>
+
+                    <div class="research-supporting-visuals">
+
+                        <div class="research-small-image overview-media overview-contain">
+                        <img src="assets/spintronics/ppms-schematic.svg"
+                             alt="Conceptual PPMS measurement system schematic"
+                             loading="lazy" decoding="async">
+                    </div>
+
+                        <div class="research-small-image overview-media overview-contain">
+                        <img src="assets/spintronics/background-correction.svg"
+                             alt="Illustrative magnetic background correction curves, not measured data"
+                             loading="lazy" decoding="async">
+                    </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="research-entry-text">
+
+                    <div class="research-meta">
+
+                        <p class="research-institution">
+
+                            HARVEY MUDD COLLEGE
+
+                        </p>
+
+                        <p class="research-date">
+
+                            SUMMER 2026 – PRESENT
+
+                        </p>
+
+                    </div>
+
+                    <div class="project-status">
+
+                        <span class="status-dot"></span>
+
+                        Ongoing research
+
+                    </div>
+
+                    <h2 class="research-entry-title">
+
+                        Magnetic Thin Films
+                        &amp; Spintronics.
+
+                    </h2>
+
+                    <p class="research-description">
+
+                        Investigating magnetic oxide thin films,
+                        primarily LSMO/LSFO heterostructures,
+                        through temperature-dependent magnetic
+                        characterization and experimental
+                        data analysis.
+
+                    </p>
+
+                    <div class="research-question">
+
+                        <p class="research-question-label">
+
+                            RESEARCH FOCUS
+
+                        </p>
+
+                        <p>
+
+                            How do temperature and interlayer
+                            interactions influence the magnetic
+                            properties of oxide thin films?
+
+                        </p>
+
+                    </div>
+
+                    <div class="research-tags">
+
+                        <span>Materials Characterization</span>
+                        <span>PPMS</span>
+                        <span>Experimental Physics</span>
+                        <span>OriginLab</span>
+
+                    </div>
+
+                    <a href="spintronics.html"
+                       class="research-case-link">
+
+                        Open research journal
+
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- STAR DIVIDER -->
+
+            <div class="section-divider" aria-hidden="true">
+
+                <span></span>
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M12 0
+                             Q12 12 24 12
+                             Q12 12 12 24
+                             Q12 12 0 12
+                             Q12 12 12 0Z"/>
+
+                </svg>
+
+                <span></span>
+
+            </div>
+
+
+            <!-- =================================
+                 PHAN LAB
+            ================================== -->
+
+            <article class="research-entry research-entry-reversed"
+                     id="phan-lab">
+
+                <div class="research-visual">
+
+                    <figure class="research-image-frame overview-research-frame">
+
+                        <span class="frame-corner top-left"></span>
+                        <span class="frame-corner top-right"></span>
+                        <span class="frame-corner bottom-left"></span>
+                        <span class="frame-corner bottom-right"></span>
+
+                        <div class="research-image-placeholder overview-media overview-contain">
+                        <img src="assets/phan-lab/phan-swarm.svg"
+                             alt="Conceptual robotic swarm and local interactions"
+                             loading="lazy" decoding="async">
+                    </div>
+
+                    </figure>
+
+                </div>
+
+
+                <div class="research-entry-text">
+
+                    <div class="research-meta">
+
+                        <p class="research-institution">
+
+                            PHAN LAB / CLAREMONT COLLEGES
+
+                        </p>
+
+                        <p class="research-date">
+
+                            PROJECT TO BE DEFINED
+
+                        </p>
+
+                    </div>
+
+                    <div class="project-status">
+
+                        <span class="status-dot"></span>
+
+                        Ongoing affiliation
+
+                    </div>
+
+                    <h2 class="research-entry-title">
+
+                        Experimental Robophysics.
+
+                    </h2>
+
+                    <p class="research-description">
+
+                        Joining Professor Trung Phan's research
+                        group to explore the intersection of
+                        robotics, physics and experimental
+                        investigation.
+
+                        My specific research project is
+                        still being defined.
+
+                    </p>
+
+                    <div class="research-question">
+
+                        <p class="research-question-label">
+
+                            LAB RESEARCH FOCUS
+
+                        </p>
+
+                        <p>
+
+                            Investigating physical principles
+                            through robotic systems, locomotion
+                            and collective behavior.
+
+                        </p>
+
+                    </div>
+
+                    <div class="research-tags">
+
+                        <span>Robotics</span>
+                        <span>Robophysics</span>
+                        <span>Experimental Design</span>
+                        <span>Physical Systems</span>
+
+                    </div>
+
+                    <a href="phan-lab.html"
+                       class="research-case-link">
+
+                        Open research journal
+
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- STAR DIVIDER -->
+
+            <div class="section-divider" aria-hidden="true">
+
+                <span></span>
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M12 0
+                             Q12 12 24 12
+                             Q12 12 12 24
+                             Q12 12 0 12
+                             Q12 12 12 0Z"/>
+
+                </svg>
+
+                <span></span>
+
+            </div>
+
+
+            <!-- =================================
+                 CWRU
+            ================================== -->
+
+            <article class="research-entry"
+                     id="cwru">
+
+                <div class="research-visual">
+
+                    <figure class="research-image-frame overview-research-frame">
+
+                        <span class="frame-corner top-left"></span>
+                        <span class="frame-corner top-right"></span>
+                        <span class="frame-corner bottom-left"></span>
+                        <span class="frame-corner bottom-right"></span>
+
+                        <div class="research-image-placeholder overview-media overview-contain">
+                        <img src="assets/cwru/xylitol-study.svg"
+                             alt="Illustrative xylitol and placebo clinical study comparison"
+                             loading="lazy" decoding="async">
+                    </div>
+
+                    </figure>
+
+                </div>
+
+
+                <div class="research-entry-text">
+
+                    <div class="research-meta">
+
+                        <p class="research-institution">
+
+                            CASE WESTERN RESERVE UNIVERSITY
+
+                        </p>
+
+                        <p class="research-date">
+
+                            SUMMER 2024
+
+                        </p>
+
+                    </div>
+
+                    <h2 class="research-entry-title">
+
+                        Xylitol Clinical Research.
+
+                    </h2>
+
+                    <p class="research-description">
+
+                        Investigating childhood dental health
+                        through clinical research literature,
+                        statistical analysis of demographic
+                        and dental health variables, and
+                        interpretation of scientific evidence.
+
+                    </p>
+
+                    <div class="research-question">
+
+                        <p class="research-question-label">
+
+                            RESEARCH FOCUS
+
+                        </p>
+
+                        <p>
+
+                            Examining the potential effectiveness
+                            of xylitol interventions and relationships
+                            between dental caries and population
+                            characteristics.
+
+                        </p>
+
+                    </div>
+
+                    <div class="research-tags">
+
+                        <span>Biotechnology</span>
+                        <span>Clinical Research</span>
+                        <span>RStudio</span>
+                        <span>Statistical Analysis</span>
+                        <span>Research Ethics</span>
+
+                    </div>
+
+                    <a href="cwru.html"
+                       class="research-case-link">
+
+                        Open research journal
+
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+
+    <!-- INSTANT THEME INITIALIZATION -->
+    <script>
+        (function () {
+            let theme = "light";
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    theme = "dark";
+                }
+            } catch (error) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        html { background-color: #DDE5DA; color-scheme: light; }
+        html[data-theme="dark"] { background-color: #244562; color-scheme: dark; }
+    </style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Underwater ROV | Shifali Dinesh</title>
+    <meta name="description"
+      content="Development and experimental evaluation of an underwater ROV through sensor integration, circuit design, dynamic modeling, LabVIEW, and feedback control.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details.css">
+    <link rel="stylesheet" href="additional-projects.css">
+    <script src="script.js" defer></script>
+    <style>
+        /* Styles apply only to the underwater ROV page. */
+        .rov-page .rov-media-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 28px;
+        }
+        .rov-page .rov-media-grid > *,
+        .rov-page .mp-editorial > *,
+        .rov-page .mp-hero-layout > * {
+            min-width: 0;
+        }
+        .rov-page .rov-media {
+            margin: 0;
+            min-width: 0;
+        }
+        .rov-page .rov-media.rov-wide {
+            margin-top: 25px;
+        }
+        .rov-page .rov-image-link {
+            display: block;
+            overflow: hidden;
+            border-radius: 5px;
+            background: #edf0e8;
+            cursor: zoom-in;
+            text-decoration: none;
+        }
+        .rov-page .rov-image-link img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            transition: transform .25s ease;
+        }
+        @media (hover: hover) {
+            .rov-page .rov-image-link:hover img {
+                transform: scale(1.025);
+            }
+        }
+        .rov-page .rov-photo img {
+            height: clamp(240px, 28vw, 390px);
+            object-fit: contain;
+        }
+        .rov-page .rov-hero-image img {
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+        }
+        .rov-page .rov-media figcaption {
+            padding: 10px 4px 0;
+            font-family: "Share Tech Mono", monospace;
+            line-height: 1.5;
+            font-size: .85rem;
+        }
+        .rov-page .rov-media figcaption a {
+            color: inherit;
+            text-underline-offset: 3px;
+        }
+        .rov-page .rov-diagram svg {
+            display: block;
+            width: 100%;
+            max-width: 850px;
+            height: auto;
+            margin: 0 auto;
+        }
+        .rov-page .rov-note {
+            font-size: .9rem;
+            line-height: 1.6;
+            margin-top: 16px;
+        }
+        .rov-page .rov-spaced {
+            margin-top: 28px;
+        }
+        .rov-page .rov-metric {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+        }
+        .rov-page .rov-error-chart {
+            display: grid;
+            gap: 18px;
+            padding: 28px;
+            margin-top: 28px;
+        }
+        .rov-page .rov-error-row {
+            display: grid;
+            grid-template-columns: 90px minmax(0, 1fr) 62px;
+            align-items: center;
+            gap: 12px;
+            font-family: "Share Tech Mono", monospace;
+        }
+        .rov-page .rov-error-track {
+            height: 18px;
+            background: rgba(110, 125, 118, .18);
+            border-radius: 3px;
+        }
+        .rov-page .rov-error-bar {
+            display: block;
+            height: 100%;
+            background: var(--mp-accent, #703a4b);
+            border-radius: 3px;
+        }
+        .rov-page .rov-error-scale {
+            margin-left: 102px;
+            margin-right: 74px;
+            display: flex;
+            justify-content: space-between;
+            font: .75rem "Share Tech Mono", monospace;
+        }
+        .rov-page .rov-viewer {
+            position: fixed;
+            inset: 0;
+            width: min(94vw, 1200px);
+            max-width: 94vw;
+            max-height: 90vh;
+            padding: 18px;
+            margin: auto;
+            border: 1px solid #8a9690;
+            border-radius: 8px;
+            background: #edf0e8;
+            color: #394b49;
+            overflow: auto;
+        }
+        .rov-page .rov-viewer::backdrop {
+            background: rgba(12, 20, 25, .78);
+        }
+        .rov-page .rov-viewer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-family: "Share Tech Mono", monospace;
+        }
+        .rov-page .rov-close {
+            background: transparent;
+            color: inherit;
+            border: 1px solid #8a9690;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font: inherit;
+        }
+        .rov-page .rov-viewer img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 73vh;
+            margin: auto;
+            object-fit: contain;
+        }
+        @media (max-width: 780px) {
+            .rov-page .rov-media-grid { grid-template-columns: 1fr; }
+            .rov-page .rov-error-chart { padding: 15px; }
+            .rov-page .rov-error-row {
+                grid-template-columns: 68px minmax(0, 1fr) 55px;
+                gap: 8px;
+                font-size: .85rem;
+            }
+            .rov-page .rov-error-scale {
+                margin-left: 76px;
+                margin-right: 63px;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .rov-page .rov-image-link img { transition: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="page-loader.css">
+    <script src="page-loader.js"></script>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body class="mini-project-page rov-page">
+    <aside class="sidebar">
+        <a href="index.html" class="wordmark">Shifali Dinesh</a>
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="index.html" class="nav-link">Home</a>
+
+            <a href="about.html" class="nav-link">About Me</a>
+
+            <a href="projects.html" class="nav-link active" aria-current="location">Projects</a>
+
+            <a href="research.html" class="nav-link">Research</a>
+
+            <a href="resume.html" class="nav-link">Resume</a>
+
+        </nav>
+        <div class="sidebar-footer">
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/in/shifali-dinesh/" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                <a href="https://github.com/shdineshh" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a href="mailto:shdinesh@hmc.edu" class="social-link">Email</a>
+
+            </div>
+            <button class="theme-toggle" id="theme-toggle" type="button">
+                <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1 A7 7 0 0 0 20.9 13.35Z"/>
+                </svg>
+                <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2V5 M12 19V22 M2 12H5 M19 12H22 M5 5L7 7 M17 17L19 19 M5 19L7 17 M17 7L19 5"/>
+                </svg>
+                <span id="theme-label"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="mp-wrapper">
+            <!-- HERO -->
+            <header class="mp-hero">
+                <a href="projects.html" class="mp-back">← All projects</a>
+                <div class="mp-hero-layout">
+                    <div>
+                        <p class="mp-eyebrow">HARVEY MUDD COLLEGE / E79 / FALL 2026</p>
+                        <h1>Underwater Remotely Operated Vehicle.</h1>
+                        <p class="mp-hero-description">
+                            Integrating mechanical systems, electronics, mathematical modeling and feedback control to develop and experimentally evaluate an underwater robotic vehicle.
+                        </p>
+                    </div>
+                    <figure class="mp-image-frame rov-media">
+                        <span class="frame-corner top-left"></span>
+                        <span class="frame-corner top-right"></span>
+                        <span class="frame-corner bottom-left"></span>
+                        <span class="frame-corner bottom-right"></span>
+                        <a class="rov-image-link rov-hero-image" href="assets/underwater/hero-rov.jpg" target="_blank" rel="noopener">
+                            <img src="assets/underwater/hero-rov.jpg" alt="Reference photograph of the Harvey Mudd E79 underwater ROV">
+                        </a>
+                        <figcaption>Reference vehicle photograph: <a href="https://sites.google.com/g.hmc.edu/e79-practicum/module-1/practicum-1a" target="_blank" rel="noopener">Harvey Mudd College.</a></figcaption>
+                    </figure>
+                </div>
+                <div class="mp-metadata">
+                    <div class="mp-meta-item"><span>Course</span><p>E79 — Systems Engineering</p></div>
+                    <div class="mp-meta-item"><span>Team</span><p>Shifali Dinesh &amp; Megan Juza</p></div>
+                    <div class="mp-meta-item"><span>Tools</span><p>LabVIEW / MyDAQ / Oscilloscope</p></div>
+                </div>
+            </header>
+
+            <!-- PROJECT OVERVIEW -->
+            <section class="mp-section">
+                <p class="mp-eyebrow">PROJECT OVERVIEW</p>
+                <h2>Connecting theory to physical systems.</h2>
+                <div class="mp-editorial">
+                    <div class="mp-copy">
+                        <p>Working with a teammate, I assembled, instrumented, modeled and controlled an underwater remotely operated vehicle designed to collect environmental measurements.</p>
+                        <p>Our development process combined mechanical systems, electronic instrumentation, mathematical modeling, sensor calibration and feedback control. I worked across the system, including building and soldering the temperature sensing circuit.</p>
+                        <p>We evaluated the system through analytical predictions, LabVIEW simulations and physical testing at different depths and controller gains, before deploying the integrated vehicle in a lake environment.</p>
+                    </div>
+                    <aside class="mp-callout">
+                        <p class="mp-eyebrow">ENGINEERING OBJECTIVE</p>
+                        <h3>Develop an integrated underwater robotic system capable of controlling its vertical position and collecting environmental measurements.</h3>
+                    </aside>
+                </div>
+            </section>
+            <div class="section-divider" aria-hidden="true">
+                <span></span>
+                <svg viewBox="0 0 24 24"><path d="M12 0 Q12 12 24 12 Q12 12 12 24 Q12 12 0 12 Q12 12 12 0Z"/></svg>
+                <span></span>
+            </div>
+
+            <!-- MECHANICAL CHARACTERIZATION -->
+            <section class="mp-section">
+                <p class="mp-eyebrow">MECHANICAL CHARACTERIZATION</p>
+                <h2>Understanding underwater motion.</h2>
+                <div class="mp-editorial">
+                    <div class="mp-copy">
+                        <p>We assembled the ROV and investigated the forces governing its vertical motion, including weight, buoyancy, hydrodynamic drag and motor thrust.</p>
+                        <p>Characterizing the vehicle's physical behavior provided the foundation for developing mathematical models and predicting its response to control inputs.</p>
+                    </div>
+                    <figure class="mp-image-frame rov-diagram">
+                        <svg viewBox="0 0 400 290" role="img" aria-label="Illustrative vertical force diagram for a descending underwater vehicle">
+                            <defs><marker id="force-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--mp-accent)"/></marker></defs>
+                            <g class="mp-guide"><path d="M200 12V278 M30 145H370"/></g>
+                            <g class="mp-drawing-fill"><rect x="125" y="110" width="150" height="70" rx="5"/></g>
+                            <g class="mp-drawing" marker-end="url(#force-arrow)">
+                                <path d="M160 110V45"/><path d="M240 110V45"/>
+                                <path d="M160 180V245"/><path d="M240 180V245"/>
+                            </g>
+                            <g class="mp-drawing-text" style="font-size: 11px;">
+                                <text x="160" y="30">Buoyancy</text><text x="240" y="30">Drag</text>
+                                <text x="160" y="265">Weight</text><text x="240" y="265">Thrust</text>
+                                <text x="200" y="149">ROV</text>
+                            </g>
+                        </svg>
+                        <figcaption>Illustrative forces during powered descent; thrust and drag directions depend on operating conditions.</figcaption>
+                    </figure>
+                </div>
+                <div class="mp-skills"><span>Buoyancy</span><span>Drag</span><span>Thrust Characterization</span><span>Equations of Motion</span></div>
+            </section>
+
+            <!-- ELECTRICAL SYSTEMS -->
+            <section class="mp-section">
+                <p class="mp-eyebrow">ELECTRICAL SYSTEMS &amp; INSTRUMENTATION</p>
+                <h2>Connecting the hardware.</h2>
+                <p class="mp-description">The ROV required electrical systems capable of controlling its motors and measuring environmental conditions. I worked on circuit assembly, breadboarding, soldering, sensor calibration and instrumentation throughout the project.</p>
+                <div class="mp-card-grid">
+                    <article class="mp-card"><h3>Pressure sensing</h3><p>Assembled and calibrated a pressure sensing circuit to determine vehicle depth and provide feedback to the control system.</p></article>
+                    <article class="mp-card"><h3>Temperature sensing</h3><p>Characterized a thermistor and developed a voltage divider circuit to convert temperature-dependent resistance into a measurable voltage.</p></article>
+                    <article class="mp-card"><h3>Motor control</h3><p>Worked with motor control electronics, H-bridge circuitry and pulse-width modulation to control thruster output.</p></article>
+                    <article class="mp-card"><h3>Electrical dynamics</h3><p>Investigated RC low-pass and high-pass filters through transient responses, frequency response measurements and Bode plots.</p></article>
+                </div>
+                <div class="rov-media-grid">
+                    <figure class="mp-image-frame rov-media">
+                        <a class="rov-image-link rov-photo" href="assets/underwater/breadboard.webp" target="_blank" rel="noopener"><img src="assets/underwater/breadboard.webp" alt="Breadboarded thermistor circuit" loading="lazy"></a>
+                        <figcaption>Breadboarded thermistor circuit.</figcaption>
+                    </figure>
+                    <figure class="mp-image-frame rov-media">
+                        <a class="rov-image-link rov-photo" href="assets/underwater/soldered-circuit.webp" target="_blank" rel="noopener"><img src="assets/underwater/soldered-circuit.webp" alt="Soldered thermistor circuit" loading="lazy"></a>
+                        <figcaption>Soldered circuit and PCB integration.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- SENSOR CHARACTERIZATION -->
+            <section class="mp-section">
+                <p class="mp-eyebrow">SENSOR CHARACTERIZATION</p>
+                <h2>Turning temperature into a signal.</h2>
+                <p class="mp-description">We measured the thermistor at different temperatures and then tested the voltage response of the soldered circuit. Resistance decreased with temperature, while the voltage from our circuit increased.</p>
+                <div class="rov-media-grid">
+                    <figure class="mp-image-frame rov-media">
+                        <a class="rov-image-link" href="assets/underwater/thermistor-calibration.svg" target="_blank" rel="noopener"><img src="assets/underwater/thermistor-calibration.svg" alt="Thermistor resistance calibration graph" loading="lazy"></a>
+                        <figcaption>Thermistor resistance versus temperature.</figcaption>
+                    </figure>
+                    <figure class="mp-image-frame rov-media">
+                        <a class="rov-image-link" href="assets/underwater/thermistor-voltage.svg" target="_blank" rel="noopener"><img src="assets/underwater/thermistor-voltage.svg" alt="Measured voltage versus temperature" loading="lazy"></a>
+                        <figcaption>Measured voltage response versus temperature.</figcaption>
+                    </figure>
+                </div>
+                <p class="rov-note">Select any photograph or graph to enlarge it.</p>
+            </section>
+
+            <!-- SIGNAL PROCESSING -->
+            <section class="mp-section">
+                <p class="mp-eyebrow">SIGNAL PROCESSING</p>
+                <h2>Investigating electrical dynamics.</h2>
+                <p class="mp-description">We used oscilloscope measurements to investigate the step and frequency responses of low-pass and high-pass RC circuits, relating their behavior to signal filtering and electrical dynamics.</p>
+                <div class="rov-media-grid">
+                    <figure class="mp-image-frame rov-media">
+                        <a class="rov-image-link" href="assets/underwater/low-pass-oscilloscope.webp" target="_blank" rel="noopener"><img src="assets/underwater/low-pass-oscilloscope.webp" alt="Oscilloscope measurement of low-pass step response" loading="lazy"></a>
+                        <figcaption>Low-pass step response.</figcaption>
+                    </figure>
+                    <figure class="mp-image-frame rov-media">
+                        <a class="rov-image-link" href="assets/underwater/high-pass-oscilloscope.webp" target="_blank" rel="noopener"><img src="assets/underwater/high-pass-oscilloscope.webp" alt="Oscilloscope measurement of high-pass step response" loading="lazy"></a>
+                        <figcaption>High-pass step response.</figcaption>
+                    </figure>
+                </div>
+                <figure class="mp-image-frame rov-media rov-wide">
+                    <a class="rov-image-link" href="assets/underwater/low-pass-bode.svg" target="_blank" rel="noopener"><img src="assets/underwater/low-pass-bode.svg" alt="Low-pass filter phase and gain versus frequency" loading="lazy"></a>
+                    <figcaption>RC low-pass filter frequency response.</figcaption>
+                </figure>
+                <figure class="mp-image-frame rov-media rov-wide">
+                    <a class="rov-image-link" href="assets/underwater/high-pass-bode.svg" target="_blank" rel="noopener"><img src="assets/underwater/high-pass-bode.svg" alt="High-pass filter phase and gain versus frequency" loading="lazy"></a>
+                    <figcaption>RC high-pass filter frequency response.</figcaption>
+                </figure>
+            </section>
+
+            <!-- MATHEMATICAL MODELING -->
+            <section class="mp-section">
+                <p class="mp-eyebrow">MATHEMATICAL MODELING</p>
+                <h2>Predicting system behavior.</h2>
+                <div class="mp-copy">
+                    <p>Using LabVIEW, we developed simulations of the ROV's vertical motion based on its physical parameters and applied control inputs.</p>
+                    <p>The simulations allowed us to investigate how proportional controller gain affected the system's response, including overshoot, rise time, damping and steady-state behavior.</p>
+                    <p>We compared predicted and simulated performance before evaluating the behavior of the physical ROV.</p>
+                </div>
+            </section>
+
+            <!-- FEEDBACK CONTROL -->
+            <section class="mp-section">
+                <p class="mp-eyebrow">FEEDBACK CONTROL</p>
+                <h2>Controlling depth.</h2>
+                <p class="mp-description">We implemented a proportional feedback controller that adjusted the motor input based on the difference between desired depth and measured depth.</p>
+                <figure class="mp-image-frame rov-diagram">
+                    <svg viewBox="0 0 650 225" role="img" aria-label="Negative feedback depth control system">
+                        <defs><marker id="control-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--mp-accent)"/></marker></defs>
+                        <g class="mp-drawing">
+                            <circle cx="125" cy="75" r="16"/>
+                            <rect x="190" y="49" width="130" height="52" rx="4"/>
+                            <rect x="390" y="49" width="130" height="52" rx="4"/>
+                            <rect x="285" y="150" width="140" height="40" rx="4"/>
+                        </g>
+                        <g class="mp-drawing" marker-end="url(#control-arrow)">
+                            <path d="M45 75H107"/><path d="M141 75H188"/><path d="M320 75H388"/><path d="M520 75H605"/>
+                            <path d="M560 75V170H427"/><path d="M285 170H125V93"/>
+                        </g>
+                        <circle cx="560" cy="75" r="2" fill="var(--mp-accent)"/>
+                        <g class="mp-drawing-text" style="font-size: 11px;">
+                            <text x="74" y="48"><tspan x="74">Desired</tspan><tspan x="74" dy="13">depth</tspan></text>
+                            <text x="255" y="72">Controller</text><text x="255" y="87">Kp</text>
+                            <text x="455" y="79">ROV dynamics</text>
+                            <text x="575" y="48"><tspan x="575">Actual</tspan><tspan x="575" dy="13">depth</tspan></text>
+                            <text x="355" y="174">Pressure sensor</text>
+                            <text x="119" y="73">+</text><text x="125" y="86">−</text>
+                        </g>
+                    </svg>
+                    <figcaption>Simplified closed-loop depth control architecture.</figcaption>
+                </figure>
+                <figure class="mp-image-frame rov-media rov-wide">
+                    <a class="rov-image-link" href="assets/underwater/labview-controller.webp" target="_blank" rel="noopener"><img src="assets/underwater/labview-controller.webp" alt="LabVIEW proportional-control block diagram" loading="lazy"></a>
+                    <figcaption>LabVIEW implementation of the proportional feedback controller.</figcaption>
+                </figure>
+                <div class="mp-card-grid rov-spaced">
+                    <article class="mp-card"><h3>Proportional control</h3><p>The controller output is proportional to the difference between the desired and measured depth.</p></article>
+                    <article class="mp-card"><h3>Controller tuning</h3><p>We evaluated different gain values through simulation and physical testing to understand their effects on dynamic response and tracking accuracy.</p></article>
+                </div>
+            </section>
+
+            <!-- SIMULATION RESULTS -->
+            <section class="mp-section">
+                <p class="mp-eyebrow">SIMULATION RESULTS</p>
+                <h2>Analytical predictions versus simulation.</h2>
+                <p class="mp-description">We compared analytical performance predictions with LabVIEW simulation results for a proportional gain of 100.</p>
+                <div class="mp-table-wrapper">
+                    <table class="mp-table">
+                        <thead><tr><th scope="col">Metric</th><th scope="col">Predicted</th><th scope="col">Simulated</th></tr></thead>
+                        <tbody><tr><td>Percent overshoot</td><td>40.0%</td><td>40.82%</td></tr><tr><td>Rise time</td><td>0.11 s</td><td>0.09 s</td></tr></tbody>
+                    </table>
+                </div>
+                <p>The simulated overshoot closely matched the analytical prediction, differing by 0.82 percentage points. The simulated rise time was 0.02 seconds shorter than predicted.</p>
+                <figure class="mp-image-frame rov-media rov-wide">
+                    <a class="rov-image-link" href="assets/underwater/simulated-depth.svg" target="_blank" rel="noopener"><img src="assets/underwater/simulated-depth.svg" alt="Simulated proportional-control position response" loading="lazy"></a>
+                    <figcaption>Simulated depth response, shown separately from the gain-100 performance comparison.</figcaption>
+                </figure>
+            </section>
+
+            <!-- EXPERIMENTAL VALIDATION -->
+            <section class="mp-section">
+                <p class="mp-eyebrow">EXPERIMENTAL VALIDATION</p>
+                <h2>Model versus reality.</h2>
+                <p class="mp-description">We evaluated the physical ROV's depth response at different proportional controller gains and compared measured steady-state errors with analytical predictions.</p>
+                <div class="mp-card-grid">
+                    <article class="mp-card"><p class="mp-eyebrow">SIMULATED CRITICAL DAMPING</p><h3 class="rov-metric">3,042</h3><p>Proportional gain identified through simulation.</p></article>
+                    <article class="mp-card"><p class="mp-eyebrow">LOWEST MEASURED ABSOLUTE ERROR</p><h3 class="rov-metric">0.03 m</h3><p>Recorded at a proportional gain of 1,000.</p></article>
+                </div>
+                <figure class="mp-image-frame rov-error-chart">
+                    <div class="rov-error-row"><span>Kp = 100</span><span class="rov-error-track" aria-hidden="true"><span class="rov-error-bar" style="width:77.5%"></span></span><span>0.31 m</span></div>
+                    <div class="rov-error-row"><span>Kp = 250</span><span class="rov-error-track" aria-hidden="true"><span class="rov-error-bar" style="width:62.5%"></span></span><span>0.25 m</span></div>
+                    <div class="rov-error-row"><span>Kp = 1000</span><span class="rov-error-track" aria-hidden="true"><span class="rov-error-bar" style="width:7.5%"></span></span><span>0.03 m</span></div>
+                    <div class="rov-error-scale" aria-hidden="true"><span>0</span><span>0.2</span><span>0.4 m</span></div>
+                    <figcaption>Measured absolute steady-state depth error.</figcaption>
+                </figure>
+                <div class="mp-table-wrapper rov-spaced">
+                    <table class="mp-table">
+                        <thead><tr><th scope="col">Gain</th><th scope="col">Desired depth</th><th scope="col">Measured depth</th><th scope="col">Absolute error</th></tr></thead>
+                        <tbody>
+                            <tr><td>100</td><td>1.00 m</td><td>0.69 m</td><td>0.31 m</td></tr>
+                            <tr><td>250</td><td>0.70 m</td><td>0.45 m</td><td>0.25 m</td></tr>
+                            <tr><td>1000</td><td>0.70 m</td><td>0.67 m</td><td>0.03 m</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>The physical ROV tracked the desired depth most closely during the recorded trial with a proportional gain of 1,000. This trial also produced an absolute error close to the analytical prediction of 0.04 meters.</p>
+                <p>Because the trials used different depth setpoints, these results illustrate observed tracking performance rather than an isolated comparison of controller gain under identical conditions.</p>
+            </section>
+
+            <!-- FIELD DEPLOYMENT -->
+            <section class="mp-section">
+                <p class="mp-eyebrow">FIELD DEPLOYMENT</p>
+                <h2>Taking the system beyond the laboratory.</h2>
+                <p class="mp-description">The final stage involved deploying the integrated underwater ROV in a lake environment. We used the depth controller and temperature sensing system to navigate to selected water depths and collect environmental measurements.</p>
+                <figure class="mp-image-frame rov-media rov-wide">
+                    <a class="rov-image-link" href="assets/underwater/field-depth.svg" target="_blank" rel="noopener"><img src="assets/underwater/field-depth.svg" alt="Recorded field-test depth response and changing desired depth over time" loading="lazy"></a>
+                    <figcaption>Measured versus desired depth during field testing.</figcaption>
+                </figure>
+                <p class="rov-note">The recorded setpoint temporarily increased from 0.2 m to 0.5 m before returning to 0.2 m. The measured response did not fully track that brief change, illustrating the challenges of translating feedback control to field conditions.</p>
+                <p class="rov-note">Tabulated measurements are retained. Graph traces reconstructed from screenshots are approximate.</p>
+            </section>
+
+            <!-- TECHNICAL EXPERIENCE -->
+            <section class="mp-section">
+                <p class="mp-eyebrow">TECHNICAL EXPERIENCE</p>
+                <h2>Engineering toolkit.</h2>
+                <div class="mp-skills">
+                    <span>LabVIEW</span><span>MyDAQ</span><span>Oscilloscope</span><span>Sensor Calibration</span><span>Breadboarding</span><span>PCB Soldering</span><span>System Dynamics</span><span>Transfer Functions</span><span>Feedback Control</span><span>Experimental Testing</span><span>Data Analysis</span><span>Systems Integration</span>
+                </div>
+            </section>
+            <section class="mp-reflection">
+                <p class="mp-eyebrow">REFLECTION</p>
+                <h2>Connecting the disciplines.</h2>
+                <p>This project strengthened my understanding of how mechanical, electrical and computational systems interact. Working with both simulations and physical hardware gave me a greater appreciation for the importance of experimental validation and the iterative nature of engineering problem-solving.</p>
+            </section>
+            <div class="mp-ending"><a href="projects.html" class="mp-back">← Back to all projects</a></div>
+        </div>
+    </main>
+
+    <!-- IMAGE VIEWER -->
+    <dialog class="rov-viewer" id="rov-viewer" aria-labelledby="rov-viewer-title">
+        <div class="rov-viewer-header">
+            <span id="rov-viewer-title">Image viewer</span>
+            <button type="button" class="rov-close" id="rov-close">Close ×</button>
+        </div>
+        <img id="rov-viewer-image" alt="">
+    </dialog>
+    <script>
+        const rovViewer = document.getElementById("rov-viewer");
+        const rovViewerImage = document.getElementById("rov-viewer-image");
+        const rovViewerTitle = document.getElementById("rov-viewer-title");
+        if (typeof rovViewer.showModal === "function") {
+            document.querySelectorAll(".rov-image-link").forEach(link => {
+                link.addEventListener("click", event => {
+                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    const image = link.querySelector("img");
+                    rovViewerImage.src = link.href;
+                    rovViewerImage.alt = image.alt;
+                    rovViewerTitle.textContent = image.alt;
+                    rovViewer.showModal();
+                });
+            });
+            document.getElementById("rov-close").addEventListener("click", () => rovViewer.close());
+            rovViewer.addEventListener("click", event => {
+                if (event.target === rovViewer) {
+                    const rect = rovViewer.getBoundingClientRect();
+                    if (event.clientX < rect.left || event.clientX > rect.right ||
+                        event.clientY < rect.top || event.clientY > rect.bottom) rovViewer.close();
+                }
+            });
+            rovViewer.addEventListener("close", () => rovViewerImage.removeAttribute("src"));
+        }
+    </script>
+</body>
+</html>
